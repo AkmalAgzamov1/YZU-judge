@@ -389,6 +389,7 @@ export const ru = {
   "Time": "Время",
   "Memory": "Память",
   "On the CPE one star list: every CPE has one of these": "В списке CPE «одна звезда»: в каждом CPE есть одна из этих задач",
+  "One star": "Одна звезда",
   "One star list": "Список «одна звезда»",
 
   // Problem page

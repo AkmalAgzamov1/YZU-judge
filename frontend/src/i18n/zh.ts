@@ -387,6 +387,7 @@ export const zh = {
   "Time": "時間",
   "Memory": "記憶體",
   "On the CPE one star list: every CPE has one of these": "CPE 一顆星選集：每場 CPE 必出一題",
+  "One star": "一顆星",
   "One star list": "一顆星選集",
 
   // Problem page

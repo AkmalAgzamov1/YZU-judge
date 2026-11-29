@@ -387,6 +387,7 @@ export const vi = {
   "Time": "Thời gian",
   "Memory": "Bộ nhớ",
   "On the CPE one star list: every CPE has one of these": "Nằm trong danh sách một sao của CPE: mọi kỳ CPE đều có một bài trong này",
+  "One star": "Một sao",
   "One star list": "Danh sách một sao",
 
   // Problem page
