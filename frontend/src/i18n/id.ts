@@ -387,6 +387,7 @@ export const id = {
   "Time": "Waktu",
   "Memory": "Memori",
   "On the CPE one star list: every CPE has one of these": "Ada di daftar satu bintang CPE: setiap CPE punya salah satunya",
+  "One star": "Satu bintang",
   "One star list": "Daftar satu bintang",
 
   // Problem page

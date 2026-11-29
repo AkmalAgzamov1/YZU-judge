@@ -1,5 +1,5 @@
 import { CheckCircle, Circle, CircleHalf, MagnifyingGlass, Star } from "@phosphor-icons/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ApiError, problemsApi, submissionsApi, type Problem } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
@@ -27,6 +27,10 @@ type LoadState =
 
 const difficulties: Difficulty[] = ["easy", "medium", "hard"];
 
+function isStar(problem: Problem): boolean {
+  return problem.uva_id !== null && problem.uva_id !== undefined && STAR_UVA_IDS.has(problem.uva_id);
+}
+
 const statusFilters = ["solved", "attempted", "untried"] as const;
 type StatusFilter = (typeof statusFilters)[number];
 
@@ -48,7 +52,7 @@ function StatusIcon({ status }: { status?: SolveStatus }) {
 
 interface SegmentedProps<T extends string> {
   label: string;
-  options: { value: T | "all"; label: string }[];
+  options: { value: T | "all"; label: ReactNode }[];
   value: T | "all";
   onChange: (value: T | "all") => void;
 }
@@ -62,7 +66,7 @@ function Segmented<T extends string>({ label, options, value, onChange }: Segmen
           type="button"
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`rounded px-3 py-1 text-sm font-medium transition duration-300 ease-soft active:scale-[0.98] ${focusRing} ${
+          className={`flex items-center gap-1.5 whitespace-nowrap rounded px-3 py-1 text-sm font-medium transition duration-300 ease-soft active:scale-[0.98] ${focusRing} ${
             value === option.value
               ? "bg-ink-3 text-white"
               : "text-neutral-400 hover:text-white"
@@ -174,7 +178,8 @@ export default function Problems() {
     ? (difficultyParam as Difficulty)
     : "all";
   const sourceParam = params.get("source");
-  const source: "all" | "cpe" | "other" = sourceParam === "cpe" || sourceParam === "other" ? sourceParam : "all";
+  const source: "all" | "cpe" | "star" | "other" =
+    sourceParam === "cpe" || sourceParam === "star" || sourceParam === "other" ? sourceParam : "all";
   const statusParam = params.get("status");
   const status: StatusFilter | "all" =
     user && statusFilters.includes(statusParam as StatusFilter) ? (statusParam as StatusFilter) : "all";
@@ -204,7 +209,11 @@ export default function Problems() {
 
     return problems
       .filter((problem) => difficulty === "all" || problem.difficulty === difficulty)
-      .filter((problem) => source === "all" || (source === "cpe") === problem.is_cpe)
+      .filter((problem) => {
+        if (source === "all") return true;
+        if (source === "star") return isStar(problem);
+        return (source === "cpe") === problem.is_cpe;
+      })
       // Every selected topic must be present: "DP + Graphs" means both.
       .filter((problem) => selectedTopics.every((topic) => problem.topics?.includes(topic)))
       .filter((problem) => {
@@ -274,13 +283,22 @@ export default function Problems() {
               ...difficulties.map((value) => ({ value, label: t(difficultyLabel[value]) })),
             ]}
           />
-          <Segmented<"cpe" | "other">
+          <Segmented<"cpe" | "star" | "other">
             label={t("Source")}
             value={source}
             onChange={(value) => setParam("source", value)}
             options={[
               { value: "all", label: t("All") },
               { value: "cpe", label: t("Past CPE") },
+              {
+                value: "star",
+                label: (
+                  <>
+                    <Star weight="fill" aria-hidden="true" className="h-4 w-4 text-yzu-yellow" />
+                    {t("One star")}
+                  </>
+                ),
+              },
               { value: "other", label: t("Other") },
             ]}
           />
@@ -408,7 +426,7 @@ export default function Problems() {
                           <span className="truncate text-base font-medium text-white">
                             {problem.title}
                           </span>
-                          {problem.uva_id !== null && problem.uva_id !== undefined && STAR_UVA_IDS.has(problem.uva_id) && (
+                          {isStar(problem) && (
                             <span title={t("On the CPE one star list: every CPE has one of these")} className="shrink-0">
                               <Star weight="fill" aria-hidden="true" className="h-4 w-4 text-yzu-yellow" />
                               <span className="sr-only">{t("One star list")}</span>
