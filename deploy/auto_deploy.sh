@@ -2,6 +2,7 @@
 # Runs every minute on the server (deploy/install_auto_deploy.sh sets that up).
 # When GitHub's main has new commits, it pulls them, rebuilds what changed and,
 # if the statements or the hints changed, writes them into the database.
+# New problems in scripts/extra_problems/ are added before that.
 # A change to scripts/repair_test_inputs.py runs that repair on the test files.
 # Nothing happens when main is unchanged, so most runs exit in a second.
 set -euo pipefail
@@ -29,6 +30,11 @@ fi
 COMPOSE="docker compose -f docker-compose.prod.yml"
 $COMPOSE up -d --build --remove-orphans
 
+if grep -q "^backend/scripts/extra_problems" <<< "$CHANGED"; then
+    # Problems with our own tests. Runs first: the statements and hints below need them.
+    # Safe to run again; problems that already have tests are left alone.
+    $COMPOSE exec -T api python -m scripts.extra_problems add
+fi
 if grep -q "^backend/scripts/cpe_content.json$" <<< "$CHANGED"; then
     $COMPOSE exec -T api python -m scripts.cpe_content apply
 fi
