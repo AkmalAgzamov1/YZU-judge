@@ -36,7 +36,8 @@ from app.topics import TOPICS, normalize_topics
 CONTENT_FILE = Path(__file__).resolve().parent / "cpe_content.json"
 TEXT_DIR = Path(__file__).resolve().parent.parent / "import_cache" / "cpe" / "text"
 SAMPLE_REVIEW_FILE = TEXT_DIR.parent / "sample_review.json"
-PDF_LINK = re.compile(r"\]\((https://cpe\.mcu\.edu\.tw/[^)]+\.pdf)\)")
+# scripts/extra_problems.py links UVa's own copy when the CPE site has none.
+PDF_LINK = re.compile(r"\]\((https://(?:cpe\.mcu\.edu\.tw|onlinejudge\.org)/[^)]+\.pdf)\)")
 
 SAMPLE_INPUT_HEADING = re.compile(r"^[ \t]*sample[ \t]+input[ \t]*:?[ \t]*$", re.I | re.M)
 SAMPLE_OUTPUT_HEADING = re.compile(r"^[ \t]*sample[ \t]+output[ \t]*:?[ \t]*$", re.I | re.M)

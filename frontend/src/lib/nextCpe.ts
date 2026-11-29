@@ -70,3 +70,7 @@ export const STAR_PROBLEMS: StarProblem[] = [
 ];
 
 export const STAR_UVA_IDS: ReadonlySet<number> = new Set(STAR_PROBLEMS.map((problem) => problem.uva));
+
+export function isStar(problem: { uva_id?: number | null }): boolean {
+  return problem.uva_id !== null && problem.uva_id !== undefined && STAR_UVA_IDS.has(problem.uva_id);
+}

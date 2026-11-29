@@ -171,8 +171,8 @@ export const ru = {
     "У CPE есть официальный список из {n} задач «одна звезда» — самый лёгкий уровень. Суть вот в чём: каждый экзамен CPE берёт ровно одну из семи задач именно из этого списка. Мы проверили все {count} прошлых экзаменов — ни один не нарушил этого правила.",
   "So the list is your free point. Practice all {n} and you walk into the exam already knowing one of the problems. You still need a second one to pass in a single sitting, but you start from 1, not from 0.":
     "Значит, этот список — ваш бесплатный балл. Прорешайте все {n} — и придёте на экзамен, уже зная одну из задач. Чтобы сдать за одну дату, нужна ещё вторая, но начнёте вы с 1, а не с 0.",
-  "We can't know which one comes next, but the past exams show a pattern: a problem from the list has never come back within {years} years. Below is the whole list, grouped by when each problem was last asked. Start from the top. Dashed ones are not on YZU Judge, because the CPE never published test data for them, so they open the UVa statement instead.":
-    "Какую задачу дадут следующей — неизвестно, но прошлые экзамены показывают закономерность: задача из списка не повторялась минимум {years} лет. Ниже весь список, сгруппированный по тому, когда задачу давали в последний раз. Начинайте сверху. Пунктиром помечены задачи, которых на YZU Judge нет: CPE никогда не публиковал к ним тесты, поэтому такие задачи открывают условие на UVa.",
+  "We can't know which one comes next, but the past exams show a pattern: a problem from the list has never come back within {years} years. Below is the whole list, grouped by when each problem was last asked. Start from the top.":
+    "Какую задачу дадут следующей — неизвестно, но прошлые экзамены показывают закономерность: задача из списка не повторялась минимум {years} лет. Ниже весь список, сгруппированный по тому, когда задачу давали в последний раз. Начинайте сверху.",
   "Never asked yet": "Ещё ни разу не давали",
   "On the list since the start, never picked.": "В списке с самого начала, но ни разу не попадала.",
   "Due again": "Пора снова",

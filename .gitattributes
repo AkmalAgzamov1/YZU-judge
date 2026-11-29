@@ -2,3 +2,6 @@
 *.sh text eol=lf
 *Dockerfile text eol=lf
 deploy/Caddyfile text eol=lf
+# Test files must reach the judge byte for byte (UVa 272 is about exact text).
+backend/scripts/extra_problems/*/*.in -text
+backend/scripts/extra_problems/*/*.out -text
