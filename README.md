@@ -105,10 +105,11 @@ In a second terminal, start the worker (`--pool=solo` is needed on Windows):
 celery -A app.celery_app worker --pool=solo --loglevel=info
 ```
 
-Import the past CPE exams and the statements:
+Import the past CPE exams, the one star problems the CPE site has no tests for (`scripts/extra_problems/` holds our own tests for them), and the statements:
 
 ```bash
 python -m scripts.import_cpe
+python -m scripts.extra_problems add
 python -m scripts.cpe_content apply
 python -m scripts.cpe_help apply
 ```

@@ -2545,5 +2545,128 @@
     "statement": "Decode a secret message line by line. In each line, take the first letter of the first word, the second letter of the next word, the third letter of the next, and so on. If a word is too short to have the letter you need, skip it and try the same position in the next word. The letters taken from one line form one decoded word.\n\n## Input\n\nThe first line is `T` (`1 ≤ T ≤ 30`), followed by an empty line. Each test case is 1 to 100 lines of 1 to 30 words, separated by one or more spaces, and ends with an empty line. Words have at most 30 letters.\n\n## Output\n\nFor case `k`, print `Case #k:`, then the decoded words, one per line. Put an empty line between cases.",
     "sample_input": "2\n\nHey good lawyer\nas I previously previewed\nyam does a soup\n\nFirst I give money to Teresa\nafter I inform dad of\nyour horrible soup\n",
     "sample_output": "Case #1:\nHow\nare\nyou\n\nCase #2:\nFine\nand\nyou\n"
+  },
+  "272": {
+    "topics": [
+      "implementation",
+      "strings"
+    ],
+    "statement": "TeX writes an opening double quote as two backquotes ``` `` ``` and a closing one as two apostrophes `''`. Convert plain text that uses the ordinary `\"` character to the TeX form.\n\nThe first `\"` in the whole input opens a quotation, the next one closes it, the next one opens again, and so on. Quotations can span several lines, and nested quotations never happen.\n\n## Input\n\nSeveral lines of text up to the end of input. The total number of `\"` characters is even.\n\n## Output\n\nThe same text, character for character, except that every opening `\"` becomes ``` `` ``` and every closing `\"` becomes `''`.\n\n## Notes\n\nKeep everything else exactly as it is, including spaces, tabs, empty lines and any backquotes or apostrophes already in the text. Whether a `\"` opens or closes depends on all the quotes before it, not only the ones on its own line.",
+    "sample_input": "\"To be or not to be,\" quoth the Bard, \"that\nis the question\".\nThe programming contestant replied: \"I must disagree.\nTo `C' or not to `C', that is The Question!\"\n",
+    "sample_output": "``To be or not to be,'' quoth the Bard, ``that\nis the question''.\nThe programming contestant replied: ``I must disagree.\nTo `C' or not to `C', that is The Question!''\n"
+  },
+  "10008": {
+    "topics": [
+      "strings",
+      "sorting"
+    ],
+    "statement": "Count how many times each letter appears in a piece of text. Upper and lower case count as the same letter, and every other character is ignored.\n\n## Input\n\nThe first line has a positive integer `n`. The next `n` lines are the text. A line may be empty or contain spaces, digits and punctuation.\n\n## Output\n\nOne line per letter that appears at least once: the letter in upper case, a space, and its count. Print the most frequent letter first. When two letters have the same count, the one that comes first in the alphabet goes first.\n\n## Notes\n\nRead the text line by line: a line can be empty, and a line can start with spaces.",
+    "sample_input": "3\nThis is a test.\nCount me 1 2 3 4 5.\nWow!!!! Is this question easy?\n",
+    "sample_output": "S 7\nT 6\nI 5\nE 4\nO 3\nA 2\nH 2\nN 2\nU 2\nW 2\nC 1\nM 1\nQ 1\nY 1\n"
+  },
+  "10019": {
+    "topics": [
+      "implementation",
+      "math"
+    ],
+    "statement": "Take a number `M` written in decimal digits. Let `b1` be the number of 1 bits in `M` read as a decimal number, and `b2` the number of 1 bits in the same digits read as a hexadecimal number.\n\nFor example, `265` in decimal is `100001001` in binary, so `b1 = 3`. Read as hexadecimal, `0x265` is `1001100101` in binary, so `b2 = 5`.\n\n## Input\n\nThe first line has `N` (`0 < N ≤ 1000`), the number of cases. Each of the next `N` lines has one number `M` (`0 < M ≤ 9999`).\n\n## Output\n\nFor each `M`, print `b1` and `b2` separated by one space.",
+    "sample_input": "3\n265\n111\n1234\n",
+    "sample_output": "3 5\n6 3\n5 5\n"
+  },
+  "10041": {
+    "topics": [
+      "math",
+      "sorting"
+    ],
+    "statement": "Vito's relatives live on one long street. Find the house number for Vito that makes the sum of the distances to all of his relatives as small as possible, and print that sum. The distance between house numbers `a` and `b` is `|a - b|`.\n\n## Input\n\nThe first line has the number of test cases. Each test case is one line: the number of relatives `r` (`0 < r < 500`) followed by their `r` house numbers `s` (`0 < s < 30000`). Several relatives can live at the same number.\n\n## Output\n\nFor each test case, print the smallest possible sum of distances.\n\n## Notes\n\nThe best house is at the median of the house numbers.",
+    "sample_input": "2\n2 2 4\n3 2 4 6\n",
+    "sample_output": "2\n4\n"
+  },
+  "10055": {
+    "topics": [
+      "math"
+    ],
+    "statement": "Each line gives the sizes of two armies. Print how many more soldiers one army has than the other.\n\n## Input\n\nTwo non negative integers per line, up to the end of input. Neither is larger than `2^32`. The larger army can come first or second.\n\n## Output\n\nFor each line, print the absolute difference of the two numbers on its own line.\n\n## Notes\n\n`2^32` does not fit in a 32 bit integer, so use a 64 bit type such as `long long`.",
+    "sample_input": "10 12\n10 14\n100 200\n",
+    "sample_output": "2\n4\n100\n"
+  },
+  "10057": {
+    "topics": [
+      "math",
+      "sorting"
+    ],
+    "statement": "Given numbers `X1, X2, ..., Xn`, find an integer `A` that makes `|X1 - A| + |X2 - A| + ... + |Xn - A|` as small as possible.\n\n## Input\n\nSeveral blocks up to the end of input. Each block starts with `n` (`0 < n ≤ 1000000`) followed by `n` numbers, each from 0 to 65535.\n\n## Output\n\nFor each block, print three numbers separated by single spaces:\n\n1. the smallest `A` that gives the minimum sum,\n2. how many of the input numbers are themselves such a best `A`,\n3. how many different integers `A` give the minimum sum (they do not have to be in the input).\n\n## Notes\n\nThe best values of `A` are the medians. With an odd `n` there is one median. With an even `n`, every integer between the two middle numbers, both included, is a best `A`.",
+    "sample_input": "2\n10\n10\n4\n1\n2\n2\n4\n",
+    "sample_output": "10 2 1\n2 2 1\n"
+  },
+  "10093": {
+    "topics": [
+      "math",
+      "number-theory"
+    ],
+    "statement": "A number `R` is written in some base `N` with `2 ≤ N ≤ 62`, using the digits `0` to `9`, then `A` to `Z` for 10 to 35, then `a` to `z` for 36 to 61. Find the smallest base `N` in which `R` is a valid number and is divisible by `N - 1`.\n\n## Input\n\nOne number per line up to the end of input. A number may start with `+` or `-`.\n\n## Output\n\nFor each number, print the smallest such base in decimal, or `such number is impossible!` if no base from 2 to 62 works.\n\n## Notes\n\nIn base `N`, a number is divisible by `N - 1` exactly when the sum of its digits is. The base must be larger than the largest digit used. The sign does not change the answer, and the number can be very long.",
+    "sample_input": "3\n5\nA\n",
+    "sample_output": "4\n6\n11\n"
+  },
+  "10170": {
+    "topics": [
+      "math"
+    ],
+    "statement": "A hotel takes one group at a time. The first group has `S` members, and every group after it has one more member than the group before. A group with `n` members stays exactly `n` days, and the next group arrives the morning after it leaves. So with `S = 4`, the first group stays on days 1 to 4, the group of 5 on days 5 to 9, and so on.\n\nFind the size of the group staying in the hotel on day `D`.\n\n## Input\n\nOne pair `S D` per line up to the end of input, with `1 ≤ S ≤ 10000` and `1 ≤ D < 10^15`.\n\n## Output\n\nFor each pair, print the size of the group staying on day `D`.\n\n## Notes\n\n`D` is too large to fit in 32 bits. The group of size `k` leaves on day `S + (S+1) + ... + k`.",
+    "sample_input": "1 6\n3 10\n3 14\n",
+    "sample_output": "3\n5\n6\n"
+  },
+  "10193": {
+    "topics": [
+      "math",
+      "number-theory"
+    ],
+    "statement": "Two binary strings `S1` and `S2` are given. A binary string `L` builds `S` if you can subtract `L` from `S` (as binary numbers) again and again until you reach exactly `L`. A valid string has at least two digits and no leading zeros.\n\nDecide whether some valid `L` builds both `S1` and `S2`.\n\n## Input\n\nThe first line has the number of pairs `N` (`N < 10000`). Then come `2N` lines, two per pair: `S1` and then `S2`. Every string is valid and has at most 30 characters.\n\n## Output\n\nFor pair number `p` (counting from 1), print `Pair #p: All you need is love!` if such an `L` exists, or `Pair #p: Love is not all you need!` if it does not.\n\n## Notes\n\n`L` builds `S` exactly when the value of `L` divides the value of `S`. A valid `L` is at least 2.",
+    "sample_input": "5\n11011\n11000\n11011\n11001\n111111\n100\n1000000000\n110\n1010\n100\n",
+    "sample_output": "Pair #1: All you need is love!\nPair #2: Love is not all you need!\nPair #3: Love is not all you need!\nPair #4: All you need is love!\nPair #5: All you need is love!\n"
+  },
+  "10812": {
+    "topics": [
+      "math"
+    ],
+    "statement": "You know the sum `s` and the absolute difference `d` of the two final scores of a game. Find the two scores. Scores are non negative integers.\n\n## Input\n\nThe first line has the number of test cases. Each of the next lines has two non negative integers `s` and `d`.\n\n## Output\n\nFor each test case, print the two scores with the larger one first, separated by a space, or `impossible` if no two non negative integer scores have that sum and difference.",
+    "sample_input": "2\n40 20\n20 40\n",
+    "sample_output": "30 10\nimpossible\n"
+  },
+  "10908": {
+    "topics": [
+      "implementation",
+      "brute-force"
+    ],
+    "statement": "A grid of characters has `M` rows and `N` columns, with `(0, 0)` at the top left and `(M-1, N-1)` at the bottom right. For a cell `(r, c)`, find the side length of the largest square that is centred on that cell, lies inside the grid, and contains only one character.\n\nThe centre cell is always the middle of the square, so the side length is always odd, and a single cell is a square of side 1.\n\n## Input\n\nThe first line has the number of test cases `T` (`T < 21`). Each test case starts with a line `M N Q` (`M, N ≤ 100`, `Q < 21`). Then come `M` lines of `N` characters each, and then `Q` lines with a cell `r c`.\n\n## Output\n\nFor each test case, first print `M N Q` on one line. Then print the side length for each of the `Q` cells, one per line.",
+    "sample_input": "1\n7 10 4\nabbbaaaaaa\nabbbaaaaaa\nabbbaaaaaa\naaaaaaaaaa\naaaaaaaaaa\naaccaaaaaa\naaccaaaaaa\n1 2\n2 4\n4 6\n5 2\n",
+    "sample_output": "7 10 4\n3\n1\n5\n1\n"
+  },
+  "10929": {
+    "topics": [
+      "math",
+      "strings"
+    ],
+    "statement": "Decide whether a positive number is a multiple of 11.\n\n## Input\n\nOne positive number per line, with up to 1000 digits. A line with `0` ends the input.\n\n## Output\n\nFor each number, print `N is a multiple of 11.` or `N is not a multiple of 11.`, where `N` is the number exactly as it was given.\n\n## Notes\n\nThe numbers are far too long for any integer type. Work digit by digit, keeping only the remainder modulo 11.",
+    "sample_input": "112233\n30800\n2937\n323455693\n5038297\n112234\n0\n",
+    "sample_output": "112233 is a multiple of 11.\n30800 is a multiple of 11.\n2937 is a multiple of 11.\n323455693 is a multiple of 11.\n5038297 is a multiple of 11.\n112234 is not a multiple of 11.\n"
+  },
+  "11005": {
+    "topics": [
+      "math",
+      "brute-force"
+    ],
+    "statement": "A number can be written in any base from 2 to 36, using the first `b` characters of `0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ` as digits and no leading zeros. Each of these 36 characters costs some amount of ink to print. The cost of a number in a base is the sum of the costs of its digits. For each query, find the bases where printing the number is cheapest.\n\n## Input\n\nThe first line has the number of test cases (fewer than 25). Each test case starts with 4 lines of 9 integers: the costs (1 to 128) of the 36 characters in the order above. Then comes the number of queries, and then one query per line: a number from 0 to 2000000000 in decimal.\n\n## Output\n\nFor test case `X` (counting from 1), print `Case X:`. Then for each query `Y`, print `Cheapest base(s) for number Y:` followed by every cheapest base in increasing order, each with one space before it. Print a blank line between test cases.\n\n## Notes\n\n`0` is written as the single digit `0` in every base.",
+    "sample_input": "2\n10 8 12 13 15 13 13 16 9\n11 18 24 21 23 23 23 13 15\n17 33 21 23 27 26 27 19 4\n22 18 30 30 24 16 26 21 21\n5\n98329921\n12345\n800348\n14\n873645\n1 1 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 1 1\n1 1 1 1 1 1 1 1 1\n4\n0\n1\n10\n100\n",
+    "sample_output": "Case 1:\nCheapest base(s) for number 98329921: 24\nCheapest base(s) for number 12345: 13 31\nCheapest base(s) for number 800348: 31\nCheapest base(s) for number 14: 13\nCheapest base(s) for number 873645: 22\n\nCase 2:\nCheapest base(s) for number 0: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36\nCheapest base(s) for number 1: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36\nCheapest base(s) for number 10: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36\nCheapest base(s) for number 100: 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36\n"
+  },
+  "11150": {
+    "topics": [
+      "math",
+      "greedy"
+    ],
+    "statement": "A store gives one new bottle of cola for every 3 empty bottles. You buy `N` bottles. Find the largest number of bottles you can drink. You may borrow empty bottles from friends, but you must be able to give back every bottle you borrowed at the end.\n\n## Input\n\nOne integer `N` (`1 ≤ N ≤ 200`) per line, up to the end of input.\n\n## Output\n\nFor each `N`, print the largest number of bottles you can drink.\n\n## Notes\n\nWith `N = 8`: drink 8, trade 6 empties for 2, drink them, trade 3 of the 4 empties for 1 and drink it, which is 11. Borrow 1 more empty first and you can drink 12, then give back your last empty bottle.",
+    "sample_input": "8\n",
+    "sample_output": "12\n"
   }
 }

@@ -1,0 +1,413 @@
+20
+4 2 19
+ba
+bb
+aa
+aa
+3 0
+0 1
+0 1
+0 0
+3 0
+0 0
+2 0
+3 0
+3 0
+0 0
+1 1
+1 1
+3 1
+3 1
+3 0
+3 1
+0 1
+2 0
+1 1
+8 14 19
+baabababbbbbab
+aaaaaaaabbbbba
+aaaaaaaaabbbab
+aaaaaaaaaabaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaabaab
+aaaaaaaaaaabab
+aaaaaaaaaaaaab
+5 10
+0 0
+3 13
+1 9
+5 0
+1 9
+3 1
+7 4
+1 5
+4 7
+1 12
+2 10
+6 9
+4 10
+5 6
+2 10
+3 0
+5 2
+2 11
+6 9 5
+babbbbbbb
+aaaaaaaab
+aaaaaaaab
+aaaaaaaab
+aaaaaaaab
+aaaaaaaab
+3 4
+2 2
+3 6
+3 0
+1 0
+2 5 6
+abbbb
+bbbba
+1 3
+1 3
+1 2
+1 1
+0 0
+0 1
+1 3 19
+abb
+0 2
+0 1
+0 0
+0 1
+0 1
+0 0
+0 0
+0 1
+0 0
+0 1
+0 2
+0 0
+0 1
+0 1
+0 0
+0 2
+0 0
+0 1
+0 1
+1 4 14
+bbaa
+0 2
+0 0
+0 3
+0 2
+0 3
+0 3
+0 2
+0 0
+0 0
+0 3
+0 2
+0 2
+0 1
+0 2
+2 4 10
+aabb
+aabb
+1 1
+0 1
+1 3
+0 2
+1 1
+0 1
+0 3
+1 0
+1 0
+1 0
+9 13 4
+aaaaaaaabbbbb
+bbbaaaaabbbbb
+bbbaaaaabbbba
+bbbaaaaabbbba
+aaaaaaaabbbbb
+aaaaaaaabbbba
+aaaaaaaabbbbb
+aaaaaaaabbbbb
+babbbbbbbbbba
+0 0
+4 0
+7 7
+2 2
+10 8 20
+bbbbbbbb
+bbbbbbbb
+bbbbbbbb
+bbbbbbbb
+bbbbbbbb
+bbbbbbbb
+bbbbbbbb
+bbbbbbbb
+bbbbbbbb
+bbbabbbb
+6 5
+0 7
+2 3
+2 5
+2 6
+8 6
+3 0
+6 4
+5 6
+4 5
+0 2
+8 6
+1 6
+3 7
+6 6
+3 0
+6 2
+0 1
+0 4
+2 0
+9 15 2
+baaaaaaaaabaaba
+baaaaaaaaaaaaaa
+aaaaaaaaaababab
+aaaaaaaaaaabbaa
+aaaaaaaaaaabaab
+baaaaaaaaaabbaa
+aaaaaaaaaabbbba
+baaaaaaaaaaaaba
+aaaaaaaaaaababb
+4 11
+8 2
+9 10 5
+aaaaaaaaab
+aaaaaaaaaa
+aaaaaaaaaa
+aaaaaaaaaa
+aaaaaaaaaa
+aaaaaaaaaa
+aaaaaaaaaa
+aaaaaaaaab
+aaaaaaaaab
+1 3
+0 6
+5 4
+2 3
+1 6
+15 5 2
+baaba
+aaabb
+bbbbb
+bbbbb
+bbbbb
+bbbbb
+bbbbb
+babaa
+babaa
+aaaab
+bbbaa
+bbbaa
+bbbab
+baaab
+abbba
+6 0
+8 2
+14 14 12
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaabbbbbbbbaaa
+aaabbbbbbbbaaa
+aaabbbbbbbbaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+2 2
+6 6
+8 6
+11 9
+4 10
+0 9
+1 12
+7 2
+12 6
+1 3
+8 12
+11 1
+15 2 12
+ba
+bb
+ab
+ab
+bb
+ba
+bb
+bb
+aa
+aa
+bb
+bb
+ba
+bb
+bb
+8 0
+6 0
+6 1
+4 1
+11 0
+6 0
+1 1
+0 0
+3 0
+9 1
+8 0
+6 0
+9 4 16
+bbba
+aaaa
+aaaa
+aaaa
+aaaa
+bbbb
+aaaa
+baaa
+aaaa
+0 1
+0 3
+6 3
+8 1
+1 1
+6 3
+5 0
+2 2
+5 2
+8 0
+6 1
+5 1
+0 1
+5 2
+3 1
+8 0
+15 4 11
+baba
+aabb
+bbbb
+bbbb
+bbbb
+bbbb
+bbbb
+aaaa
+aaaa
+aaaa
+aaaa
+aaba
+bbaa
+abbb
+bbba
+5 1
+13 1
+4 1
+13 1
+8 1
+12 2
+5 1
+12 0
+13 1
+6 3
+12 1
+7 12 17
+aabaabbaabab
+aaaababbbbbb
+baaabbbbbbbb
+aaaaabbbbbbb
+aaaaabbbbbbb
+aaaaabbbbbbb
+aaaabbbbbbbb
+4 11
+1 9
+4 9
+5 1
+2 2
+5 7
+1 6
+3 3
+0 9
+6 11
+6 7
+5 2
+1 9
+1 5
+5 5
+4 3
+0 2
+5 15 4
+bbabbbbbbbbabba
+bbbbbbbbbbbbaaa
+bbbbbbbbbbbbaaa
+bbbbbbbbbbbabbb
+bbbbbbbbbbbabab
+2 11
+4 12
+0 12
+1 2
+14 5 18
+bbbbb
+bbbbb
+bbbbb
+bbbbb
+bbbbb
+aaabb
+bbbbb
+bbbbb
+bbbab
+baaaa
+baaaa
+baaaa
+aaaaa
+aabaa
+11 1
+3 2
+6 0
+3 3
+1 0
+10 4
+12 4
+0 1
+8 0
+12 2
+1 4
+0 2
+10 1
+3 0
+11 1
+12 0
+13 1
+1 3
+13 11 9
+aaaaaaaaaaa
+aaaaaaaaaaa
+aaaaaaaaaaa
+aaaaaaaaaaa
+aaabbbbbbaa
+aaabbbbbbaa
+aaabbbbbbaa
+aaabbaaaaaa
+aaaaaaaaaaa
+aaaaaaaaaaa
+aaaaaaaaaaa
+baaaaaaabab
+babaaaaabab
+9 7
+2 10
+1 4
+5 6
+7 9
+12 0
+6 1
+8 0
+0 10

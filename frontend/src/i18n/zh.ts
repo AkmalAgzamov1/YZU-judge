@@ -169,8 +169,8 @@ export const zh = {
     "CPE 官方有一份 {n} 題的「一顆星選集」，是最簡單的等級。重點來了：每一場 CPE 的七題當中，一定有一題出自這份清單。我們檢查了過去全部 {count} 場考試，沒有任何一場例外。",
   "So the list is your free point. Practice all {n} and you walk into the exam already knowing one of the problems. You still need a second one to pass in a single sitting, but you start from 1, not from 0.":
     "所以這份清單等於送分題。把 {n} 題都練過，進考場時你就已經會其中一題。單場通過還需要再解一題，但你是從 1 題開始，而不是從 0。",
-  "We can't know which one comes next, but the past exams show a pattern: a problem from the list has never come back within {years} years. Below is the whole list, grouped by when each problem was last asked. Start from the top. Dashed ones are not on YZU Judge, because the CPE never published test data for them, so they open the UVa statement instead.":
-    "我們無法知道下一場會出哪一題，但歷屆考試有個規律：清單裡的題目從來沒有在 {years} 年內重複出現。以下是完整清單，依照上次出題的時間分組，請從最上面開始練。虛線框的題目不在 YZU Judge 上，因為 CPE 沒有公布它們的測資，點擊會開啟 UVa 的題目敘述。",
+  "We can't know which one comes next, but the past exams show a pattern: a problem from the list has never come back within {years} years. Below is the whole list, grouped by when each problem was last asked. Start from the top.":
+    "我們無法知道下一場會出哪一題，但歷屆考試有個規律：清單裡的題目從來沒有在 {years} 年內重複出現。以下是完整清單，依照上次出題的時間分組，請從最上面開始練。",
   "Never asked yet": "從未出過",
   "On the list since the start, never picked.": "一開始就在清單上，但從沒被選中。",
   "Due again": "可能再出",

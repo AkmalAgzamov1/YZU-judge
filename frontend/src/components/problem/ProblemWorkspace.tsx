@@ -1,4 +1,4 @@
-import { Lightbulb, Monitor, PaperPlaneRight } from "@phosphor-icons/react";
+import { Lightbulb, Monitor, PaperPlaneRight, Star } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -23,6 +23,7 @@ import {
 } from "../../lib/languages";
 import { formatTime, problemLabel } from "../../lib/format";
 import { useDocumentTitle } from "../../lib/documentTitle";
+import { isStar } from "../../lib/nextCpe";
 import DifficultyLabel from "../DifficultyLabel";
 import LanguageSelect from "../LanguageSelect";
 import TopicChips from "../TopicChips";
@@ -402,7 +403,16 @@ export default function ProblemWorkspace({
               <span>{state.problem.memory_limit_mb} MB</span>
               {metaSlot}
             </div>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white">{state.problem.title}</h1>
+            <h1 className="mt-3 flex items-center gap-2 text-3xl font-semibold tracking-tight text-white">
+              <span>{state.problem.title}</span>
+              {/* Hidden in a mock exam: the real CPE doesn't say which problem is from the list. */}
+              {mockExamId == null && isStar(state.problem) && (
+                <span title={t("On the CPE one star list: every CPE has one of these")} className="shrink-0">
+                  <Star weight="fill" aria-hidden="true" className="h-6 w-6 text-yzu-yellow" />
+                  <span className="sr-only">{t("One star list")}</span>
+                </span>
+              )}
+            </h1>
             {/* Never shown during a mock exam: the real CPE gives no hints. */}
             {mockExamId == null && (hasTopics || helpAvailable) && (
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">

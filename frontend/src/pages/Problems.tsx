@@ -14,7 +14,7 @@ import { buttonSecondary, focusRing } from "../components/ui";
 import { useI18n } from "../i18n";
 import { tr } from "../i18n/translate";
 import { formatTime } from "../lib/format";
-import { STAR_UVA_IDS } from "../lib/nextCpe";
+import { isStar } from "../lib/nextCpe";
 import { buildStatuses, compareProblems, type SolveStatus } from "../lib/progress";
 import { isTopic, TOPICS, topicLabel, type Topic } from "../lib/topics";
 import TopicChips from "../components/TopicChips";
@@ -26,10 +26,6 @@ type LoadState =
   | { kind: "ready"; problems: Problem[] };
 
 const difficulties: Difficulty[] = ["easy", "medium", "hard"];
-
-function isStar(problem: Problem): boolean {
-  return problem.uva_id !== null && problem.uva_id !== undefined && STAR_UVA_IDS.has(problem.uva_id);
-}
 
 const statusFilters = ["solved", "attempted", "untried"] as const;
 type StatusFilter = (typeof statusFilters)[number];

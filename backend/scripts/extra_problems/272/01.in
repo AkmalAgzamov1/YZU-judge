@@ -1,0 +1,13 @@
+"
+still inside"
+""
+
+   
+"a" "b" "c" "d"
+Already ``TeX'' quotes and `single' ones stay as they are.
+	"tab before" and after	
+A quote at the end "
+" and one at the start.
+No quotes on this line at all.
+"""" four in a row
+\backslash and 'apostrophes' and `backquotes`

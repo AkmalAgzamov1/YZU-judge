@@ -102,6 +102,19 @@
       "cpp": "8825ba4c366d974c2b9bb5f7df98b2696694b78879697b004142e1dfe3092bf3"
     }
   },
+  "272": {
+    "hints": [
+      "Whether a quote opens or closes depends on every quote before it in the whole input, not just on its line. Keep one flag for the whole program.",
+      "Read character by character until the end of input and print everything else unchanged, newlines included."
+    ],
+    "explanation": "Read the input one character at a time. Keep a flag that says whether the next `\"` opens a quotation. On a `\"`, print ``` `` ``` or `''` depending on the flag and flip it; print every other character as it is. Reading character by character keeps empty lines, tabs and spaces exactly as they were.",
+    "python": "import sys\n\ntext = sys.stdin.read()\nout = []\nopening = True\nfor char in text:\n    if char == '\"':\n        out.append(\"``\" if opening else \"''\")\n        opening = not opening\n    else:\n        out.append(char)\nsys.stdout.write(\"\".join(out))\n",
+    "cpp": "#include <cstdio>\n\nint main() {\n    bool opening = true;\n    int c;\n    while ((c = getchar()) != EOF) {\n        if (c == '\"') {\n            fputs(opening ? \"``\" : \"''\", stdout);\n            opening = !opening;\n        } else {\n            putchar(c);\n        }\n    }\n}\n",
+    "verified": {
+      "python": "49898a62ecb875efc08c0e926fde9ebc40fa76f539a424b5fa2c7efba03c3c8a",
+      "cpp": "1ac5b872407488b7ab6d7e0e60b2996f423d8f1a38e5941b63345bcfe49ba8a0"
+    }
+  },
   "294": {
     "hints": [
       "The range has at most 10001 numbers, but each can be up to 10⁹. Trial division up to the square root for every number is too slow in Python.",
@@ -772,6 +785,19 @@
       "cpp": "75e25b54303f39aab66fa895751554fa4a3a011afca09956ca91e55806c1e416"
     }
   },
+  "10008": {
+    "hints": [
+      "Read the count with a full line, then read exactly that many lines. Lines can be empty.",
+      "Count with an array of 26, then sort the letters by count, largest first, and alphabetically on ties."
+    ],
+    "explanation": "Read `n`, then read `n` whole lines. For every letter, add one to its counter after turning it to upper case, and skip anything that is not a letter. Then sort the 26 letters by count from high to low, keeping alphabetical order for equal counts, and print the ones whose count is above zero.",
+    "python": "import sys\n\nlines = sys.stdin.read().split(\"\\n\")\nn = int(lines[0])\ncounts = {}\nfor line in lines[1:n + 1]:\n    for char in line.upper():\n        if \"A\" <= char <= \"Z\":\n            counts[char] = counts.get(char, 0) + 1\n\nfor letter, count in sorted(counts.items(), key=lambda item: (-item[1], item[0])):\n    print(letter, count)\n",
+    "cpp": "#include <algorithm>\n#include <cctype>\n#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int n;\n    string line;\n    getline(cin, line);\n    n = stoi(line);\n    int count[26] = {0};\n    for (int i = 0; i < n && getline(cin, line); i++)\n        for (char c : line)\n            if (isalpha((unsigned char)c)) count[toupper(c) - 'A']++;\n\n    int order[26];\n    for (int i = 0; i < 26; i++) order[i] = i;\n    // Most frequent first, ties in alphabetical order.\n    stable_sort(order, order + 26, [&](int a, int b) { return count[a] > count[b]; });\n    for (int i : order)\n        if (count[i] > 0) cout << char('A' + i) << ' ' << count[i] << '\\n';\n}\n",
+    "verified": {
+      "python": "762605d5acaf95a1e9cac25289357564df5a42b6fa80706817529b58952d2550",
+      "cpp": "edf9e39c76bda278199d0b63bf3d33ea6e035223a33705417cb0889fce446100"
+    }
+  },
   "10010": {
     "hints": [
       "Turn the grid and the words to lowercase first. The grid is small, so you can try every start cell for each word.",
@@ -793,6 +819,19 @@
     "verified": {
       "python": "f20cfd07e99950aedede2e9648e658529938a3ce90b3d9631a1f11b4546c0af3",
       "cpp": "3f4729b2e1949818d2c987e36b438d3c27c28917e930cd591efb12f0971e7390"
+    }
+  },
+  "10019": {
+    "hints": [
+      "You do not need to convert anything by hand: read the same digits once as decimal and once as hexadecimal.",
+      "Count the 1 bits of each value."
+    ],
+    "explanation": "Read `M` as text. Parse it as a decimal number and as a hexadecimal number (`int(word, 16)` in Python, `%x` in C). The answer is the number of 1 bits in each value, which you get by checking the lowest bit and shifting right until the value is 0.",
+    "python": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nout = []\nfor word in data[1:n + 1]:\n    b1 = bin(int(word, 10)).count(\"1\")\n    b2 = bin(int(word, 16)).count(\"1\")\n    out.append(f\"{b1} {b2}\")\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cstdio>\n\nint ones(int x) {\n    int count = 0;\n    for (; x; x >>= 1) count += x & 1;\n    return count;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    while (n--) {\n        int decimal, hex;\n        char word[16];\n        scanf(\"%s\", word);\n        sscanf(word, \"%d\", &decimal);\n        sscanf(word, \"%x\", &hex);\n        printf(\"%d %d\\n\", ones(decimal), ones(hex));\n    }\n}\n",
+    "verified": {
+      "python": "0194e7e920dd12b15e559a3ae3af9975b0e8a06ec3866e6a7d558f337642ef79",
+      "cpp": "139a6aaf11bf02a45251a7d148bd2d3a86b2a0762f3e27d1eca85bd215d7dd4c"
     }
   },
   "10035": {
@@ -820,6 +859,19 @@
       "cpp": "3e7cba2e306ad25dee3ec0c424082d2f80bad8a4d8a75b3712c5128af9fb3181"
     }
   },
+  "10041": {
+    "hints": [
+      "Where should Vito live? Moving the house one step towards the side with more relatives always shortens the total.",
+      "Sort the house numbers and take the middle one."
+    ],
+    "explanation": "The sum of distances is smallest at the median. Sort the `r` house numbers, take the one in the middle (`s[r / 2]`), and add up `|s[i] - median|` for every relative. With an even `r`, any house between the two middle numbers gives the same sum, so either middle number works.",
+    "python": "import sys\n\ndata = sys.stdin.read().split()\ncases = int(data[0])\npos = 1\nout = []\nfor _ in range(cases):\n    r = int(data[pos])\n    streets = sorted(map(int, data[pos + 1:pos + 1 + r]))\n    pos += 1 + r\n    median = streets[r // 2]\n    out.append(str(sum(abs(s - median) for s in streets)))\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <algorithm>\n#include <cstdio>\n#include <cstdlib>\nusing namespace std;\n\nint main() {\n    int cases;\n    scanf(\"%d\", &cases);\n    while (cases--) {\n        int r, s[500];\n        scanf(\"%d\", &r);\n        for (int i = 0; i < r; i++) scanf(\"%d\", &s[i]);\n        sort(s, s + r);\n        int median = s[r / 2];\n        long long total = 0;\n        for (int i = 0; i < r; i++) total += abs(s[i] - median);\n        printf(\"%lld\\n\", total);\n    }\n}\n",
+    "verified": {
+      "python": "c444f83f90d9584b3e2215244e7cccc830c7665dd5b019f0be70fa29a62db535",
+      "cpp": "70a82ca7e37ca0184556061c139e896f7dd4227619845df0cf231a11f1a9d221"
+    }
+  },
   "10050": {
     "hints": [
       "N is at most 3650, so you can simply mark every strike day in an array of days, then count the marked days that are not a Friday or Saturday."
@@ -830,6 +882,19 @@
     "verified": {
       "python": "b5096d378405077653ad143ba9a4d8120e7c171b0e6c3a163ed9c45d3777ef7e",
       "cpp": "bb9a6d425ffa1982e9383097555770bafddde2dceb6f356a22457771f9d616ff"
+    }
+  },
+  "10055": {
+    "hints": [
+      "The numbers can be as large as 2^32. What happens to a 32 bit int?",
+      "The larger number is not always the second one."
+    ],
+    "explanation": "Read pairs until the end of input and print the absolute difference of each pair. `2^32` does not fit in `int` or even `unsigned int`, so use `long long` in C++. Python integers have no limit.",
+    "python": "import sys\n\ndata = sys.stdin.read().split()\nout = []\nfor i in range(0, len(data) - 1, 2):\n    out.append(str(abs(int(data[i]) - int(data[i + 1]))))\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cstdio>\n\nint main() {\n    long long a, b;\n    while (scanf(\"%lld %lld\", &a, &b) == 2)\n        printf(\"%lld\\n\", a > b ? a - b : b - a);\n}\n",
+    "verified": {
+      "python": "298ef5584e7d19f4f2b37a3340d379142651615c1d379e4759f12f1fd93802df",
+      "cpp": "386abd3c58bb540f559dc29e7517ac56bea9cacce34bb9aded769d2a78a03cdb"
     }
   },
   "10056": {
@@ -843,6 +908,19 @@
     "verified": {
       "python": "f272ee7fe29f3b5184f58d13fa2c84f8c2e62988670060b7cad8a16afd542603",
       "cpp": "bafe4fe35d36dc43fe81c74d1bade94bf27c046f1dfa39ace38cf81da2d82ced"
+    }
+  },
+  "10057": {
+    "hints": [
+      "The sum of absolute differences is smallest at the median.",
+      "With an even count there are two middle numbers, and every integer between them is just as good."
+    ],
+    "explanation": "Sort the numbers. Let `low` be the element at index `(n - 1) / 2` and `high` the one at `n / 2`: for odd `n` they are the same median, for even `n` they are the two middle numbers. Every integer from `low` to `high` gives the minimum sum, so print `low`, then how many input numbers lie between `low` and `high` (both included), then `high - low + 1`.",
+    "python": "import sys\n\ndata = sys.stdin.buffer.read().split()\npos = 0\nout = []\nwhile pos < len(data):\n    n = int(data[pos])\n    numbers = sorted(map(int, data[pos + 1:pos + 1 + n]))\n    pos += 1 + n\n    low = numbers[(n - 1) // 2]\n    high = numbers[n // 2]\n    # Every A between the two middle numbers gives the same smallest sum.\n    in_input = sum(1 for x in numbers if low <= x <= high) if low != high else numbers.count(low)\n    out.append(f\"{low} {in_input} {high - low + 1}\")\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <algorithm>\n#include <cstdio>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    while (scanf(\"%d\", &n) == 1) {\n        vector<int> x(n);\n        for (int i = 0; i < n; i++) scanf(\"%d\", &x[i]);\n        sort(x.begin(), x.end());\n        int low = x[(n - 1) / 2], high = x[n / 2];\n        // Inputs equal to low or high are the ones that can be A.\n        int in_input = upper_bound(x.begin(), x.end(), high) - lower_bound(x.begin(), x.end(), low);\n        printf(\"%d %d %d\\n\", low, in_input, high - low + 1);\n    }\n}\n",
+    "verified": {
+      "python": "a051b0a6a36c90d4bda7dc9f79f1048542bb1996ec9d070c9b9414969a8ebbd5",
+      "cpp": "862c97e39c26232518b44fb159d40fadec63458271c5c24f5e17f7c5d8875ecb"
     }
   },
   "10062": {
@@ -893,6 +971,19 @@
       "cpp": "b526d5778cd9446c1975afb909b15524ecef9de7f8d214a71d5bb12ef9dd05c2"
     }
   },
+  "10093": {
+    "hints": [
+      "In base 10, a number is divisible by 9 exactly when its digit sum is. The same holds for any base N and N - 1.",
+      "The base has to be bigger than the largest digit. Ignore a leading + or -."
+    ],
+    "explanation": "Turn every character into its digit value and add them up, skipping a leading sign. The smallest valid base is one more than the largest digit (and at least 2). Try every base from there up to 62 and print the first `N` for which the digit sum is divisible by `N - 1`. If none works, print `such number is impossible!`.",
+    "python": "import sys\n\nDIGITS = \"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\"\n\nout = []\nfor word in sys.stdin.read().split():\n    digits = [DIGITS.index(c) for c in word.lstrip(\"+-\")]\n    total = sum(digits)\n    # In base N, a number is divisible by N - 1 exactly when its digit sum is.\n    smallest = max(2, max(digits) + 1)\n    base = next((n for n in range(smallest, 63) if total % (n - 1) == 0), None)\n    out.append(str(base) if base else \"such number is impossible!\")\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cstdio>\n\nint value(char c) {\n    if (c >= '0' && c <= '9') return c - '0';\n    if (c >= 'A' && c <= 'Z') return c - 'A' + 10;\n    return c - 'a' + 36;\n}\n\nint main() {\n    static char word[200000];\n    while (scanf(\"%s\", word) == 1) {\n        char *p = word;\n        if (*p == '+' || *p == '-') p++;\n        int largest = 0, total = 0;\n        for (; *p; p++) {\n            int d = value(*p);\n            if (d > largest) largest = d;\n            total += d;\n        }\n        int answer = 0;\n        int smallest = largest + 1 < 2 ? 2 : largest + 1;\n        // In base N, a number is divisible by N - 1 exactly when its digit sum is.\n        for (int n = smallest; n <= 62; n++)\n            if (total % (n - 1) == 0) { answer = n; break; }\n        if (answer) printf(\"%d\\n\", answer);\n        else puts(\"such number is impossible!\");\n    }\n}\n",
+    "verified": {
+      "python": "ce961eb6ad71f71131b9fe60f7fed24fc3bf63f871ecafab9558583e3fc2f58f",
+      "cpp": "191ccad6c35750a490d2021649755787be4b1e29b3b2811b0f4321126c86b2da"
+    }
+  },
   "10101": {
     "hints": [
       "Work from the largest unit down: take `n / 10⁷` for kuti, then from the rest `n / 10⁵` for lakh, then hajar and shata. Skip a unit whose part is 0.",
@@ -917,6 +1008,19 @@
     "verified": {
       "python": "230aa80deb0e1d1e4bb5c9c836f0997323c952ccc30a4faa808f5304e8bbadf4",
       "cpp": "0ee7fa28ca2e6e71c0ecd2060683a7854d9fa3f0c3dbececa8efeafda86a9f53"
+    }
+  },
+  "10170": {
+    "hints": [
+      "The group of size k leaves on day S + (S+1) + ... + k. That sum has a closed form.",
+      "D can be close to 10^15, so walking day by day is far too slow. Use a square root to jump close to the answer, then adjust."
+    ],
+    "explanation": "The group of size `k` leaves on day `(k(k+1) - (S-1)S) / 2`. You need the smallest `k` whose last day is `D` or later, that is `k(k+1) ≥ 2D + S(S-1)`. Take the integer square root of the right side as a first guess, start a little below it (but not below `S`), and increase `k` until the inequality holds. Use 64 bit integers.",
+    "python": "import sys\nfrom math import isqrt\n\nout = []\ndata = sys.stdin.read().split()\nfor i in range(0, len(data) - 1, 2):\n    s, d = int(data[i]), int(data[i + 1])\n    # The group of size k leaves on day S + (S+1) + ... + k = (k(k+1) - (S-1)S) / 2.\n    # Find the smallest k whose last day is D or later.\n    target = 2 * d + (s - 1) * s\n    k = max(s, isqrt(target) - 1)\n    while k * (k + 1) < target:\n        k += 1\n    out.append(str(k))\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cmath>\n#include <cstdio>\n\nint main() {\n    long long s, d;\n    while (scanf(\"%lld %lld\", &s, &d) == 2) {\n        // The group of size k leaves on day S + (S+1) + ... + k = (k(k+1) - (S-1)S) / 2.\n        // Find the smallest k whose last day is D or later.\n        long long target = 2 * d + (s - 1) * s;\n        long long k = (long long)sqrtl((long double)target) - 2;\n        if (k < s) k = s;\n        while (k * (k + 1) < target) k++;\n        printf(\"%lld\\n\", k);\n    }\n}\n",
+    "verified": {
+      "python": "d774e59e2a492fa068de3281e25c8f4bf9d9fccc901f1ab229107bed59a03603",
+      "cpp": "adcb130b981170c9c82b8fd15bed5cdfa82d2e7e6bea603b1962bdb59e9d4e9a"
     }
   },
   "10188": {
@@ -952,6 +1056,19 @@
     "verified": {
       "python": "4fb78943c82746f3fd527aa8a4a698a6f74f600911a67029222cba33b9269792",
       "cpp": "692c956efded2e9d9ae35af9e446d899e2b452d715eec3a254b8ab44b384a086"
+    }
+  },
+  "10193": {
+    "hints": [
+      "Subtracting L again and again until you reach L means S is a multiple of L.",
+      "So you need a common divisor of both numbers that is at least 2."
+    ],
+    "explanation": "Convert both binary strings to integers. `L` builds `S` exactly when `L` divides `S`, so some valid `L` builds both strings when the two numbers have a common divisor of at least 2. That is the case exactly when their greatest common divisor is bigger than 1. 30 binary digits fit in a 32 bit integer.",
+    "python": "import sys\nfrom math import gcd\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nout = []\nfor p in range(1, n + 1):\n    a, b = int(data[2 * p - 1], 2), int(data[2 * p], 2)\n    # A common L exists exactly when both numbers share a factor bigger than 1.\n    message = \"All you need is love!\" if gcd(a, b) > 1 else \"Love is not all you need!\"\n    out.append(f\"Pair #{p}: {message}\")\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cstdio>\n\nlong long gcd(long long a, long long b) { return b ? gcd(b, a % b) : a; }\n\nlong long parse(const char *s) {\n    long long x = 0;\n    for (; *s; s++) x = x * 2 + (*s - '0');\n    return x;\n}\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    for (int p = 1; p <= n; p++) {\n        char a[64], b[64];\n        scanf(\"%s %s\", a, b);\n        // A common L exists exactly when both numbers share a factor bigger than 1.\n        bool love = gcd(parse(a), parse(b)) > 1;\n        printf(\"Pair #%d: %s\\n\", p, love ? \"All you need is love!\" : \"Love is not all you need!\");\n    }\n}\n",
+    "verified": {
+      "python": "dd222141c7fee51054c6dd403e1414d9471cc75a9b394b9b7f8386f75c3d2078",
+      "cpp": "b58eb3a46a3bc4401efdaa01470eaa6832856557bda5d911ffbeb4c961dcde87"
     }
   },
   "10200": {
@@ -1355,6 +1472,19 @@
       "cpp": "0d342e58597e77a88a4b574b9a41913021af6026548d41aee42e04f7b852265f"
     }
   },
+  "10812": {
+    "hints": [
+      "If the scores are a and b with a ≥ b, then a + b = s and a - b = d. Solve for a and b.",
+      "When are the solutions not non negative integers?"
+    ],
+    "explanation": "From `a + b = s` and `a - b = d` you get `a = (s + d) / 2` and `b = (s - d) / 2`. The answer is `impossible` when `d > s` (then `b` would be negative) or when `s + d` is odd (then the scores would not be integers). Otherwise print `a` and `b`.",
+    "python": "import sys\n\ndata = sys.stdin.read().split()\nn = int(data[0])\nout = []\nfor i in range(n):\n    s, d = int(data[1 + 2 * i]), int(data[2 + 2 * i])\n    if d > s or (s + d) % 2:\n        out.append(\"impossible\")\n    else:\n        out.append(f\"{(s + d) // 2} {(s - d) // 2}\")\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cstdio>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    while (n--) {\n        long long s, d;\n        scanf(\"%lld %lld\", &s, &d);\n        if (d > s || (s + d) % 2) puts(\"impossible\");\n        else printf(\"%lld %lld\\n\", (s + d) / 2, (s - d) / 2);\n    }\n}\n",
+    "verified": {
+      "python": "2ec4aeb25f2266b1fae96f84a40cf256ac5d2dc3d2ed041638f5fd103e800ecc",
+      "cpp": "3b9fc1808c6c5c03323a47583131d9c97cfdc8fa27735d8fdc8c93da1793ceef"
+    }
+  },
   "10815": {
     "hints": [
       "Turn every character that is not a letter into a space, lower the case, and then split into words.",
@@ -1381,6 +1511,19 @@
       "cpp": "3c0079fc8b15eb2f4db1ff887bf11b5bd9ce80b1fd9062d983dae231d97bdc34"
     }
   },
+  "10908": {
+    "hints": [
+      "A square centred on a cell grows one ring at a time: side 1, then 3, then 5.",
+      "Stop growing as soon as the next ring leaves the grid or contains a different character."
+    ],
+    "explanation": "For each query, start with the single centre cell. Try to add the next ring at distance `k + 1`: it must stay inside the grid, and every cell on its four sides must equal the centre character. Keep growing while that works; the answer is `2k + 1`. The grid is at most 100 by 100 and there are few queries, so this direct check is fast. Remember to print `M N Q` before the answers of each test case.",
+    "python": "import sys\n\ndata = sys.stdin.read().split()\npos = 0\n\n\ndef take():\n    global pos\n    pos += 1\n    return data[pos - 1]\n\n\nout = []\nfor _ in range(int(take())):\n    m, n, q = int(take()), int(take()), int(take())\n    grid = [take() for _ in range(m)]\n    out.append(f\"{m} {n} {q}\")\n    for _ in range(q):\n        r, c = int(take()), int(take())\n        center = grid[r][c]\n        k = 0\n        # Grow the square one ring at a time while the new ring stays inside and matches.\n        while True:\n            t = k + 1\n            if r - t < 0 or c - t < 0 or r + t >= m or c + t >= n:\n                break\n            rows_ok = all(grid[r - t][j] == center and grid[r + t][j] == center for j in range(c - t, c + t + 1))\n            cols_ok = all(grid[i][c - t] == center and grid[i][c + t] == center for i in range(r - t, r + t + 1))\n            if not (rows_ok and cols_ok):\n                break\n            k = t\n        out.append(str(2 * k + 1))\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cstdio>\n\nchar grid[105][105];\n\nint main() {\n    int t;\n    scanf(\"%d\", &t);\n    while (t--) {\n        int m, n, q;\n        scanf(\"%d %d %d\", &m, &n, &q);\n        for (int i = 0; i < m; i++) scanf(\"%s\", grid[i]);\n        printf(\"%d %d %d\\n\", m, n, q);\n        while (q--) {\n            int r, c, k = 0;\n            scanf(\"%d %d\", &r, &c);\n            char center = grid[r][c];\n            // Grow the square one ring at a time while the new ring stays inside and matches.\n            for (;;) {\n                int s = k + 1;\n                if (r - s < 0 || c - s < 0 || r + s >= m || c + s >= n) break;\n                bool ok = true;\n                for (int j = c - s; j <= c + s && ok; j++)\n                    ok = grid[r - s][j] == center && grid[r + s][j] == center;\n                for (int i = r - s; i <= r + s && ok; i++)\n                    ok = grid[i][c - s] == center && grid[i][c + s] == center;\n                if (!ok) break;\n                k = s;\n            }\n            printf(\"%d\\n\", 2 * k + 1);\n        }\n    }\n}\n",
+    "verified": {
+      "python": "d6a81430fa83b94a4b74ee603119dd9a33e070279bcd82b959f59c81bb131611",
+      "cpp": "567d20c9b755ab971d37ff077e2bf76890f8d11f9978d8726ec27f43db004aa9"
+    }
+  },
   "10921": {
     "hints": [],
     "explanation": "Map each capital letter to its keypad digit (a lookup string like `\"22233344455566677778889999\"` indexed by `letter - 'A'` does it) and leave hyphens and digits unchanged. While converting, count the letters and the hyphens, then print the number and both counts.",
@@ -1402,6 +1545,19 @@
     "verified": {
       "python": "a3e06ff8b4a4abbf89e475d40e42e92857b774619886c930e9ae82695299be04",
       "cpp": "ed3de22d2a7aa8705103a4e6254f86b94b816952ea8cddcb44b7d49a96fca0d0"
+    }
+  },
+  "10929": {
+    "hints": [
+      "A 1000 digit number does not fit in any integer type, but you only need its remainder.",
+      "Go through the digits from left to right and keep (remainder * 10 + digit) % 11."
+    ],
+    "explanation": "Read each number as a string and stop at the line `0`. Compute the remainder modulo 11 digit by digit: `rest = (rest * 10 + digit) % 11`. Print the number exactly as it was read, followed by ` is a multiple of 11.` when the remainder is 0 and ` is not a multiple of 11.` otherwise.",
+    "python": "import sys\n\nout = []\nfor word in sys.stdin.read().split():\n    if word == \"0\":\n        break\n    verdict = \"is\" if int(word) % 11 == 0 else \"is not\"\n    out.append(f\"{word} {verdict} a multiple of 11.\")\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cstdio>\n#include <cstring>\n\nint main() {\n    char word[1105];\n    while (scanf(\"%s\", word) == 1 && strcmp(word, \"0\") != 0) {\n        int rest = 0;\n        for (char *p = word; *p; p++) rest = (rest * 10 + (*p - '0')) % 11;\n        printf(\"%s is %sa multiple of 11.\\n\", word, rest == 0 ? \"\" : \"not \");\n    }\n}\n",
+    "verified": {
+      "python": "f7602b257cced881f500e219fad4b297295aae97ed0409e03d933843e14c3d5d",
+      "cpp": "5d46269e30ea7d61e978561e3bea3a69f3d577d6bff54d19796362e8bb4bc319"
     }
   },
   "10931": {
@@ -1438,6 +1594,19 @@
     "verified": {
       "python": "4bc4256b26b451bd94851c71ee6ce28cbcc2d80732e171383197fa2a9b2e0a55",
       "cpp": "90ef7ab52b09ef66af8ed3fce775d48154b8086ea4c6d05e2bbffde0b098744c"
+    }
+  },
+  "11005": {
+    "hints": [
+      "There are only 35 bases. Just compute the cost in every one of them.",
+      "Do not forget 0, which is the single digit 0 in every base, and the blank line between cases."
+    ],
+    "explanation": "For each query, compute its cost in every base from 2 to 36 by repeatedly taking `number % base` as the next digit and adding that digit's cost. The number 0 costs `cost[0]`. Find the smallest cost and print every base that reaches it, in increasing order. Print `Case X:` before each case and an empty line between cases, but not after the last one.",
+    "python": "import sys\n\ndata = sys.stdin.read().split()\npos = 0\n\n\ndef take():\n    global pos\n    pos += 1\n    return int(data[pos - 1])\n\n\ndef cost_in(number, base, cost):\n    if number == 0:\n        return cost[0]\n    total = 0\n    while number:\n        total += cost[number % base]\n        number //= base\n    return total\n\n\nout = []\nfor case in range(1, take() + 1):\n    if case > 1:\n        out.append(\"\")\n    cost = [take() for _ in range(36)]\n    out.append(f\"Case {case}:\")\n    for _ in range(take()):\n        number = take()\n        costs = {base: cost_in(number, base, cost) for base in range(2, 37)}\n        best = min(costs.values())\n        bases = \" \".join(str(base) for base in range(2, 37) if costs[base] == best)\n        out.append(f\"Cheapest base(s) for number {number}: {bases}\")\nprint(\"\\n\".join(out))\n",
+    "cpp": "#include <cstdio>\n\nint cost[36];\n\nint cost_in(long long number, int base) {\n    if (number == 0) return cost[0];\n    int total = 0;\n    for (; number; number /= base) total += cost[number % base];\n    return total;\n}\n\nint main() {\n    int cases;\n    scanf(\"%d\", &cases);\n    for (int c = 1; c <= cases; c++) {\n        if (c > 1) printf(\"\\n\");\n        for (int i = 0; i < 36; i++) scanf(\"%d\", &cost[i]);\n        printf(\"Case %d:\\n\", c);\n        int queries;\n        scanf(\"%d\", &queries);\n        while (queries--) {\n            long long number;\n            scanf(\"%lld\", &number);\n            int costs[37], best = 1 << 30;\n            for (int b = 2; b <= 36; b++) {\n                costs[b] = cost_in(number, b);\n                if (costs[b] < best) best = costs[b];\n            }\n            printf(\"Cheapest base(s) for number %lld:\", number);\n            for (int b = 2; b <= 36; b++)\n                if (costs[b] == best) printf(\" %d\", b);\n            printf(\"\\n\");\n        }\n    }\n}\n",
+    "verified": {
+      "python": "1618d8d2919f2c7575159e37c5b9c6ae1a091457e43541b45a77d56e9d0589b2",
+      "cpp": "14233ca20a70897489240e7065ee4490b9dd058224efc0363e9254e2a7d460f8"
     }
   },
   "11039": {
@@ -1502,6 +1671,19 @@
     "verified": {
       "python": "c16484d56245864849b0b0c26da5c495f07cb3b18cba9ef5b79e2d5f595cdb3e",
       "cpp": "3c77a93194e131ef150e875ea6d33d7e1478b57d9c815147d2a41fdf1abb89b5"
+    }
+  },
+  "11150": {
+    "hints": [
+      "Try small N by hand: 1, 2, 3, 4. How much does borrowing one bottle help?",
+      "Every 2 bottles you drink can be turned into one more."
+    ],
+    "explanation": "Without borrowing, trade 3 empties for 1 full bottle while you can. Borrowing helps when you end with 2 empties: borrow 1, trade 3, drink, and return the last empty. Both together give `N + N / 2` (integer division). You can also simulate: while you have at least 3 empties, trade them; if 2 are left, add one more bottle.",
+    "python": "import sys\n\n# Every 2 bottles you drink leave enough empties, with one borrowed, for one more.\nprint(\"\\n\".join(str(n + n // 2) for n in map(int, sys.stdin.read().split())))\n",
+    "cpp": "#include <cstdio>\n\nint main() {\n    int n;\n    // Every 2 bottles you drink leave enough empties, with one borrowed, for one more.\n    while (scanf(\"%d\", &n) == 1) printf(\"%d\\n\", n + n / 2);\n}\n",
+    "verified": {
+      "python": "398f1733b2df0c92fbec4bc1deafca19134a405b741daf8553e60025d84ceb2e",
+      "cpp": "a678b602deaae8f198dc3a988234387e8928b16302034a7427ae0f6965048458"
     }
   },
   "11192": {
