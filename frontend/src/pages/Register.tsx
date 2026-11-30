@@ -99,7 +99,7 @@ export default function Register() {
           label={t("Email")}
           type="email"
           autoComplete="email"
-          placeholder="s1131234@mail.yzu.edu.tw"
+          placeholder="you@gmail.com"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           error={errors.email && t(errors.email)}
