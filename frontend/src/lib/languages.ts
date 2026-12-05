@@ -90,6 +90,9 @@ public class Main {
 
 const PREFERRED_KEY = "yzu-judge:language";
 
+// What a student sees before they pick a language themselves: the CPE MinGW compiler.
+export const DEFAULT_LANGUAGE: Language = "c_gcc";
+
 export function isLanguage(value: string): value is Language {
   return LANGUAGES.some((language) => language.id === value);
 }
@@ -98,9 +101,9 @@ export function isLanguage(value: string): value is Language {
 export function loadPreferredLanguage(): Language {
   try {
     const stored = localStorage.getItem(PREFERRED_KEY);
-    return stored && isLanguage(stored) ? stored : "python";
+    return stored && isLanguage(stored) ? stored : DEFAULT_LANGUAGE;
   } catch {
-    return "python";
+    return DEFAULT_LANGUAGE;
   }
 }
 
