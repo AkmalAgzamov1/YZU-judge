@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { adminApi, ApiError, type AdminUser } from "../../api/client";
 import Message from "../../components/Message";
 import { buttonSecondary, focusRing } from "../../components/ui";
@@ -13,11 +13,96 @@ type LoadState =
 
 const columns = "md:grid-cols-[1fr_120px_96px_80px_128px]";
 
+type SortKey = "joined" | "submissions" | "solved" | "last";
+type SortDir = "asc" | "desc";
+
+const sortLabels: Record<SortKey, string> = {
+  joined: "Joined",
+  submissions: "Submissions",
+  solved: "Solved",
+  last: "Last submit",
+};
+
+function isSortKey(value: string | null): value is SortKey {
+  return value === "joined" || value === "submissions" || value === "solved" || value === "last";
+}
+
+function time(value: string | null | undefined): number {
+  return value ? new Date(value).getTime() : 0;
+}
+
+// Numbers first: most solved, most submissions or most recent on top. Ties fall back to the other count.
+function compareUsers(a: AdminUser, b: AdminUser, key: SortKey): number {
+  switch (key) {
+    case "joined":
+      return time(a.created_at) - time(b.created_at) || a.id - b.id;
+    case "submissions":
+      return a.submissions - b.submissions || a.solved - b.solved;
+    case "solved":
+      return a.solved - b.solved || a.submissions - b.submissions;
+    case "last":
+      return time(a.last_submission_at) - time(b.last_submission_at);
+  }
+}
+
+function SortButton({
+  sortKey,
+  active,
+  dir,
+  align,
+  onSort,
+}: {
+  sortKey: SortKey;
+  active: boolean;
+  dir: SortDir;
+  align: "left" | "right";
+  onSort: (key: SortKey) => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSort(sortKey)}
+      aria-label={`Sort by ${sortLabels[sortKey].toLowerCase()}${active ? `, now ${dir === "desc" ? "descending" : "ascending"}` : ""}`}
+      className={`inline-flex items-center gap-1 rounded transition duration-300 ease-soft hover:text-white ${
+        align === "right" ? "justify-self-end" : "justify-self-start"
+      } ${active ? "text-white" : ""} ${focusRing}`}
+    >
+      {sortLabels[sortKey]}
+      <span aria-hidden="true" className={active ? "" : "invisible"}>
+        {dir === "desc" ? "↓" : "↑"}
+      </span>
+    </button>
+  );
+}
+
 export default function AdminUsers() {
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [verifyingId, setVerifyingId] = useState<number | null>(null);
   const [verifyError, setVerifyError] = useState("");
+  const [params, setParams] = useSearchParams();
+
+  const sortParam = params.get("sort");
+  const sortKey: SortKey = isSortKey(sortParam) ? sortParam : "joined";
+  const sortDir: SortDir = params.get("dir") === "asc" || params.get("dir") === "desc"
+    ? (params.get("dir") as SortDir)
+    : sortKey === "joined"
+      ? "asc"
+      : "desc";
+
+  function sortBy(key: SortKey) {
+    // A second click on the same column flips the order; a new column starts with the biggest on top.
+    const dir: SortDir = key === sortKey ? (sortDir === "desc" ? "asc" : "desc") : key === "joined" ? "asc" : "desc";
+    const next = new URLSearchParams(params);
+    if (key === "joined" && dir === "asc") {
+      next.delete("sort");
+      next.delete("dir");
+    } else {
+      next.set("sort", key);
+      next.set("dir", dir);
+    }
+    setParams(next, { replace: true });
+  }
 
   async function verify(id: number) {
     setVerifyingId(id);
@@ -57,6 +142,12 @@ export default function AdminUsers() {
   }, [attempt]);
 
   const totalSubmissions = state.kind === "ready" ? state.users.reduce((sum, user) => sum + user.submissions, 0) : 0;
+
+  const sortedUsers = useMemo(() => {
+    if (state.kind !== "ready") return [];
+    const sign = sortDir === "desc" ? -1 : 1;
+    return [...state.users].sort((a, b) => sign * compareUsers(a, b, sortKey));
+  }, [state, sortKey, sortDir]);
 
   return (
     <AdminLayout
@@ -140,15 +231,35 @@ export default function AdminUsers() {
 
       {state.kind === "ready" && state.users.length > 0 && (
         <>
-          <div aria-hidden="true" className={`hidden gap-4 px-3 pb-3 font-mono text-xs text-neutral-500 md:grid ${columns}`}>
+          <label className="mb-3 flex items-center gap-2 px-3 font-mono text-xs text-neutral-500 md:hidden">
+            Sort by
+            <select
+              value={`${sortKey}:${sortDir}`}
+              onChange={(event) => {
+                const [key, dir] = event.target.value.split(":") as [SortKey, SortDir];
+                const next = new URLSearchParams(params);
+                next.set("sort", key);
+                next.set("dir", dir);
+                setParams(next, { replace: true });
+              }}
+              className={`rounded border border-white/10 bg-ink-2 px-2 py-1 text-sm text-white ${focusRing}`}
+            >
+              <option value="joined:asc">Joined, oldest first</option>
+              <option value="joined:desc">Joined, newest first</option>
+              <option value="submissions:desc">Most submissions</option>
+              <option value="solved:desc">Most solved</option>
+              <option value="last:desc">Last submit, recent first</option>
+            </select>
+          </label>
+          <div className={`hidden gap-4 px-3 pb-3 font-mono text-xs text-neutral-500 md:grid ${columns}`}>
             <span>User</span>
-            <span>Joined</span>
-            <span className="text-right">Submissions</span>
-            <span className="text-right">Solved</span>
-            <span className="text-right">Last submit</span>
+            <SortButton sortKey="joined" active={sortKey === "joined"} dir={sortDir} align="left" onSort={sortBy} />
+            <SortButton sortKey="submissions" active={sortKey === "submissions"} dir={sortDir} align="right" onSort={sortBy} />
+            <SortButton sortKey="solved" active={sortKey === "solved"} dir={sortDir} align="right" onSort={sortBy} />
+            <SortButton sortKey="last" active={sortKey === "last"} dir={sortDir} align="right" onSort={sortBy} />
           </div>
           <ul className="divide-y divide-white/10 border-y border-white/10">
-            {state.users.map((user) => (
+            {sortedUsers.map((user) => (
               <li key={user.id}>
                 <Link
                   to={`/admin/submissions?user=${user.id}`}
