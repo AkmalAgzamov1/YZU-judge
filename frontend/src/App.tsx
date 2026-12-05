@@ -10,6 +10,7 @@ import Landing from "./pages/Landing";
 import Learn from "./pages/Learn";
 import Legal from "./pages/Legal";
 import Login from "./pages/Login";
+import Messages from "./pages/Messages";
 import MockHome from "./pages/MockHome";
 import NotFound from "./pages/NotFound";
 import Problems from "./pages/Problems";
@@ -27,6 +28,8 @@ const AdminPapers = lazy(() => import("./pages/admin/AdminPapers"));
 const AdminPaperEdit = lazy(() => import("./pages/admin/AdminPaperEdit"));
 const AdminUsers = lazy(() => import("./pages/admin/AdminUsers"));
 const AdminSubmissions = lazy(() => import("./pages/admin/AdminSubmissions"));
+const AdminMessages = lazy(() => import("./pages/admin/AdminMessages"));
+const AdminMessageThread = lazy(() => import("./pages/admin/AdminMessageThread"));
 
 const pageFallback = <div className="min-h-svh bg-ink-0" />;
 
@@ -63,6 +66,7 @@ export default function App() {
           <Route element={<RequireAuth />}>
             <Route path="/account" element={<Account />} />
             <Route path="/submissions" element={<Submissions />} />
+            <Route path="/messages" element={<Messages />} />
             <Route path="/mock" element={<MockHome />} />
             <Route
               path="/mock/:id"
@@ -89,6 +93,8 @@ export default function App() {
             <Route path="/admin/papers/:id" element={<Suspense fallback={pageFallback}><AdminPaperEdit /></Suspense>} />
             <Route path="/admin/users" element={<Suspense fallback={pageFallback}><AdminUsers /></Suspense>} />
             <Route path="/admin/submissions" element={<Suspense fallback={pageFallback}><AdminSubmissions /></Suspense>} />
+            <Route path="/admin/messages" element={<Suspense fallback={pageFallback}><AdminMessages /></Suspense>} />
+            <Route path="/admin/messages/:userId" element={<Suspense fallback={pageFallback}><AdminMessageThread /></Suspense>} />
           </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>

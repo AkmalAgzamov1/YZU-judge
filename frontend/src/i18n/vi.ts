@@ -667,6 +667,22 @@ export const vi = {
   // API client
   "Cannot connect to the server. Is the backend running?": "Không kết nối được với máy chủ. Hệ thống phụ trợ có đang chạy không?",
   "Request failed ({status})": "Yêu cầu thất bại ({status})",
+
+  // Messages with the team
+  "Messages": "Tin nhắn",
+  "unread": "chưa đọc",
+  "Your account, {count} unread messages": "Tài khoản của bạn, {count} tin nhắn chưa đọc",
+  "The message could not be sent.": "Không gửi được tin nhắn.",
+  "Seen": "Đã xem",
+  "Ctrl + Enter to send": "Ctrl + Enter để gửi",
+  "Send": "Gửi",
+  "Messages could not be loaded.": "Không tải được tin nhắn.",
+  "Messages from the YZU Judge team. You can reply to them here.": "Tin nhắn từ đội YZU Judge. Bạn có thể trả lời ngay tại đây.",
+  "Loading messages": "Đang tải tin nhắn",
+  "YZU Judge team": "Đội YZU Judge",
+  "You": "Bạn",
+  "No messages yet. When the YZU Judge team writes to you, it shows up here and you can reply.": "Chưa có tin nhắn nào. Khi đội YZU Judge nhắn cho bạn, tin nhắn sẽ hiện ở đây và bạn có thể trả lời.",
+  "Write a message…": "Viết tin nhắn…",
 };
 
 // Messages the server sends in English, by their exact text.
@@ -711,6 +727,10 @@ export const apiMessages: Record<string, string> = {
   "No such test run": "Không tìm thấy lần chạy thử này",
   "You can only access your own test runs": "Bạn chỉ có thể truy cập các lần chạy thử của mình",
   "This problem has no sample tests yet.": "Bài này chưa có test mẫu.",
+  "You are sending messages too fast. Wait a few minutes and try again.": "Bạn gửi tin nhắn quá nhanh. Hãy đợi vài phút rồi thử lại.",
+  "Write a message first.": "Hãy viết tin nhắn trước.",
+  "The message is too long. Keep it under 2000 characters.": "Tin nhắn quá dài. Hãy giữ dưới 2000 ký tự.",
+  "You can reply once the YZU Judge team writes to you.": "Bạn có thể trả lời sau khi đội YZU Judge nhắn cho bạn.",
 };
 
 // Server messages with a number in them.

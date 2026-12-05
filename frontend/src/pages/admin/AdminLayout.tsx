@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { NavLink } from "react-router-dom";
+import { useAuth } from "../../auth/AuthContext";
 import AppShell from "../../components/AppShell";
+import { useUnreadMessages } from "../../lib/unreadMessages";
 import { focusRing } from "../../components/ui";
 
 const tabClass = ({ isActive }: { isActive: boolean }) =>
@@ -16,6 +18,9 @@ interface AdminLayoutProps {
 }
 
 export default function AdminLayout({ title, description, actions, children }: AdminLayoutProps) {
+  const { user } = useAuth();
+  const unread = useUnreadMessages(user != null, user?.is_admin ?? false).admin;
+
   return (
     <AppShell>
       <div className="mx-auto max-w-6xl py-12">
@@ -31,6 +36,16 @@ export default function AdminLayout({ title, description, actions, children }: A
           </NavLink>
           <NavLink to="/admin/submissions" className={tabClass}>
             Submissions
+          </NavLink>
+          <NavLink to="/admin/messages" className={tabClass}>
+            Messages
+            {unread > 0 && (
+              <span className="ml-1.5 rounded-full bg-yzu-yellow px-1.5 font-mono text-xs font-semibold text-black">
+                <span className="sr-only">, </span>
+                {unread}
+                <span className="sr-only"> unread</span>
+              </span>
+            )}
           </NavLink>
         </nav>
 

@@ -63,9 +63,14 @@ function SubmissionList({ userId }: { userId?: number }) {
       }
       actions={
         userId != null && (
-          <button type="button" className={buttonSecondary} onClick={() => setParams({})}>
-            Show everyone
-          </button>
+          <>
+            <Link to={`/admin/messages/${userId}`} className={buttonSecondary}>
+              Message {filteredName ?? "this user"}
+            </Link>
+            <button type="button" className={buttonSecondary} onClick={() => setParams({})}>
+              Show everyone
+            </button>
+          </>
         )
       }
     >

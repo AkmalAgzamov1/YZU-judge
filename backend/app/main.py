@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from .routers import problems, users, testcases, submissions, cpe_papers, mock_exams, problem_help, admin, runs
+from .routers import problems, users, testcases, submissions, cpe_papers, mock_exams, problem_help, admin, runs, messages
 from fastapi.middleware.cors import CORSMiddleware
 from .config import API_DOCS, CORS_ORIGINS
 
@@ -18,6 +18,8 @@ app.include_router(cpe_papers.router)
 app.include_router(mock_exams.router)
 app.include_router(problem_help.router)
 app.include_router(admin.router)
+app.include_router(messages.router)
+app.include_router(messages.admin_router)
 
 origins = CORS_ORIGINS
 

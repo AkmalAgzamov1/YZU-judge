@@ -16,11 +16,11 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   en: {
     privacy: {
       title: "Privacy policy",
-      updated: "November 10, 2026",
+      updated: "December 5, 2026",
       sections: [
         {
           heading: "What we store",
-          body: "Your username, your email address, a hashed version of your password, the code you submit and the verdicts it receives. Nothing else.",
+          body: "Your username, your email address, a hashed version of your password, the code you submit, the verdicts it receives, and the messages you exchange with the YZU Judge team. Nothing else.",
         },
         {
           heading: "Why we store it",
@@ -62,11 +62,11 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   zh: {
     privacy: {
       title: "隱私權政策",
-      updated: "2026 年 11 月 10 日",
+      updated: "2026 年 12 月 5 日",
       sections: [
         {
           heading: "我們保存哪些資料",
-          body: "你的使用者名稱、電子郵件、經過雜湊處理的密碼、你提交的程式碼，以及評測結果。僅此而已。",
+          body: "你的使用者名稱、電子郵件、經過雜湊處理的密碼、你提交的程式碼、評測結果，以及你和 YZU Judge 團隊往來的訊息。僅此而已。",
         },
         {
           heading: "為什麼保存",
@@ -108,11 +108,11 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   vi: {
     privacy: {
       title: "Chính sách bảo mật",
-      updated: "Ngày 10 tháng 11 năm 2026",
+      updated: "Ngày 5 tháng 12 năm 2026",
       sections: [
         {
           heading: "Chúng tôi lưu những gì",
-          body: "Tên đăng nhập, địa chỉ email, một bản băm của mật khẩu, code bạn nộp và các kết quả chấm nó nhận được. Không có gì khác.",
+          body: "Tên đăng nhập, địa chỉ email, một bản băm của mật khẩu, code bạn nộp, các kết quả chấm nó nhận được, và các tin nhắn giữa bạn với đội YZU Judge. Không có gì khác.",
         },
         {
           heading: "Vì sao chúng tôi lưu",
@@ -154,11 +154,11 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   ru: {
     privacy: {
       title: "Политика конфиденциальности",
-      updated: "10 ноября 2026",
+      updated: "5 декабря 2026",
       sections: [
         {
           heading: "Что мы храним",
-          body: "Твой логин, адрес email, хеш пароля, отправленный код и полученные вердикты. Ничего больше.",
+          body: "Твой логин, адрес email, хеш пароля, отправленный код, полученные вердикты и сообщения, которыми ты обмениваешься с командой YZU Judge. Ничего больше.",
         },
         {
           heading: "Зачем мы это храним",
@@ -200,11 +200,11 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   id: {
     privacy: {
       title: "Kebijakan privasi",
-      updated: "10 November 2026",
+      updated: "5 Desember 2026",
       sections: [
         {
           heading: "Apa yang kami simpan",
-          body: "Nama pengguna, alamat email, versi ter-hash kata sandimu, kode yang kamu kirim, dan verdict yang diperolehnya. Tidak ada yang lain.",
+          body: "Nama pengguna, alamat email, versi ter-hash kata sandimu, kode yang kamu kirim, verdict yang diperolehnya, dan pesan antara kamu dan tim YZU Judge. Tidak ada yang lain.",
         },
         {
           heading: "Kenapa kami menyimpannya",

@@ -667,6 +667,22 @@ export const zh = {
   // API client
   "Cannot connect to the server. Is the backend running?": "無法連線到伺服器，請稍後再試。",
   "Request failed ({status})": "請求失敗（{status}）",
+
+  // Messages with the team
+  "Messages": "訊息",
+  "unread": "則未讀",
+  "Your account, {count} unread messages": "你的帳號，{count} 則未讀訊息",
+  "The message could not be sent.": "訊息無法送出。",
+  "Seen": "已讀",
+  "Ctrl + Enter to send": "按 Ctrl + Enter 送出",
+  "Send": "送出",
+  "Messages could not be loaded.": "無法載入訊息。",
+  "Messages from the YZU Judge team. You can reply to them here.": "YZU Judge 團隊傳給你的訊息，可以直接在這裡回覆。",
+  "Loading messages": "正在載入訊息",
+  "YZU Judge team": "YZU Judge 團隊",
+  "You": "你",
+  "No messages yet. When the YZU Judge team writes to you, it shows up here and you can reply.": "目前沒有訊息。YZU Judge 團隊傳訊息給你時，會出現在這裡，你也可以回覆。",
+  "Write a message…": "輸入訊息…",
 };
 
 // Messages the server sends in English, by their exact text.
@@ -711,6 +727,10 @@ export const apiMessages: Record<string, string> = {
   "No such test run": "找不到這次測試執行",
   "You can only access your own test runs": "你只能存取自己的測試執行",
   "This problem has no sample tests yet.": "這題還沒有範例測資。",
+  "You are sending messages too fast. Wait a few minutes and try again.": "你送出訊息的速度太快了。請等幾分鐘再試。",
+  "Write a message first.": "請先輸入訊息。",
+  "The message is too long. Keep it under 2000 characters.": "訊息太長了，請少於 2000 個字元。",
+  "You can reply once the YZU Judge team writes to you.": "等 YZU Judge 團隊先傳訊息給你之後，你就可以回覆。",
 };
 
 // Server messages with a number in them.

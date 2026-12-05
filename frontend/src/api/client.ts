@@ -59,6 +59,20 @@ type AdminUser = components["schemas"]["AdminUserOut"];
 
 type AdminSubmission = components["schemas"]["AdminSubmissionOut"];
 
+type ChatMessage = components["schemas"]["MessageOut"];
+
+type AdminChatMessage = components["schemas"]["AdminMessageOut"];
+
+type AdminThreadSummary = components["schemas"]["AdminThreadSummary"];
+
+type AdminThread = components["schemas"]["AdminThread"];
+
+type UnreadCount = components["schemas"]["UnreadCount"];
+
+type Inbox = components["schemas"]["Inbox"];
+
+type MessageName = components["schemas"]["MessageName"];
+
 export const SESSION_EXPIRED_EVENT = "yzu-judge:session-expired";
 
 export class ApiError extends Error {
@@ -294,8 +308,60 @@ export const mockExamsApi = {
   },
 };
 
+// The signed in student's one conversation with the YZU Judge team.
+export const messagesApi = {
+  list(): Promise<ChatMessage[]> {
+    return request<ChatMessage[]>("/messages");
+  },
+
+  // open is false until the team writes first; students can only reply.
+  unread(): Promise<Inbox> {
+    return request<Inbox>("/messages/unread");
+  },
+
+  markRead(): Promise<unknown> {
+    return request("/messages/read", { method: "POST" });
+  },
+
+  send(body: string): Promise<ChatMessage> {
+    return request<ChatMessage>("/messages", { method: "POST", body: JSON.stringify({ body }) });
+  },
+};
+
 // Everything here needs an admin token; the backend checks it.
 export const adminApi = {
+  threads(): Promise<AdminThreadSummary[]> {
+    return request<AdminThreadSummary[]>("/admin/messages");
+  },
+
+  unreadMessages(): Promise<UnreadCount> {
+    return request<UnreadCount>("/admin/messages/unread");
+  },
+
+  // The name students see on this admin's messages; null shows "YZU Judge team".
+  messageName(): Promise<MessageName> {
+    return request<MessageName>("/admin/messages/name");
+  },
+
+  setMessageName(displayName: string): Promise<MessageName> {
+    return request<MessageName>("/admin/messages/name", {
+      method: "PUT",
+      body: JSON.stringify({ display_name: displayName }),
+    });
+  },
+
+  thread(userId: number): Promise<AdminThread> {
+    return request<AdminThread>(`/admin/messages/${userId}`);
+  },
+
+  markThreadRead(userId: number): Promise<unknown> {
+    return request(`/admin/messages/${userId}/read`, { method: "POST" });
+  },
+
+  sendMessage(userId: number, body: string): Promise<AdminChatMessage> {
+    return request<AdminChatMessage>(`/admin/messages/${userId}`, { method: "POST", body: JSON.stringify({ body }) });
+  },
+
   users(): Promise<AdminUser[]> {
     return request<AdminUser[]>("/admin/users");
   },
@@ -368,7 +434,11 @@ export const adminApi = {
 };
 
 export type {
+  AdminChatMessage,
   AdminSubmission,
+  AdminThread,
+  AdminThreadSummary,
+  ChatMessage,
   AdminUser,
   CpePaper,
   CpePaperInput,
