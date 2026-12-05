@@ -14,6 +14,10 @@ class User(Base):
 
     is_admin = Column(Boolean, nullable = False, default = False)
 
+    # The name students see on an admin's messages, such as "Aki Chan". Only admins
+    # set one; None shows "YZU Judge team".
+    display_name = Column(String(40), nullable = True)
+
     # False until the student types the code we emailed them. Unverified accounts
     # cannot sign in and are deleted after a day.
     email_verified = Column(Boolean, nullable = False, default = False)

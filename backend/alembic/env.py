@@ -20,6 +20,7 @@ from app.models.cpe_paper import CpePaper, CpePaperProblem
 from app.models.mock_exam import MockExam
 from app.models.hint_reveal import HintReveal
 from app.models.email_code import EmailCode
+from app.models.message import Message
 
 
 config = context.config

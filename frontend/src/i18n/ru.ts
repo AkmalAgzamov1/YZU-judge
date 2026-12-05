@@ -669,6 +669,22 @@ export const ru = {
   // API client
   "Cannot connect to the server. Is the backend running?": "Сервер не отвечает. Бэкенд вообще запущен?",
   "Request failed ({status})": "Запрос не прошёл ({status})",
+
+  // Messages with the team
+  "Messages": "Сообщения",
+  "unread": "непрочитанных",
+  "Your account, {count} unread messages": "Личный кабинет, непрочитанных сообщений: {count}",
+  "The message could not be sent.": "Не удалось отправить сообщение.",
+  "Seen": "Прочитано",
+  "Ctrl + Enter to send": "Ctrl + Enter — отправить",
+  "Send": "Отправить",
+  "Messages could not be loaded.": "Не удалось загрузить сообщения.",
+  "Messages from the YZU Judge team. You can reply to them here.": "Сообщения от команды YZU Judge. Отвечать на них можно здесь.",
+  "Loading messages": "Загрузка сообщений",
+  "YZU Judge team": "Команда YZU Judge",
+  "You": "Вы",
+  "No messages yet. When the YZU Judge team writes to you, it shows up here and you can reply.": "Сообщений пока нет. Когда команда YZU Judge вам напишет, сообщение появится здесь и вы сможете ответить.",
+  "Write a message…": "Напишите сообщение…",
 };
 
 // Messages the server sends in English, by their exact text.
@@ -713,6 +729,10 @@ export const apiMessages: Record<string, string> = {
   "No such test run": "Тестовый запуск не найден",
   "You can only access your own test runs": "Вы можете открывать только свои тестовые запуски",
   "This problem has no sample tests yet.": "У этой задачи пока нет примеров тестов.",
+  "You are sending messages too fast. Wait a few minutes and try again.": "Вы отправляете сообщения слишком часто. Подождите несколько минут и попробуйте снова.",
+  "Write a message first.": "Сначала напишите сообщение.",
+  "The message is too long. Keep it under 2000 characters.": "Сообщение слишком длинное. Уложитесь в 2000 символов.",
+  "You can reply once the YZU Judge team writes to you.": "Ответить можно, когда команда YZU Judge напишет вам первой.",
 };
 
 // Server messages with a number in them.

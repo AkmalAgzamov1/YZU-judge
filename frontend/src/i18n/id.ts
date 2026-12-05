@@ -667,6 +667,22 @@ export const id = {
   // API client
   "Cannot connect to the server. Is the backend running?": "Tidak dapat terhubung ke server. Apakah backend berjalan?",
   "Request failed ({status})": "Permintaan gagal ({status})",
+
+  // Messages with the team
+  "Messages": "Pesan",
+  "unread": "belum dibaca",
+  "Your account, {count} unread messages": "Akun Anda, {count} pesan belum dibaca",
+  "The message could not be sent.": "Pesan tidak dapat dikirim.",
+  "Seen": "Dilihat",
+  "Ctrl + Enter to send": "Ctrl + Enter untuk mengirim",
+  "Send": "Kirim",
+  "Messages could not be loaded.": "Pesan tidak dapat dimuat.",
+  "Messages from the YZU Judge team. You can reply to them here.": "Pesan dari tim YZU Judge. Kamu bisa membalasnya di sini.",
+  "Loading messages": "Memuat pesan",
+  "YZU Judge team": "Tim YZU Judge",
+  "You": "Anda",
+  "No messages yet. When the YZU Judge team writes to you, it shows up here and you can reply.": "Belum ada pesan. Saat tim YZU Judge menulis kepadamu, pesannya muncul di sini dan kamu bisa membalas.",
+  "Write a message…": "Tulis pesan…",
 };
 
 // Messages the server sends in English, by their exact text.
@@ -711,6 +727,10 @@ export const apiMessages: Record<string, string> = {
   "No such test run": "Uji coba tidak ditemukan",
   "You can only access your own test runs": "Anda hanya dapat mengakses uji coba Anda sendiri",
   "This problem has no sample tests yet.": "Soal ini belum memiliki tes contoh.",
+  "You are sending messages too fast. Wait a few minutes and try again.": "Anda mengirim pesan terlalu cepat. Tunggu beberapa menit lalu coba lagi.",
+  "Write a message first.": "Tulis pesan terlebih dahulu.",
+  "The message is too long. Keep it under 2000 characters.": "Pesan terlalu panjang. Buat kurang dari 2000 karakter.",
+  "You can reply once the YZU Judge team writes to you.": "Kamu bisa membalas setelah tim YZU Judge menulis kepadamu.",
 };
 
 // Server messages with a number in them.

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { useI18n, type Key } from "../i18n";
+import { useUnreadMessages } from "../lib/unreadMessages";
 import AccountMenu from "./AccountMenu";
 import LanguageSwitch from "./LanguageSwitch";
 import Logo from "./Logo";
@@ -35,6 +36,7 @@ export default function Navbar({ floating = false }: NavbarProps) {
   const { user } = useAuth();
   const { t } = useI18n();
   const location = useLocation();
+  const unread = useUnreadMessages(user != null, user?.is_admin ?? false);
   const [open, setOpen] = useState(false);
 
   // Close the phone menu whenever the route changes.
@@ -75,7 +77,7 @@ export default function Navbar({ floating = false }: NavbarProps) {
       <div className="ml-auto hidden items-center gap-1 md:flex">
         <LanguageSwitch compact />
         {user ? (
-          <AccountMenu />
+          <AccountMenu unread={unread} />
         ) : (
           <>
             <Link to="/login" className={buttonGhostSmall}>
@@ -106,6 +108,9 @@ export default function Navbar({ floating = false }: NavbarProps) {
             open ? "-translate-y-1/2 -rotate-45" : "translate-y-0.5"
           }`}
         />
+        {unread.mine > 0 && !open && (
+          <span aria-hidden="true" className="absolute top-2 right-2 h-2 w-2 rounded-full bg-yzu-yellow" />
+        )}
       </button>
     </nav>
   );
@@ -122,6 +127,20 @@ export default function Navbar({ floating = false }: NavbarProps) {
           <NavLink key="submissions" to="/submissions" className={panelLinkClass}>
             {t("Submissions")}
           </NavLink>,
+          ...(unread.open
+            ? [
+                <NavLink key="messages" to="/messages" className={panelLinkClass}>
+                  {t("Messages")}
+                  {unread.mine > 0 && (
+                    <span className="ml-3 rounded-full bg-yzu-yellow px-2.5 align-middle font-mono text-base font-semibold text-black">
+                      <span className="sr-only">, </span>
+                      {unread.mine}
+                      <span className="sr-only"> {t("unread")}</span>
+                    </span>
+                  )}
+                </NavLink>,
+              ]
+            : []),
           <NavLink key="account" to="/account" className={panelLinkClass}>
             {t("Your account")}
           </NavLink>,
