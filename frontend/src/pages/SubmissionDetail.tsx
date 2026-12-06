@@ -128,8 +128,8 @@ function SubmissionView({ submissionId }: { submissionId: number }) {
             </div>
           </div>
 
-          <div className="mt-8 grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
-            <section aria-label={t("Submitted code")} className="overflow-hidden rounded-lg border border-white/10">
+          <div className="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <section aria-label={t("Submitted code")} className="min-w-0 overflow-hidden rounded-lg border border-white/10">
               <CodeEditor
                 value={submission.code}
                 readOnly
@@ -140,7 +140,7 @@ function SubmissionView({ submissionId }: { submissionId: number }) {
             <section
               aria-label={t("Judge output")}
               aria-live="polite"
-              className="rounded-lg border border-white/10 bg-ink-0 p-4 font-mono text-sm"
+              className="min-w-0 rounded-lg border border-white/10 bg-ink-0 p-4 font-mono text-sm"
             >
               <p className="mb-3 text-neutral-600">$ submission #{submission.id}</p>
               {isFinished(submission.status) ? (
