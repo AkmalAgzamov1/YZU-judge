@@ -2,13 +2,37 @@
 // Every past CPE has had exactly one problem from it. `asked` holds the dates each
 // problem appeared in the past exams on cpe.mcu.edu.tw (52 exams, 2013 to 2026).
 
-export const NEXT_CPE = {
-  // Taipei time. Update these after each sitting. Exam hours are on cpe.mcu.edu.tw/newest.php.
-  examStarts: "2026-12-08T18:40:00+08:00",
-  examEnds: "2026-12-08T21:40:00+08:00",
-  registrationOpens: "2026-11-24T14:25:00+08:00",
-  registrationCloses: "2026-12-04T18:00:00+08:00",
-};
+export interface CpeSitting {
+  examStarts: Date;
+  examEnds: Date;
+  registrationOpens: Date;
+  registrationCloses: Date;
+}
+
+// The announced schedule from cpe.mcu.edu.tw, Taipei dates: [exam day, registration
+// opens, registration closes]. Add new rows when the CPE announces them; the page
+// always shows the first sitting that has not ended yet. Exams run 18:40 to 21:40
+// and registration opens at 14:25 and closes at 18:00 (cpe.mcu.edu.tw/newest.php).
+const SCHEDULE: [exam: string, opens: string, closes: string][] = [
+  ["2026-10-06", "2026-09-22", "2026-10-02"],
+  ["2026-12-08", "2026-11-24", "2026-12-04"],
+  ["2027-03-23", "2027-03-09", "2027-03-19"],
+  ["2027-05-25", "2027-05-11", "2027-05-21"],
+];
+
+const taipei = (day: string, time: string) => new Date(`${day}T${time}:00+08:00`);
+
+export const CPE_SITTINGS: CpeSitting[] = SCHEDULE.map(([exam, opens, closes]) => ({
+  examStarts: taipei(exam, "18:40"),
+  examEnds: taipei(exam, "21:40"),
+  registrationOpens: taipei(opens, "14:25"),
+  registrationCloses: taipei(closes, "18:00"),
+}));
+
+// The sitting to show at `now`, or undefined once the whole list is in the past.
+export function nextCpeSitting(now: number): CpeSitting | undefined {
+  return CPE_SITTINGS.find((sitting) => now < sitting.examEnds.getTime());
+}
 
 export const PAST_EXAM_COUNT = 52;
 

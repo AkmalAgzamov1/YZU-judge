@@ -1,5 +1,5 @@
 import { ArrowSquareOut } from "@phosphor-icons/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { problemsApi } from "../../api/client";
 import Reveal from "../../components/Reveal";
@@ -7,14 +7,9 @@ import SectionHeader from "../../components/SectionHeader";
 import { focusRing } from "../../components/ui";
 import { useI18n, type Key, type Lang } from "../../i18n";
 import { CPE_OFFICIAL_URL } from "../../lib/links";
-import { NEXT_CPE, PAST_EXAM_COUNT, STAR_PROBLEMS, type StarProblem } from "../../lib/nextCpe";
+import { nextCpeSitting, PAST_EXAM_COUNT, STAR_PROBLEMS, type CpeSitting, type StarProblem } from "../../lib/nextCpe";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-
-const examDay = new Date(NEXT_CPE.examStarts);
-const examEnds = new Date(NEXT_CPE.examEnds);
-const registrationOpens = new Date(NEXT_CPE.registrationOpens);
-const registrationCloses = new Date(NEXT_CPE.registrationCloses);
 
 const lastAsked = (problem: StarProblem) => problem.asked.at(-1);
 
@@ -27,8 +22,8 @@ const shortestRepeatMs = Math.min(
 );
 const shortestRepeatYears = Math.floor((shortestRepeatMs / (365.25 * DAY_MS)) * 2) / 2;
 
-function groupStarProblems(): { title: Key; note: Key; problems: StarProblem[]; muted: boolean }[] {
-  const cutoff = examDay.getTime() - shortestRepeatMs;
+function groupStarProblems(examDay: number): { title: Key; note: Key; problems: StarProblem[]; muted: boolean }[] {
+  const cutoff = examDay - shortestRepeatMs;
   const byOldest = (a: StarProblem, b: StarProblem) => (lastAsked(a) ?? "").localeCompare(lastAsked(b) ?? "");
 
   return [
@@ -68,7 +63,7 @@ function useNow(intervalMs: number) {
   return now;
 }
 
-function formatExamDay(lang: Lang) {
+function formatExamDay(examDay: Date, lang: Lang) {
   return new Intl.DateTimeFormat(lang === "zh" ? "zh-TW" : lang === "vi" ? "vi" : lang === "ru" ? "ru" : lang === "id" ? "id" : "en-US", {
     timeZone: "Asia/Taipei",
     weekday: "short",
@@ -77,7 +72,12 @@ function formatExamDay(lang: Lang) {
   }).format(examDay);
 }
 
-function registrationText(now: number, lang: Lang, t: (key: Key, vars?: Record<string, string>) => string) {
+function registrationText(
+  { registrationOpens, registrationCloses }: CpeSitting,
+  now: number,
+  lang: Lang,
+  t: (key: Key, vars?: Record<string, string>) => string,
+) {
   const format = new Intl.DateTimeFormat(lang === "zh" ? "zh-TW" : lang === "vi" ? "vi" : lang === "ru" ? "ru" : lang === "id" ? "id" : "en-US", {
     timeZone: "Asia/Taipei",
     month: "short",
@@ -98,7 +98,7 @@ function registrationText(now: number, lang: Lang, t: (key: Key, vars?: Record<s
   return t("Registration for this sitting is closed.");
 }
 
-function Countdown({ now }: { now: number }) {
+function Countdown({ examDay, now }: { examDay: Date; now: number }) {
   const { t } = useI18n();
   const left = Math.max(0, examDay.getTime() - now);
   const parts: { value: number; unit: Key }[] = [
@@ -159,7 +159,9 @@ function StarChip({ problem, problemId, muted }: { problem: StarProblem; problem
 export default function NextCpe() {
   const { t, tx, lang } = useI18n();
   const now = useNow(30_000);
-  const groups = useMemo(groupStarProblems, []);
+  const sitting = nextCpeSitting(now);
+  // With no announced sitting left, group by today so the list still makes sense.
+  const groups = groupStarProblems(sitting?.examStarts.getTime() ?? now);
   const [problemIds, setProblemIds] = useState(new Map<number, number>());
 
   useEffect(() => {
@@ -179,7 +181,6 @@ export default function NextCpe() {
     };
   }, []);
 
-  const examOver = now >= examEnds.getTime();
   const years = shortestRepeatYears;
   const officialSite = (text: string) => (
     <a href={CPE_OFFICIAL_URL} target="_blank" rel="noreferrer" className={`rounded-sm text-neutral-300 underline underline-offset-2 hover:text-white ${focusRing}`}>
@@ -193,7 +194,11 @@ export default function NextCpe() {
         <SectionHeader
           index="03"
           label={t("Next CPE")}
-          title={examOver ? t("The next date is on its way") : t("The next CPE is {date}", { date: formatExamDay(lang) })}
+          title={
+            sitting
+              ? t("The next CPE is {date}", { date: formatExamDay(sitting.examStarts, lang) })
+              : t("The next date is on its way")
+          }
         >
           <p>
             {t(
@@ -204,15 +209,15 @@ export default function NextCpe() {
         </SectionHeader>
 
         <Reveal className="mt-16 lg:ml-[33.333%]">
-          {examOver ? (
+          {!sitting ? (
             <p className="text-lg text-neutral-400">
               {tx("Check the <a>official CPE website</a> for the next sitting.", { a: officialSite })}
             </p>
           ) : (
             <>
-              <Countdown now={now} />
+              <Countdown examDay={sitting.examStarts} now={now} />
               <p className="mt-6 text-base text-neutral-400">
-                {registrationText(now, lang, t)}{" "}
+                {registrationText(sitting, now, lang, t)}{" "}
                 {tx(
                   "Sign up on the <a>official CPE website</a>. International student? <b>Get your account first</b>, it takes one to two weeks.",
                   {
