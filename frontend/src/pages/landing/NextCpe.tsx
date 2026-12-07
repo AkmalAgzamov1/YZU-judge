@@ -11,7 +11,8 @@ import { NEXT_CPE, PAST_EXAM_COUNT, STAR_PROBLEMS, type StarProblem } from "../.
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const examDay = new Date(NEXT_CPE.examDay);
+const examDay = new Date(NEXT_CPE.examStarts);
+const examEnds = new Date(NEXT_CPE.examEnds);
 const registrationOpens = new Date(NEXT_CPE.registrationOpens);
 const registrationCloses = new Date(NEXT_CPE.registrationCloses);
 
@@ -178,7 +179,7 @@ export default function NextCpe() {
     };
   }, []);
 
-  const examOver = now >= examDay.getTime() + DAY_MS;
+  const examOver = now >= examEnds.getTime();
   const years = shortestRepeatYears;
   const officialSite = (text: string) => (
     <a href={CPE_OFFICIAL_URL} target="_blank" rel="noreferrer" className={`rounded-sm text-neutral-300 underline underline-offset-2 hover:text-white ${focusRing}`}>

@@ -3,8 +3,9 @@
 // problem appeared in the past exams on cpe.mcu.edu.tw (52 exams, 2013 to 2026).
 
 export const NEXT_CPE = {
-  // Taipei time. Update these after each sitting.
-  examDay: "2026-12-08T00:00:00+08:00",
+  // Taipei time. Update these after each sitting. Exam hours are on cpe.mcu.edu.tw/newest.php.
+  examStarts: "2026-12-08T18:40:00+08:00",
+  examEnds: "2026-12-08T21:40:00+08:00",
   registrationOpens: "2026-11-24T14:25:00+08:00",
   registrationCloses: "2026-12-04T18:00:00+08:00",
 };
