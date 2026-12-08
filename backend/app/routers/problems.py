@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models.problem import Problem
 from ..models.user import User
-from ..schemas.problem import ProblemCreate, ProblemOut, ProblemUpdate, ProblemStats
+from ..schemas.problem import ProblemCreate, ProblemDetailOut, ProblemOut, ProblemUpdate, ProblemStats
 from ..dependencies import get_current_admin_user, get_optional_user, is_admin
 from ..models.hint_reveal import HintReveal
 from ..models.run import Run
@@ -100,7 +100,7 @@ def get_problem_stats(current_user: User = Depends(get_current_admin_user), db: 
     ]
 
 
-@router.get("/{problem_id}", response_model = ProblemOut)
+@router.get("/{problem_id}", response_model = ProblemDetailOut)
 def get_problem(problem_id: int, current_user: User | None = Depends(get_optional_user), db: Session = Depends(get_db)):
     return get_visible_problem(db, problem_id, current_user)
 

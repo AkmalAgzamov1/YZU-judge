@@ -1138,6 +1138,52 @@ export interface components {
              */
             sort_order: number;
         };
+        /** ProblemDetailOut */
+        ProblemDetailOut: {
+            /** Id */
+            id: number;
+            /** Title */
+            title: string;
+            /** Uva Id */
+            uva_id?: number | null;
+            /** Description */
+            description: string;
+            /**
+             * Difficulty
+             * @enum {string}
+             */
+            difficulty: "easy" | "medium" | "hard";
+            /** Time Limit Ms */
+            time_limit_ms: number;
+            /** Memory Limit Mb */
+            memory_limit_mb: number;
+            /** Is Cpe */
+            is_cpe: boolean;
+            /**
+             * Topics
+             * @default []
+             */
+            topics: ("implementation" | "math" | "number-theory" | "strings" | "sorting" | "greedy" | "brute-force" | "dp" | "graphs" | "data-structures" | "geometry" | "simulation")[];
+            /**
+             * Is Published
+             * @default true
+             */
+            is_published: boolean;
+            /**
+             * Sort Order
+             * @default 0
+             */
+            sort_order: number;
+            /** Created By */
+            created_by: number;
+            /**
+             * Statement Translations
+             * @default {}
+             */
+            statement_translations: {
+                [key: string]: string;
+            };
+        };
         /** ProblemHelpOut */
         ProblemHelpOut: {
             /** Available */
@@ -2112,7 +2158,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ProblemOut"];
+                    "application/json": components["schemas"]["ProblemDetailOut"];
                 };
             };
             /** @description Validation Error */

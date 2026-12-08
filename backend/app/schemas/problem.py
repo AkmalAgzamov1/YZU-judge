@@ -34,6 +34,10 @@ class ProblemOut(BaseModel):
     sort_order: int = 0
     created_by: int
 
+class ProblemDetailOut(ProblemOut):
+    # Only on the single problem: the list would carry every statement twice over.
+    statement_translations: dict[str, str] = {}
+
 class ProblemUpdate(BaseModel):
     title: str
     uva_id: Optional[int] = None

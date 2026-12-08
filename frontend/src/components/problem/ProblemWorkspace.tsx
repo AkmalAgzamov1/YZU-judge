@@ -5,7 +5,7 @@ import {
   ApiError,
   problemsApi,
   submissionsApi,
-  type Problem,
+  type ProblemDetail,
   type Sample,
   type Submission,
 } from "../../api/client";
@@ -33,15 +33,15 @@ import JudgePanel from "./JudgePanel";
 import ProblemHelp from "./ProblemHelp";
 import RunPanel from "./RunPanel";
 import Samples from "./Samples";
-import Statement from "./Statement";
 import SubmissionHistory from "./SubmissionHistory";
+import TranslatedStatement from "./TranslatedStatement";
 import EditorOptions from "./EditorOptions";
 
 type LoadState =
   | { kind: "loading" }
   | { kind: "missing" }
   | { kind: "error"; message: string }
-  | { kind: "ready"; problem: Problem; samples: Sample[] };
+  | { kind: "ready"; problem: ProblemDetail; samples: Sample[] };
 
 const SPLIT_KEY = "yzu-judge:problem-split";
 const SPLIT_MIN = 30;
@@ -454,7 +454,7 @@ export default function ProblemWorkspace({
               />
             )}
             <div className="mt-8">
-              <Statement markdown={state.problem.description} />
+              <TranslatedStatement problem={state.problem} translate={mockExamId == null} />
             </div>
             <Samples samples={state.samples} />
           </>

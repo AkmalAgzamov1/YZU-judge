@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, Text, Boolean, Enum, ForeignKey
-from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import relationship
 from ..database import Base
 
@@ -11,6 +11,9 @@ class Problem(Base):
     title = Column(String, nullable = False)
     uva_id = Column(Integer, unique = True, nullable = True)
     description = Column(String, nullable = False)
+    # The statement in other languages, keyed by site language code ("zh"), written by
+    # scripts/cpe_content.py. A language that is missing falls back to the English description.
+    statement_translations = Column(JSONB, nullable = False, default = dict, server_default = "{}")
 
     time_limit_ms = Column(Integer, nullable = False)
     memory_limit_mb = Column(Integer, nullable = False)

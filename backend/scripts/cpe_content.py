@@ -10,7 +10,8 @@ the official PDF stays linked on every problem for the original text.
     # on it, and store the ones whose output agrees with the PDF
     venv/Scripts/python.exe -m scripts.cpe_content samples [UVA ...]
 
-    # Write cpe_content.json into the problems (safe to run again)
+    # Write cpe_content.json into the problems (safe to run again). An entry's
+    # "translations" ({"zh": "..."}) hold the same statement in other site languages.
     venv/Scripts/python.exe -m scripts.cpe_content apply
 """
 
@@ -229,15 +230,26 @@ def apply_sample(db, problem: Problem, entry: dict) -> bool:
     return True
 
 
-def statement_markdown(entry: dict, pdf_url: str | None) -> str:
+# The words around a statement, per language. An entry's "translations" may only use these.
+PDF_LINK_TEXT = {
+    "en": "Read the official statement (PDF)",
+    "zh": "閱讀官方題目（PDF）",
+}
+SUMMARY_NOTE = {
+    "en": (
+        "This summary was written for YZU Judge. If anything here disagrees with the "
+        "official statement, the official statement is right."
+    ),
+    "zh": "這份題目摘要由 YZU Judge 撰寫並翻譯。若內容與官方題目不一致，以官方題目為準。",
+}
+
+
+def statement_markdown(statement: str, pdf_url: str | None, lang: str = "en") -> str:
     parts = []
     if pdf_url:
-        parts.append(f"**[Read the official statement (PDF)]({pdf_url})**")
-    parts.append(entry["statement"].strip())
-    parts.append(
-        "*This summary was written for YZU Judge. If anything here disagrees with the "
-        "official statement, the official statement is right.*"
-    )
+        parts.append(f"**[{PDF_LINK_TEXT[lang]}]({pdf_url})**")
+    parts.append(statement.strip())
+    parts.append(f"*{SUMMARY_NOTE[lang]}*")
     return "\n\n".join(parts)
 
 
@@ -254,7 +266,14 @@ def apply():
             unknown = set(entry.get("topics", [])) - set(TOPICS)
             if unknown:
                 sys.exit(f"UVa {key}: unknown topics {sorted(unknown)}")
-            problem.description = statement_markdown(entry, pdf_url_of(problem))
+            languages = set(entry.get("translations", {}))
+            if languages - (set(SUMMARY_NOTE) - {"en"}):
+                sys.exit(f"UVa {key}: no wording for translations {sorted(languages)}")
+            pdf_url = pdf_url_of(problem)
+            problem.description = statement_markdown(entry["statement"], pdf_url)
+            problem.statement_translations = {
+                lang: statement_markdown(text, pdf_url, lang) for lang, text in entry.get("translations", {}).items()
+            }
             # The CPE site mislabels a few problems; the PDF has the real title.
             if entry.get("title"):
                 problem.title = entry["title"]

@@ -21,6 +21,9 @@ type ResetPasswordRequest = components["schemas"]["ResetPassword"];
 
 type Problem = components["schemas"]["ProblemOut"];
 
+// The single problem also carries its statement in other languages.
+type ProblemDetail = components["schemas"]["ProblemDetailOut"];
+
 type Submission = components["schemas"]["SubmissionOut"];
 
 type SubmissionCreate = components["schemas"]["SubmissionCreate"];
@@ -224,8 +227,8 @@ export const problemsApi = {
     return request<Problem[]>("/problems/");
   },
 
-  get(id: number): Promise<Problem> {
-    return request<Problem>(`/problems/${id}`);
+  get(id: number): Promise<ProblemDetail> {
+    return request<ProblemDetail>(`/problems/${id}`);
   },
 
   samples(id: number): Promise<Sample[]> {
@@ -453,6 +456,7 @@ export type {
   RegisterRequest,
   LoginResponse,
   Problem,
+  ProblemDetail,
   ProblemHelp,
   Run,
   RunCase,
