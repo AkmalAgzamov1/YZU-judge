@@ -235,12 +235,13 @@ export const problemsApi = {
     return request<Sample[]>(`/problems/${id}/samples`);
   },
 
-  help(id: number): Promise<ProblemHelp> {
-    return request<ProblemHelp>(`/problems/${id}/help`);
+  // lang picks translated hints and explanation; English needs no parameter.
+  help(id: number, lang = "en"): Promise<ProblemHelp> {
+    return request<ProblemHelp>(`/problems/${id}/help${lang === "en" ? "" : `?lang=${lang}`}`);
   },
 
-  revealHint(id: number, number: number): Promise<Hint> {
-    return request<Hint>(`/problems/${id}/hints/${number}`, { method: "POST" });
+  revealHint(id: number, number: number, lang = "en"): Promise<Hint> {
+    return request<Hint>(`/problems/${id}/hints/${number}${lang === "en" ? "" : `?lang=${lang}`}`, { method: "POST" });
   },
 };
 

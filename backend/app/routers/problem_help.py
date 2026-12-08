@@ -32,6 +32,17 @@ def has_help(problem: Problem) -> bool:
     return problem.difficulty in HELP_DIFFICULTIES and bool(problem.solution_python)
 
 
+def localized_help(problem: Problem, lang: str | None) -> tuple[list[str], str]:
+    """The hints and explanation in `lang` when there is a whole translation, else in English."""
+    hints = list(problem.hints or [])
+    explanation = problem.solution_explanation or ""
+    translation = (problem.help_translations or {}).get(lang or "")
+    # A translation with a different number of hints is out of date: the English is safer.
+    if translation and len(translation.get("hints", [])) == len(hints) and translation.get("explanation"):
+        return list(translation["hints"]), translation["explanation"]
+    return hints, explanation
+
+
 def check_not_in_mock_exam(db: Session, problem: Problem, user: User | None):
     if user is None:
         return
@@ -70,7 +81,7 @@ def has_attempt(db: Session, user: User, problem: Problem) -> bool:
 
 
 @router.get("/{problem_id}/help", response_model = ProblemHelpOut)
-def get_problem_help(problem_id: int, current_user: User | None = Depends(get_optional_user), db: Session = Depends(get_db)):
+def get_problem_help(problem_id: int, lang: str | None = None, current_user: User | None = Depends(get_optional_user), db: Session = Depends(get_db)):
     problem = get_visible_problem(db, problem_id, current_user)
 
     if not has_help(problem):
@@ -78,7 +89,7 @@ def get_problem_help(problem_id: int, current_user: User | None = Depends(get_op
 
     check_not_in_mock_exam(db, problem, current_user)
 
-    hints = list(problem.hints or [])
+    hints, explanation = localized_help(problem, lang)
     help_out = ProblemHelpOut(available = True, hint_count = len(hints))
 
     if current_user is None:
@@ -91,7 +102,7 @@ def get_problem_help(problem_id: int, current_user: User | None = Depends(get_op
 
     if help_out.solution_unlocked:
         help_out.solution = SolutionOut(
-            explanation = problem.solution_explanation or "",
+            explanation = explanation,
             python = problem.solution_python or "",
             cpp = problem.solution_cpp or ""
         )
@@ -100,10 +111,10 @@ def get_problem_help(problem_id: int, current_user: User | None = Depends(get_op
 
 
 @router.post("/{problem_id}/hints/{number}", response_model = HintOut)
-def reveal_hint(problem_id: int, number: int, current_user: User | None = Depends(get_optional_user), db: Session = Depends(get_db)):
-    """Opens hint `number` (1 based). Signed in users must open them in order."""
+def reveal_hint(problem_id: int, number: int, lang: str | None = None, current_user: User | None = Depends(get_optional_user), db: Session = Depends(get_db)):
+    """Opens hint `number` (1 based). Signed in users must open them in order. `lang` picks a translation."""
     problem = get_visible_problem(db, problem_id, current_user)
-    hints = list(problem.hints or []) if has_help(problem) else []
+    hints = localized_help(problem, lang)[0] if has_help(problem) else []
 
     if not 1 <= number <= len(hints):
         raise HTTPException(

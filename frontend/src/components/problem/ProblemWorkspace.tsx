@@ -23,6 +23,7 @@ import {
 } from "../../lib/languages";
 import { formatTime, problemLabel } from "../../lib/format";
 import { useDocumentTitle } from "../../lib/documentTitle";
+import { useStatementOriginal } from "../../lib/statementLanguage";
 import { isStar } from "../../lib/nextCpe";
 import DifficultyLabel from "../DifficultyLabel";
 import LanguageSelect from "../LanguageSelect";
@@ -115,7 +116,7 @@ export default function ProblemWorkspace({
   onEnterSimulation,
 }: ProblemWorkspaceProps) {
   const { user, isLoading: authLoading } = useAuth();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
   const draftScope = mockExamId != null ? `mock:${mockExamId}` : undefined;
@@ -134,6 +135,8 @@ export default function ProblemWorkspace({
   // Set by ProblemHelp once it knows this problem has hints, for the link up top.
   const [helpAvailable, setHelpAvailable] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  // Statement and hints switch between the site language and English together.
+  const [original, setOriginal] = useStatementOriginal();
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -448,13 +451,19 @@ export default function ProblemWorkspace({
             {mockExamId == null && (
               <ProblemHelp
                 problemId={problemId}
+                lang={original ? "en" : lang}
                 open={helpOpen}
                 refreshKey={historyVersion}
                 onAvailableChange={setHelpAvailable}
               />
             )}
             <div className="mt-8">
-              <TranslatedStatement problem={state.problem} translate={mockExamId == null} />
+              <TranslatedStatement
+                problem={state.problem}
+                translate={mockExamId == null}
+                original={original}
+                onOriginalChange={setOriginal}
+              />
             </div>
             <Samples samples={state.samples} />
           </>
