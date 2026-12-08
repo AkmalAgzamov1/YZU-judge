@@ -17,6 +17,12 @@ class Submission(Base):
     # Compiler messages, trimmed, when the verdict is compilation_error.
     compile_output = Column(Text, nullable = True)
 
+    # What the student may see of a runtime_error: the whole message on a sample test, only
+    # the exception and line on a hidden one (error_test_hidden). Empty in a mock exam,
+    # like at the real CPE.
+    error_output = Column(Text, nullable = True)
+    error_test_hidden = Column(Boolean, nullable = False, default = False, server_default = "false")
+
     # Accepted here, but the output does not end with a newline, which UVa and the CPE reject.
     # Only lenient problems (strict_output false) can be accepted this way.
     missing_final_newline = Column(Boolean, nullable = False, default = False, server_default = "false")

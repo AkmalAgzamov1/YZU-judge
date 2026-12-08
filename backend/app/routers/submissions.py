@@ -138,7 +138,7 @@ def get_submission_results(submission_id: int, db: Session = Depends(get_db), cu
 
     results = db.query(SubmissionResult).filter(
         SubmissionResult.submission_id == submission_id
-    ).all()
+    ).order_by(SubmissionResult.id).all()
 
     return results
 

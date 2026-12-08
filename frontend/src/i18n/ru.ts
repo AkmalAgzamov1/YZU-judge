@@ -536,6 +536,8 @@ export const ru = {
   " (print adds the newline, avoid end=\"\")": " (print сам добавляет перевод, не используйте end=\"\")",
   "The numbers and words are right, but the whitespace is not: UVa and the CPE compare the output exactly. Check the newline after the last line, extra blank lines, and spaces at the end of a line.":
     "Числа и слова верны, а вот пробелы — нет: UVa и CPE сверяют вывод точно. Проверьте перевод строки после последней строки, лишние пустые строки и пробелы в конце строки.",
+  "The program crashed on a hidden test. Its input stays hidden, so only the error and the line are shown.":
+    "Программа упала на скрытом тесте. Его ввод не показывается, поэтому видны только тип ошибки и строка.",
   "Something went wrong on our side, not in your code. Try submitting again.":
     "Сбой на нашей стороне, не в вашем коде. Попробуйте отправить ещё раз.",
 

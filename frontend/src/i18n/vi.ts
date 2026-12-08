@@ -534,6 +534,8 @@ export const vi = {
   " (print adds the newline, avoid end=\"\")": " (print tự thêm xuống dòng, đừng dùng end=\"\")",
   "The numbers and words are right, but the whitespace is not: UVa and the CPE compare the output exactly. Check the newline after the last line, extra blank lines, and spaces at the end of a line.":
     "Số và chữ đều đúng, nhưng khoảng trắng thì không: UVa và CPE so khớp đầu ra một cách tuyệt đối. Hãy kiểm tra ký tự xuống dòng sau dòng cuối, các dòng trắng thừa, và khoảng trắng ở cuối dòng.",
+  "The program crashed on a hidden test. Its input stays hidden, so only the error and the line are shown.":
+    "Chương trình bị lỗi khi chạy trên một test ẩn. Đầu vào của test ẩn không được công khai, nên chỉ hiện loại lỗi và số dòng.",
   "Something went wrong on our side, not in your code. Try submitting again.":
     "Đã có lỗi ở phía chúng tôi, không phải trong code của bạn. Hãy nộp lại.",
 

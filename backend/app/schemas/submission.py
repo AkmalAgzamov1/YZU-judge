@@ -29,6 +29,10 @@ class SubmissionOut(BaseModel):
     mock_exam_id: int | None = None
     # Compiler messages when the verdict is compilation_error.
     compile_output: str | None = None
+    # The error when the verdict is runtime_error: the whole message on a sample test,
+    # only the exception and line on a hidden one.
+    error_output: str | None = None
+    error_test_hidden: bool = False
     # Accepted, but UVa and the CPE would reject it for the missing newline at the end.
     missing_final_newline: bool = False
     status: Literal[

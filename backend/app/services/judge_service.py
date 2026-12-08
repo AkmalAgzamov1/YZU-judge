@@ -1,4 +1,6 @@
+import builtins
 import random
+import re
 
 from sqlalchemy.orm import Session
 
@@ -23,6 +25,8 @@ def load_testcases(db: Session, problem_id: int):
             "id": testcase.id,
             "input": read_file(testcase.input_path),
             "output": read_file(testcase.output_path),
+            # A runtime error on a sample may show its whole message; a hidden one may not.
+            "is_sample": testcase.is_sample,
         }
         for testcase in testcases
     ]
@@ -207,13 +211,26 @@ def judge_submission(
         )
         result["testcase_id"] = testcase["id"]
 
+        # A Python syntax error is found before any input is read, so it is the first test.
+        if result.get("syntax_error") is not None:
+            return {
+                "verdict": "compilation_error",
+                "results": [],
+                "compile_output": result["syntax_error"],
+            }
+
         results.append(result)
 
         if result["verdict"] != "accepted":
-            return {
+            outcome = {
                 "verdict": result["verdict"],
                 "results": results,
             }
+            if result["verdict"] == "runtime_error":
+                visible = testcase.get("is_sample", False)
+                outcome["error_output"] = runtime_error_output(result.get("stderr"), code, language, visible)
+                outcome["error_test_hidden"] = not visible
+            return outcome
 
     return {
         "verdict": "accepted",
@@ -278,6 +295,14 @@ def run_tests(
             **run_options,
         )
         result["testcase_id"] = testcase["id"]
+
+        if result.get("syntax_error") is not None:
+            return {
+                "verdict": "compilation_error",
+                "results": [],
+                "compile_output": result["syntax_error"],
+            }
+
         results.append(result)
 
         if verdict == "accepted" and result["verdict"] != "accepted":
@@ -287,6 +312,50 @@ def run_tests(
             break
 
     return {"verdict": verdict, "results": results}
+
+
+ERROR_OUTPUT_LIMIT = 4000
+_BUILTIN_EXCEPTIONS = frozenset(
+    name for name, value in vars(builtins).items()
+    if isinstance(value, type) and issubclass(value, BaseException)
+)
+
+
+def runtime_error_output(stderr, code, language, visible):
+    """What a student may see of a runtime error.
+
+    On a sample test, whose input is public, the whole stderr (the end of it when long).
+    On a hidden test only a Python exception's type and line: the message itself can quote
+    the input, like "invalid literal for int() with base 10: '40 20'".
+    """
+    stderr = (stderr or "").strip()
+
+    if visible:
+        if not stderr:
+            return None
+        return stderr if len(stderr) <= ERROR_OUTPUT_LIMIT else "…\n" + stderr[-ERROR_OUTPUT_LIMIT:]
+
+    return python_error_summary(stderr, code) if language == "python" else None
+
+
+def python_error_summary(stderr, code):
+    """"ValueError (line 14)" from a Python traceback, or None when there is none.
+
+    The submission can write anything to stderr before it crashes, so nothing it chose
+    gets out: the name must be a built in exception, and the line one of its own lines.
+    """
+    if "Traceback (most recent call last):" not in stderr:
+        return None
+
+    name = stderr.splitlines()[-1].split(":", 1)[0].strip()
+    if name not in _BUILTIN_EXCEPTIONS:
+        name = "Exception"
+
+    lines = re.findall(r'File "<submission>", line (\d+)', stderr)
+    line = int(lines[-1]) if lines else None
+    if line is not None and 1 <= line <= len(code.splitlines()):
+        return f"{name} (line {line})"
+    return name
 
 
 def missing_final_newline(output):

@@ -1,6 +1,7 @@
 """Compile and run untrusted submissions in resource-limited Docker containers."""
 
 import io
+import secrets
 import tarfile
 import time
 import threading
@@ -220,7 +221,16 @@ def run_code_in_docker(code, input_data, time_limit_ms, memory_limit_mb, languag
 
     if lang.kind == "interpreted":
         command = ["python", "-c", PYTHON_BOOTSTRAP, code]
-        return _run_container(lang.image, command, None, input_data, time_limit_ms, memory_limit_mb)
+        # The bootstrap signs a syntax error with this token. The submission never runs when
+        # there is one, so it cannot learn the token and pass off its own text (a hidden
+        # input, say) as a compiler message.
+        token = secrets.token_hex(16)
+        result = _run_container(lang.image, command, None, input_data, time_limit_ms, memory_limit_mb,
+                                handshake = f"{token}\n".encode())
+        marker = f"{PYTHON_SYNTAX_ERROR_MARKER} {token}\n"
+        if result["exit_code"] is not None and result["stderr"].startswith(marker):
+            result["syntax_error"] = result["stderr"][len(marker):].strip("\n")
+        return result
 
     if binary is None:
         raise ValueError(f"{language} needs a compiled binary to run")
@@ -259,22 +269,59 @@ def _java_command(lang, memory_limit_mb) -> str:
     return f"read _ && exec java {flags} -cp {RUN_DIR} {lang.main_class}"
 
 
-# Keep the interpreter alive until the memory monitor is ready. Reading one
-# line preserves the original stdin stream without buffering the full input.
+PYTHON_SYNTAX_ERROR_MARKER = "__OJ_SYNTAX_ERROR__"
+
+# Keep the interpreter alive until the memory monitor is ready: the judge sends one
+# handshake line (a token) before the input. It is read from fd 0 a byte at a time, because
+# a buffered read takes part of the input along, and code that opens stdin itself
+# (open(0)) would never see that part.
+#
+# A syntax error is reported with the token, so the judge can show it as a compilation
+# error. Any other uncaught exception prints its traceback without the bootstrap's frame,
+# with the submission's source lines. The submission runs in these globals, so everything
+# the bootstrap still needs afterwards is kept under a _judge_ name.
 PYTHON_BOOTSTRAP = (
     "import resource as _resource, sys\n"
     "_judge_stderr = sys.stderr\n"
     "_judge_getrusage = _resource.getrusage\n"
-    "sys.stdin.buffer.readline()\n"
+    "_judge_exit = sys.exit\n"
+    "_judge_SystemExit = SystemExit\n"
+    "_judge_BaseException = BaseException\n"
+    "def _judge_start():\n"
+    "    import os, linecache, traceback\n"
+    "    token = b''\n"
+    "    while True:\n"
+    "        byte = os.read(0, 1)\n"
+    "        if byte in (b'\\n', b''):\n"
+    "            break\n"
+    "        token += byte\n"
+    "    code = sys.argv[1]\n"
+    "    linecache.cache['<submission>'] = (len(code), None, code.splitlines(True), '<submission>')\n"
+    "    try:\n"
+    "        return compile(code, '<submission>', 'exec'), traceback\n"
+    "    except (SyntaxError, ValueError) as error:\n"
+    "        _judge_stderr.write('" + PYTHON_SYNTAX_ERROR_MARKER + " ' + token.decode() + '\\n'"
+    " + ''.join(traceback.format_exception_only(type(error), error)))\n"
+    "        sys.exit(1)\n"
     "try:\n"
-    "    exec(compile(sys.argv[1], '<submission>', 'exec'))\n"
+    "    _judge_compiled, _judge_traceback = _judge_start()\n"
+    "    del _judge_start\n"
+    "    try:\n"
+    "        exec(_judge_compiled)\n"
+    "    except _judge_SystemExit:\n"
+    "        raise\n"
+    "    except _judge_BaseException as _judge_error:\n"
+    "        _judge_stderr.write(''.join(_judge_traceback.format_exception("
+    "_judge_error.__class__, _judge_error, _judge_error.__traceback__.tb_next)))\n"
+    "        _judge_exit(1)\n"
     "finally:\n"
     "    _judge_stderr.write('\\n__OJ_RSS_KB__=%d\\n' % "
     "_judge_getrusage(_resource.RUSAGE_SELF).ru_maxrss)\n"
 )
 
 
-def _run_container(image, command, files, input_data, time_limit_ms, memory_limit_mb, archive = None, environment = None):
+def _run_container(image, command, files, input_data, time_limit_ms, memory_limit_mb, archive = None, environment = None,
+                   handshake = b"\n"):
     container = client.containers.create(
         image,
         command,
@@ -373,7 +420,7 @@ def _run_container(image, command, files, input_data, time_limit_ms, memory_limi
 
         def send_input():
             try:
-                raw_stream.sendall(b"\n")
+                raw_stream.sendall(handshake)
                 raw_stream.sendall(input_data.encode())
                 # Half close so the program sees end of input on a Unix socket.
                 try:

@@ -1433,6 +1433,13 @@ export interface components {
             mock_exam_id?: number | null;
             /** Compile Output */
             compile_output?: string | null;
+            /** Error Output */
+            error_output?: string | null;
+            /**
+             * Error Test Hidden
+             * @default false
+             */
+            error_test_hidden: boolean;
             /**
              * Missing Final Newline
              * @default false

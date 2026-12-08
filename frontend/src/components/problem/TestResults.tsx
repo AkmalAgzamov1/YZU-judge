@@ -99,6 +99,18 @@ export default function TestResults({ submission, results }: TestResultsProps) {
           {submission.compile_output}
         </pre>
       )}
+      {submission.status === "runtime_error" && submission.error_output && (
+        <>
+          {submission.error_test_hidden && (
+            <p className="mt-3 font-sans text-sm leading-relaxed text-neutral-400">
+              {t("The program crashed on a hidden test. Its input stays hidden, so only the error and the line are shown.")}
+            </p>
+          )}
+          <pre className="mt-4 max-h-72 overflow-auto rounded-md border border-red-400/30 bg-ink-1 p-3 text-xs whitespace-pre text-red-200">
+            {submission.error_output}
+          </pre>
+        </>
+      )}
       {submission.status === "internal_error" && (
         <p className="mt-3 font-sans text-sm text-neutral-500">
           {t("Something went wrong on our side, not in your code. Try submitting again.")}
