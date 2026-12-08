@@ -534,6 +534,8 @@ export const zh = {
   " (print adds the newline, avoid end=\"\")": "（print 會自動換行，請不要用 end=\"\"）",
   "The numbers and words are right, but the whitespace is not: UVa and the CPE compare the output exactly. Check the newline after the last line, extra blank lines, and spaces at the end of a line.":
     "數字和文字都對，但空白字元不對：UVa 和 CPE 會完全比對輸出。請檢查最後一行後面的換行、多餘的空行，以及行尾的空格。",
+  "The program crashed on a hidden test. Its input stays hidden, so only the error and the line are shown.":
+    "程式在隱藏測資上執行錯誤。隱藏測資的輸入不能公開，所以只顯示錯誤類型和行號。",
   "Something went wrong on our side, not in your code. Try submitting again.":
     "這是我們系統的問題，不是你的程式有錯。請再提交一次。",
 

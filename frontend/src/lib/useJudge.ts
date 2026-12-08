@@ -39,7 +39,9 @@ export default function useJudge(
         if (isFinished(current.status)) {
           const testResults = await submissionsApi.results(id).catch(() => []);
           if (cancelled) return;
-          setResults([...testResults].sort((a, b) => a.test_case_id - b.test_case_id));
+          // In the order the judge ran them: samples first, the failed test last. A sample
+          // added later has a larger test id, so sorting by test id put it at the end.
+          setResults([...testResults].sort((a, b) => a.id - b.id));
           finishedRef.current?.(current);
           return;
         }

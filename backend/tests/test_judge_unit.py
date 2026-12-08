@@ -157,3 +157,66 @@ class CompiledJudgeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def crashing_runner(stderr, syntax_error = None):
+    """A runner whose program exits with an error on the first test it runs."""
+    def run_code(code, input_data, time_limit_ms, memory_limit_mb, **options):
+        result = {
+            "stdout": "",
+            "stderr": stderr,
+            "exit_code": 1,
+            "timed_out": False,
+            "is_oom": False,
+            "time_taken_ms": 5,
+            "memory_used_mb": 4,
+        }
+        if syntax_error is not None:
+            result["syntax_error"] = syntax_error
+        return result
+    return run_code
+
+
+TRACEBACK = (
+    "Traceback (most recent call last):\n"
+    '  File "<submission>", line 3, in <module>\n'
+    "    n = int(input())\n"
+    "ValueError: invalid literal for int() with base 10: '40 20'"
+)
+CODE = "import sys\n\nn = int(input())\nprint(n)\n"
+
+
+class PythonErrorTests(unittest.TestCase):
+    def test_syntax_error_is_a_compilation_error(self):
+        message = '  File "<submission>", line 2\n    if x = 2:\n         ^\nSyntaxError: invalid syntax'
+        result = judge_submission(crashing_runner("", message), CODE, TESTS, 1000, 64)
+        self.assertEqual(result["verdict"], "compilation_error")
+        self.assertEqual(result["compile_output"], message)
+        self.assertEqual(result["results"], [])
+
+    def test_sample_test_shows_the_whole_traceback(self):
+        tests = [{**TESTS[0], "is_sample": True}]
+        result = judge_submission(crashing_runner(TRACEBACK), CODE, tests, 1000, 64)
+        self.assertEqual(result["verdict"], "runtime_error")
+        self.assertEqual(result["error_output"], TRACEBACK)
+        self.assertFalse(result["error_test_hidden"])
+
+    def test_hidden_test_shows_only_the_exception_and_line(self):
+        result = judge_submission(crashing_runner(TRACEBACK), CODE, TESTS, 1000, 64)
+        self.assertEqual(result["error_output"], "ValueError (line 3)")
+        self.assertTrue(result["error_test_hidden"])
+        self.assertNotIn("40 20", result["error_output"])
+
+    def test_hidden_summary_lets_nothing_chosen_by_the_code_out(self):
+        forged = (
+            "Traceback (most recent call last):\n"
+            '  File "<submission>", line 4294967295, in <module>\n'
+            "SecretInput40_20: boom"
+        )
+        result = judge_submission(crashing_runner(forged), CODE, TESTS, 1000, 64)
+        self.assertEqual(result["error_output"], "Exception")
+
+    def test_hidden_test_of_a_compiled_language_shows_nothing(self):
+        result = judge_submission(crashing_runner("segfault"), CODE, TESTS, 1000, 64,
+                                  language = "cpp", compile_code = lambda language, code: {"ok": True, "binary": b""})
+        self.assertIsNone(result["error_output"])

@@ -173,6 +173,10 @@ def judge_submission_task(submission_id):
 
             submission.status = judge_result["verdict"]
             submission.compile_output = judge_result.get("compile_output")
+            # The real CPE shows no error messages, so a mock exam does not either.
+            if submission.mock_exam_id is None:
+                submission.error_output = judge_result.get("error_output")
+                submission.error_test_hidden = judge_result.get("error_test_hidden", False)
             submission.missing_final_newline = judge_result.get("missing_final_newline", False)
             db.commit()
 

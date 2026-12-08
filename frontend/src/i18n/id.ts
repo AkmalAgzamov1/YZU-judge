@@ -534,6 +534,8 @@ export const id = {
   " (print adds the newline, avoid end=\"\")": " (print menambahkan baris baru, hindari end=\"\")",
   "The numbers and words are right, but the whitespace is not: UVa and the CPE compare the output exactly. Check the newline after the last line, extra blank lines, and spaces at the end of a line.":
     "Angka dan katanya benar, tapi spasi tidak: UVa dan CPE membandingkan keluaran secara persis. Periksa baris baru setelah baris terakhir, baris kosong tambahan, dan spasi di akhir baris.",
+  "The program crashed on a hidden test. Its input stays hidden, so only the error and the line are shown.":
+    "Program gagal saat berjalan pada tes tersembunyi. Masukannya tidak ditampilkan, jadi hanya jenis kesalahan dan barisnya yang terlihat.",
   "Something went wrong on our side, not in your code. Try submitting again.":
     "Terjadi kesalahan di pihak kami, bukan di kodemu. Coba kirim lagi.",
 
