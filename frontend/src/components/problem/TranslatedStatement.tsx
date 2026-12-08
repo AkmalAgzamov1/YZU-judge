@@ -1,10 +1,7 @@
-import { useState } from "react";
 import type { ProblemDetail } from "../../api/client";
 import { useI18n, type Lang } from "../../i18n";
 import { focusRing } from "../ui";
 import Statement from "./Statement";
-
-const ORIGINAL_KEY = "yzu-judge:statement-original";
 
 // Each language's own name, so the switch reads the same whatever the site language is.
 const NATIVE_NAMES: Record<Exclude<Lang, "en">, string> = {
@@ -14,33 +11,19 @@ const NATIVE_NAMES: Record<Exclude<Lang, "en">, string> = {
   id: "Bahasa Indonesia",
 };
 
-function loadOriginal() {
-  try {
-    return localStorage.getItem(ORIGINAL_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function saveOriginal(original: boolean) {
-  try {
-    localStorage.setItem(ORIGINAL_KEY, original ? "1" : "0");
-  } catch {
-    // Storage can be unavailable; the switch still works on this page.
-  }
-}
-
 interface TranslatedStatementProps {
   problem: ProblemDetail;
   // False during a mock exam: the real CPE gives the statement in English only.
   translate: boolean;
+  // The reader's English / translated choice, from useStatementOriginal.
+  original: boolean;
+  onOriginalChange: (original: boolean) => void;
 }
 
 // The statement in the site language when there is a translation, with a switch back to the
-// English original. The choice holds across problems, since it is about the reader.
-export default function TranslatedStatement({ problem, translate }: TranslatedStatementProps) {
+// English original.
+export default function TranslatedStatement({ problem, translate, original, onOriginalChange }: TranslatedStatementProps) {
   const { t, lang } = useI18n();
-  const [original, setOriginal] = useState(() => loadOriginal());
 
   const translation = translate && lang !== "en" ? problem.statement_translations?.[lang] : undefined;
 
@@ -57,10 +40,6 @@ export default function TranslatedStatement({ problem, translate }: TranslatedSt
     );
   }
 
-  const choose = (value: boolean) => {
-    setOriginal(value);
-    saveOriginal(value);
-  };
   const options = [
     { original: false, label: NATIVE_NAMES[lang as Exclude<Lang, "en">] },
     { original: true, label: "English" },
@@ -75,7 +54,7 @@ export default function TranslatedStatement({ problem, translate }: TranslatedSt
               key={option.label}
               type="button"
               aria-pressed={original === option.original}
-              onClick={() => choose(option.original)}
+              onClick={() => onOriginalChange(option.original)}
               className={`whitespace-nowrap rounded px-3 py-1 text-sm font-medium transition duration-300 ease-soft ${focusRing} ${
                 original === option.original ? "bg-ink-3 text-white" : "text-neutral-400 hover:text-white"
               }`}

@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ApiError, problemsApi, type ProblemHelp as Help } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
-import { useI18n } from "../../i18n";
+import { useI18n, type Lang } from "../../i18n";
 import { SOLUTION_LANGUAGES, type SolutionLanguage } from "../../lib/languages";
 import { buttonSecondary, focusRing } from "../ui";
 import CodeEditor from "./CodeEditor";
@@ -45,6 +45,8 @@ function Requirement({ done, children }: { done: boolean; children: ReactNode })
 
 interface ProblemHelpProps {
   problemId: number;
+  // The language to show hints and the explanation in; the server falls back to English.
+  lang: Lang;
   // Opened from the "Stuck?" link under the title; closed it renders nothing.
   open: boolean;
   // Changes after each submission, so the solution can unlock without a reload.
@@ -55,7 +57,7 @@ interface ProblemHelpProps {
 
 // Hints and the reference solution for easy and medium problems. Never rendered in a mock exam,
 // and the server refuses them there too.
-export default function ProblemHelp({ problemId, open, refreshKey, onAvailableChange }: ProblemHelpProps) {
+export default function ProblemHelp({ problemId, lang, open, refreshKey, onAvailableChange }: ProblemHelpProps) {
   const { user, isLoading: authLoading } = useAuth();
   const { t, tx } = useI18n();
   const location = useLocation();
@@ -75,7 +77,7 @@ export default function ProblemHelp({ problemId, open, refreshKey, onAvailableCh
 
     async function load() {
       try {
-        const data = await problemsApi.help(problemId);
+        const data = await problemsApi.help(problemId, lang);
         if (cancelled) return;
         setHelp(data);
         onAvailableChange?.(Boolean(data.available));
@@ -84,7 +86,7 @@ export default function ProblemHelp({ problemId, open, refreshKey, onAvailableCh
           const opened = Math.min(loadOpened(problemId), data.hint_count);
           const texts: string[] = [];
           for (let number = 1; number <= opened; number++) {
-            texts.push((await problemsApi.revealHint(problemId, number)).text);
+            texts.push((await problemsApi.revealHint(problemId, number, lang)).text);
           }
           if (!cancelled) setVisitorHints(texts);
         }
@@ -100,7 +102,7 @@ export default function ProblemHelp({ problemId, open, refreshKey, onAvailableCh
     return () => {
       cancelled = true;
     };
-  }, [problemId, user, authLoading, refreshKey, version, onAvailableChange]);
+  }, [problemId, lang, user, authLoading, refreshKey, version, onAvailableChange]);
 
   // Blocked means the problem is in the user's running mock exam: show nothing, like topics.
   if (!open || blocked || !help || !help.available) return null;
@@ -115,7 +117,7 @@ export default function ProblemHelp({ problemId, open, refreshKey, onAvailableCh
     setError(null);
 
     try {
-      const hint = await problemsApi.revealHint(problemId, hints.length + 1);
+      const hint = await problemsApi.revealHint(problemId, hints.length + 1, lang);
       if (user) {
         setHelp((current) => current && { ...current, hints: [...(current.hints ?? []), hint.text] });
         // Opening the last hint may unlock the solution.

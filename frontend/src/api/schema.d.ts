@@ -557,7 +557,7 @@ export interface paths {
         put?: never;
         /**
          * Reveal Hint
-         * @description Opens hint `number` (1 based). Signed in users must open them in order.
+         * @description Opens hint `number` (1 based). Signed in users must open them in order. `lang` picks a translation.
          */
         post: operations["reveal_hint_problems__problem_id__hints__number__post"];
         delete?: never;
@@ -2856,7 +2856,9 @@ export interface operations {
     };
     get_problem_help_problems__problem_id__help_get: {
         parameters: {
-            query?: never;
+            query?: {
+                lang?: string | null;
+            };
             header?: never;
             path: {
                 problem_id: number;
@@ -2887,7 +2889,9 @@ export interface operations {
     };
     reveal_hint_problems__problem_id__hints__number__post: {
         parameters: {
-            query?: never;
+            query?: {
+                lang?: string | null;
+            };
             header?: never;
             path: {
                 problem_id: number;

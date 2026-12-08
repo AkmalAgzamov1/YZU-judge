@@ -41,6 +41,9 @@ class Problem(Base):
     solution_explanation = Column(Text, nullable = True)
     solution_python = Column(Text, nullable = True)
     solution_cpp = Column(Text, nullable = True)
+    # The hints and explanation in other site languages, also from scripts/cpe_help.py:
+    # {"zh": {"hints": [...], "explanation": "..."}}. The code is the same in every language.
+    help_translations = Column(JSONB, nullable = False, default = dict, server_default = "{}")
 
     created_by = Column(Integer, ForeignKey("users.id"), nullable = False)
     testcases = relationship("TestCase", back_populates="problem")

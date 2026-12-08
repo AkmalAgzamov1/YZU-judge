@@ -11,7 +11,9 @@ and stores a hash of the code it judged so `apply` can refuse anything edited la
     # Judge everything already in cpe_help.json again (after tests change)
     venv/Scripts/python.exe -m scripts.cpe_help check [UVA ...]
 
-    # Write cpe_help.json into the problems (safe to run again)
+    # Write cpe_help.json into the problems (safe to run again). An entry's
+    # "translations" ({"zh": {"hints": [...], "explanation": "..."}}) are the same
+    # hints and explanation in other site languages; the code is shared.
     venv/Scripts/python.exe -m scripts.cpe_help apply
 """
 
@@ -33,6 +35,8 @@ from app.services.judge_service import load_testcases, judge_submission
 HELP_FILE = Path(__file__).resolve().parent / "cpe_help.json"
 LANGUAGES = ("python", "cpp")
 MAX_HINTS = 2
+# Site languages the hints and explanation may be translated into.
+TRANSLATED_LANGUAGES = ("zh",)
 
 
 def code_hash(code: str) -> str:
@@ -63,6 +67,21 @@ def entry_problems(entry: dict) -> list[str]:
     for field in ("explanation", *LANGUAGES):
         if not isinstance(entry.get(field), str) or not entry[field].strip():
             problems.append(f"{field} is missing")
+    return problems
+
+
+def translation_problems(entry: dict) -> list[str]:
+    """What is wrong with an entry's translations; they must match the English hint for hint."""
+    problems = []
+    for lang, translation in entry.get("translations", {}).items():
+        if lang not in TRANSLATED_LANGUAGES:
+            problems.append(f"no site language {lang!r}")
+            continue
+        hints = translation.get("hints")
+        if not isinstance(hints, list) or len(hints) != len(entry.get("hints", [])) or not all(isinstance(h, str) and h.strip() for h in hints):
+            problems.append(f"{lang} needs exactly as many hints as the English")
+        if not isinstance(translation.get("explanation"), str) or not translation["explanation"].strip():
+            problems.append(f"{lang} explanation is missing")
     return problems
 
 
@@ -122,6 +141,7 @@ def pick(entries: dict, uva_ids: list[str]) -> dict:
 def verify(draft_path: str, uva_ids: list[str]):
     drafts = pick(json.loads(Path(draft_path).read_text(encoding = "utf-8")), uva_ids)
     content = load_help()
+    previous = {key: dict(entry) for key, entry in content.items()}
     db = SessionLocal()
     try:
         outcome = judge_all(db, drafts)
@@ -138,6 +158,10 @@ def verify(draft_path: str, uva_ids: list[str]):
             "cpp": entry["cpp"],
             "verified": {language: code_hash(entry[language]) for language in LANGUAGES},
         }
+        # Keep a translation while the English hints still line up with it; otherwise it is stale.
+        old = previous.get(key, {}).get("translations")
+        if old and not translation_problems({"hints": content[key]["hints"], "translations": old}):
+            content[key]["translations"] = old
     save_help(content)
 
     failed = len(outcome) - len(accepted)
@@ -167,6 +191,9 @@ def apply():
         stale = [language for language in LANGUAGES if verified.get(language) != code_hash(entry.get(language, ""))]
         if stale or entry_problems(entry):
             sys.exit(f"UVa {key}: {', '.join(stale) or 'entry'} changed since it was verified. Run verify again.")
+        wrong = translation_problems(entry)
+        if wrong:
+            sys.exit(f"UVa {key}: " + "; ".join(wrong))
 
     db = SessionLocal()
     updated, missing = 0, []
@@ -182,6 +209,7 @@ def apply():
             problem.solution_explanation = entry["explanation"]
             problem.solution_python = entry["python"]
             problem.solution_cpp = entry["cpp"]
+            problem.help_translations = entry.get("translations", {})
             updated += 1
 
         # The file is the source of truth: help removed from it disappears from the site.
@@ -189,6 +217,7 @@ def apply():
         for problem in db.query(Problem).filter(Problem.solution_python.isnot(None), Problem.uva_id.notin_(listed or [-1])):
             problem.hints = []
             problem.solution_explanation = problem.solution_python = problem.solution_cpp = None
+            problem.help_translations = {}
         db.commit()
     finally:
         db.close()
