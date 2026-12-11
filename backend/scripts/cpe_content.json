@@ -29,7 +29,7 @@
     ],
     "statement": "Draw numbers the way a seven segment calculator display shows them, at a chosen size.\n\nWith size `s`, every digit is `s + 2` characters wide and `2s + 3` lines tall. Horizontal segments are `s` dashes `-`, vertical segments are `s` bars `|`, and every unused position is a space. Neighbouring digits are separated by exactly one column of spaces. Pad every digit to its full width, including the last one on a line.\n\n## Input\n\nEach line holds two integers `s n` with `1 ≤ s ≤ 10` and `0 ≤ n ≤ 99999999`. The line `0 0` ends the input and is not drawn.\n\n## Output\n\nFor each line, draw `n` at size `s`, then print one empty line.",
     "sample_input": "2 12345\n3 67890\n0 0\n",
-    "sample_output": "--   --        -- \n   |    |    | |  | |   \n   |    |    | |  | |   \n      --   --   --   -- \n   | |       |    |    |\n   | |       |    |    |\n      --   --        -- \n\n ---   ---   ---   ---   --- \n|         | |   | |   | |   |\n|         | |   | |   | |   |\n|         | |   | |   | |   |\n ---         ---   ---       \n|   |     | |   |     | |   |\n|   |     | |   |     | |   |\n|   |     | |   |     | |   |\n ---         ---   ---   ---\n",
+    "sample_output": "      --   --        -- \n   |    |    | |  | |   \n   |    |    | |  | |   \n      --   --   --   -- \n   | |       |    |    |\n   | |       |    |    |\n      --   --        -- \n\n ---   ---   ---   ---   --- \n|         | |   | |   | |   |\n|         | |   | |   | |   |\n|         | |   | |   | |   |\n ---         ---   ---       \n|   |     | |   |     | |   |\n|   |     | |   |     | |   |\n|   |     | |   |     | |   |\n ---         ---   ---   --- \n\n",
     "translations": {
       "zh": "用指定的大小，畫出像七段顯示器計算機那樣的數字。\n\n大小為 `s` 時，每個數字寬 `s + 2` 個字元、高 `2s + 3` 行。水平筆畫是 `s` 個破折號 `-`，垂直筆畫是 `s` 個直線 `|`，其餘沒用到的位置都是空白。相鄰兩個數字之間恰好隔一欄空白。每個數字都要補滿到完整寬度，包括一行中的最後一個數字。\n\n## 輸入\n\n每行兩個整數 `s n`，`1 ≤ s ≤ 10` 且 `0 ≤ n ≤ 99999999`。一行 `0 0` 表示輸入結束，不需要畫。\n\n## 輸出\n\n對每一行，以大小 `s` 畫出 `n`，然後輸出一行空行。"
     }
@@ -169,7 +169,7 @@
     ],
     "statement": "Write `N!` by how many times each prime divides it, listed for every prime up to `N` in increasing order. For example `5! = 120` has three 2s, one 3 and one 5.\n\n## Input\n\nOne integer `N` per line (`2 ≤ N ≤ 100`). A line with `0` ends the input.\n\n## Output\n\nFor each `N`, print `N` right aligned in 3 characters, then `! =`, then the prime counts, each right aligned in 3 characters. At most 15 counts go on one line; continuation lines are indented to line up under the first count. Match the sample output exactly.",
     "sample_input": "5\n53\n0\n",
-    "sample_output": "5! =  3  1  1\n 53! = 49 23 12  8  4  4  3  2  2  1  1  1  1  1  1\n        1\n",
+    "sample_output": "  5! =  3  1  1\n 53! = 49 23 12  8  4  4  3  2  2  1  1  1  1  1  1\n        1\n",
     "translations": {
       "zh": "把 `N!` 寫成每個質數整除它幾次，依序列出所有不超過 `N` 的質數。例如 `5! = 120` 有三個 2、一個 3 和一個 5。\n\n## 輸入\n\n每行一個整數 `N`（`2 ≤ N ≤ 100`）。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對每個 `N`，先輸出靠右對齊、寬 3 個字元的 `N`，接著輸出 `! =`，然後是各質數的次數，每個都靠右對齊、寬 3 個字元。一行最多放 15 個次數；接續的行要縮排，使其對齊第一個次數的位置。請完全依照範例輸出的格式。"
     }
@@ -192,7 +192,7 @@
     ],
     "statement": "Build a Huffman code that uses the first `R` decimal digits as code symbols for the first `N` uppercase letters, given each letter's frequency.\n\nIn each step, take the `R` letters or groups with the lowest frequencies and merge them into one group; they receive digits 0 to `R - 1` in order of increasing frequency. Ties go to the group whose earliest letter comes first in the alphabet. If `N` does not allow every step to merge exactly `R` items, add extra letters of frequency 0 after the real ones first. A letter's code is the digits it received, read from the last merge back to the first.\n\n## Input\n\nSeveral data sets. Each line starts with `R` and `N`, followed by the `N` frequencies. A line with `0` ends the input.\n\n## Output\n\nFor data set `k`, print `Set k; average length x` with the average code length (weighted by frequency) to two decimal places, then one line per real letter with the letter and its code, indented as in the sample. Print an empty line after each set. Follow the official statement for the exact layout.",
     "sample_input": "2 5 5 10 20 25 40\n2 5 4 2 2 1 1\n3 7 20 5 8 5 12 6 9\n4 6 10 23 18 25 9 12\n0\n",
-    "sample_output": "Set 1; average length 2.10\n    A: 1100\n    B: 1101\n    C: 111\n    D: 10\n    E: 0\n\nSet 2; average length 2.20\n    A: 11\n    B: 00\n    C: 01\n    D: 100\n    E: 101\n\nSet 3; average length 1.69\n    A: 1\n    B: 00\n    C: 20\n    D: 01\n    E: 22\n    F: 02\n    G: 21\n\nSet 4; average length 1.32\n    A: 32\n    B: 1\n    C: 0\n    D: 2\n    E: 31\n    F: 33\n",
+    "sample_output": "Set 1; average length 2.10\n    A: 1100\n    B: 1101\n    C: 111\n    D: 10\n    E: 0\n\nSet 2; average length 2.20\n    A: 11\n    B: 00\n    C: 01\n    D: 100\n    E: 101\n\nSet 3; average length 1.69\n    A: 1\n    B: 00\n    C: 20\n    D: 01\n    E: 22\n    F: 02\n    G: 21\n\nSet 4; average length 1.32\n    A: 32\n    B: 1\n    C: 0\n    D: 2\n    E: 31\n    F: 33\n\n",
     "translations": {
       "zh": "已知前 `N` 個大寫字母各自的出現頻率，建立一套以前 `R` 個十進位數字作為編碼符號的霍夫曼編碼。\n\n每一步取出頻率最低的 `R` 個字母或群組，把它們合併成一個群組；它們依頻率由小到大分別得到數字 0 到 `R - 1`。頻率相同時，最早的字母在字母表中較前面的群組優先。如果 `N` 無法讓每一步都恰好合併 `R` 個項目，就先在真正的字母之後加入頻率為 0 的額外字母。一個字母的編碼是它得到的數字，從最後一次合併往回讀到第一次。\n\n## 輸入\n\n有多組資料。每行開頭是 `R` 和 `N`，接著是 `N` 個頻率。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 組資料，先輸出 `Set k; average length x`，其中是平均編碼長度（以頻率加權），取到小數點後兩位；接著每個真正的字母一行，包含字母與它的編碼，縮排方式同範例。每組之後輸出一行空行。確切的版面請依照官方題目。"
     }
@@ -225,7 +225,7 @@
     ],
     "statement": "Build a number chain from a starting number: sort its digits in descending order to get `a`, in ascending order to get `b`, and replace the number by `a - b`. Repeat until you produce a number that is already in the chain. The chain length is the count of distinct numbers produced.\n\n## Input\n\nUp to 5000 positive numbers below 10⁹, one per line. A line with `0` ends the input.\n\n## Output\n\nFor each number, print `Original number was n`, then one line `a - b = c` for every step, then `Chain length L`, then an empty line. Match the sample exactly.",
     "sample_input": "123456789\n1234\n444\n0\n",
-    "sample_output": "Original number was 123456789\n987654321 - 123456789 = 864197532\n987654321 - 123456789 = 864197532\nChain length 2\n\nOriginal number was 1234\n4321 - 1234 = 3087\n8730 - 378 = 8352\n8532 - 2358 = 6174\n7641 - 1467 = 6174\nChain length 4\n\nOriginal number was 444\n444 - 444 = 0\n0 - 0 = 0\nChain length 2\n",
+    "sample_output": "Original number was 123456789\n987654321 - 123456789 = 864197532\n987654321 - 123456789 = 864197532\nChain length 2\n\nOriginal number was 1234\n4321 - 1234 = 3087\n8730 - 378 = 8352\n8532 - 2358 = 6174\n7641 - 1467 = 6174\nChain length 4\n\nOriginal number was 444\n444 - 444 = 0\n0 - 0 = 0\nChain length 2\n\n",
     "translations": {
       "zh": "從一個起始數建立數字鏈：把它的數字由大到小排得到 `a`，由小到大排得到 `b`，再把這個數換成 `a - b`。重複此步驟，直到產生一個已經在鏈中出現過的數。鏈的長度是產生出的不同數字個數。\n\n## 輸入\n\n最多 5000 個小於 10⁹ 的正整數，每行一個。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對每個數，先輸出 `Original number was n`，接著每一步輸出一行 `a - b = c`，然後輸出 `Chain length L`，最後輸出一行空行。請完全依照範例格式。"
     }
@@ -307,7 +307,7 @@
     ],
     "statement": "A town has junctions and two way streets, each street with a unique number. Find a round trip that uses every street exactly once and ends where it started. Among all such trips, print the one whose sequence of street numbers is smallest in lexicographic order.\n\nThe trip starts at the smaller of the two junctions of the first street listed in the input.\n\n## Input\n\nSeveral blocks. Each line of a block is `x y z`: street `z` connects junctions `x` and `y` (they may be equal). A line `0 0` ends a block, and an empty block `0 0` ends the input. Junctions are at most 44 and streets fewer than 1995.\n\n## Output\n\nFor each block, print the street numbers of the trip separated by spaces, or `Round trip does not exist.`, followed by an empty line.",
     "sample_input": "1 2 1\n2 3 2\n3 1 6\n1 2 5\n2 3 3\n3 1 4\n0 0\n1 2 1\n2 3 2\n1 3 3\n2 4 4\n0 0\n0 0\n",
-    "sample_output": "1 2 3 5 4 6\n\nRound trip does not exist.\n",
+    "sample_output": "1 2 3 5 4 6\n\nRound trip does not exist.\n\n",
     "translations": {
       "zh": "一個小鎮有路口和雙向街道，每條街道有一個不重複的編號。請找出一條恰好經過每條街道一次、並回到起點的環狀路線。在所有這樣的路線中，輸出街道編號序列字典序最小的那一條。\n\n路線從輸入中第一條街道的兩個路口裡編號較小的那個出發。\n\n## 輸入\n\n有多個區塊。區塊中每一行是 `x y z`：街道 `z` 連接路口 `x` 和 `y`（兩者可能相同）。一行 `0 0` 表示區塊結束，而一個空的區塊 `0 0` 表示輸入結束。路口最多 44 個，街道少於 1995 條。\n\n## 輸出\n\n對每個區塊，輸出路線上的街道編號並以空白隔開，或輸出 `Round trip does not exist.`，之後接一行空行。"
     }
@@ -400,7 +400,7 @@
     ],
     "statement": "Classify each string as a palindrome, a mirrored string, both, or neither.\n\nA palindrome reads the same backwards. A mirrored string becomes itself when every character is replaced by its mirror image and the result is read backwards. Mirror pairs: `A-A, E-3, H-H, I-I, J-L, M-M, O-O, S-2, T-T, U-U, V-V, W-W, X-X, Y-Y, Z-5, 1-1, 8-8`. Every other character has no mirror, so a string containing one cannot be mirrored. The digit `0` never appears; only the letter `O` does.\n\n## Input\n\nOne string per line until the end of input, 1 to 20 valid characters each.\n\n## Output\n\nFor each string print the string followed by one of `-- is not a palindrome.`, `-- is a regular palindrome.`, `-- is a mirrored string.` or `-- is a mirrored palindrome.`, then an empty line.",
     "sample_input": "NOTAPALINDROME\nISAPALINILAPASI\n2A3MEAS\nATOYOTA\n",
-    "sample_output": "NOTAPALINDROME -- is not a palindrome.\n\nISAPALINILAPASI -- is a regular palindrome.\n\n2A3MEAS -- is a mirrored string.\n\nATOYOTA -- is a mirrored palindrome.\n",
+    "sample_output": "NOTAPALINDROME -- is not a palindrome.\n\nISAPALINILAPASI -- is a regular palindrome.\n\n2A3MEAS -- is a mirrored string.\n\nATOYOTA -- is a mirrored palindrome.\n\n",
     "translations": {
       "zh": "判斷每個字串是迴文、鏡像字串、兩者皆是，還是兩者皆非。\n\n迴文是倒過來讀也一樣的字串。鏡像字串是把每個字元換成它的鏡像，再倒過來讀，仍會得到自己的字串。鏡像對照：`A-A, E-3, H-H, I-I, J-L, M-M, O-O, S-2, T-T, U-U, V-V, W-W, X-X, Y-Y, Z-5, 1-1, 8-8`。其他字元都沒有鏡像，所以包含這些字元的字串不可能是鏡像字串。數字 `0` 不會出現，只會出現字母 `O`。\n\n## 輸入\n\n每行一個字串，直到輸入結束，每個字串由 1 到 20 個合法字元組成。\n\n## 輸出\n\n對每個字串，輸出該字串，後面接著 `-- is not a palindrome.`、`-- is a regular palindrome.`、`-- is a mirrored string.` 或 `-- is a mirrored palindrome.` 其中之一，然後輸出一行空行。"
     }
@@ -411,7 +411,7 @@
     ],
     "statement": "List the primes from 1 to `N`; in this problem 1 counts as a prime. Print the middle part of that list: the `2C` middle primes if the list has an even length, or the `2C - 1` middle primes if it is odd. If that is more than the whole list, print the whole list.\n\n## Input\n\nOne line per case with `N C` (`1 ≤ N ≤ 1000`, `1 ≤ C ≤ N`), until the end of input.\n\n## Output\n\nFor each case print `N C:` followed by the chosen primes, each preceded by one space, then an empty line.",
     "sample_input": "21 2\n18 2\n18 18\n100 7\n",
-    "sample_output": "21 2: 5 7 11\n\n18 2: 3 5 7 11\n\n18 18: 1 2 3 5 7 11 13 17\n\n100 7: 13 17 19 23 29 31 37 41 43 47 53 59 61 67\n",
+    "sample_output": "21 2: 5 7 11\n\n18 2: 3 5 7 11\n\n18 18: 1 2 3 5 7 11 13 17\n\n100 7: 13 17 19 23 29 31 37 41 43 47 53 59 61 67\n\n",
     "translations": {
       "zh": "列出 1 到 `N` 之間的質數；在這題中 1 也算是質數。輸出這個列表的中間部分：如果列表長度是偶數，輸出中間的 `2C` 個質數；如果是奇數，輸出中間的 `2C - 1` 個質數。如果這個數量超過整個列表，就輸出整個列表。\n\n## 輸入\n\n每筆測資一行 `N C`（`1 ≤ N ≤ 1000`，`1 ≤ C ≤ N`），直到輸入結束。\n\n## 輸出\n\n對每筆測資，輸出 `N C:`，後面接著選出的質數，每個質數前面加一個空白，然後輸出一行空行。"
     }
@@ -423,7 +423,7 @@
     ],
     "statement": "Find the excuses that contain the most keywords. A keyword counts each time it appears as a whole word, ignoring upper or lower case. A whole word means it is surrounded by the start or end of the line or by characters that are not letters.\n\n## Input\n\nSeveral sets until the end of input. Each starts with `K E` (`1 ≤ K, E ≤ 20`), then `K` lines with one lowercase keyword each, then `E` lines with one excuse each (up to 70 characters of letters, digits, spaces and `\".,!?`).\n\n## Output\n\nFor set `k`, print `Excuse Set #k`, then every excuse with the highest count, exactly as given, one per line, then an empty line. If several excuses tie, print them in input order.",
     "sample_input": "5 3\ndog\nate\nhomework\ncanary\ndied\nMy dog ate my homework.\nCan you believe my dog died after eating my canary... AND MY HOMEWORK?\nThis excuse is so good that it contain 0 keywords.\n6 5\nsuperhighway\ncrazy\nthermonuclear\nbedroom\nwar\nbuilding\nI am having a superhighway built in my bedroom.\nI am actually crazy.\n1234567890.....,,,,,0987654321?????!!!!!!\nThere was a thermonuclear war!\nI ate my dog, my canary, and my homework ... note outdated keywords?\n",
-    "sample_output": "Excuse Set #1\nCan you believe my dog died after eating my canary... AND MY HOMEWORK?\n\nExcuse Set #2\nI am having a superhighway built in my bedroom.\nThere was a thermonuclear war!\n",
+    "sample_output": "Excuse Set #1\nCan you believe my dog died after eating my canary... AND MY HOMEWORK?\n\nExcuse Set #2\nI am having a superhighway built in my bedroom.\nThere was a thermonuclear war!\n\n",
     "translations": {
       "zh": "找出包含最多關鍵字的藉口。關鍵字每以完整單字出現一次就算一次，不分大小寫。完整單字是指它的前後是行首或行尾，或是非字母的字元。\n\n## 輸入\n\n有多組資料，直到輸入結束。每組開頭是 `K E`（`1 ≤ K, E ≤ 20`），接著 `K` 行，每行一個小寫關鍵字，然後是 `E` 行，每行一個藉口（最多 70 個字元，由字母、數字、空白和 `\".,!?` 組成）。\n\n## 輸出\n\n對第 `k` 組資料，輸出 `Excuse Set #k`，接著把次數最高的每個藉口照原樣輸出，每行一個，然後輸出一行空行。若有多個藉口並列，依輸入順序輸出。"
     }
@@ -583,7 +583,7 @@
     ],
     "statement": "Coaches 1 to `N` arrive in that order and enter a dead end station that works like a stack: the last coach in is the first one out. Coaches leave toward the other side one at a time. Decide whether a given outgoing order is possible.\n\n## Input\n\nSeveral blocks. Each starts with `N` (`N ≤ 1000`), then one or more lines with a permutation of 1 to `N`, then a line with `0`. A block made only of `0` ends the input.\n\n## Output\n\nFor each permutation print `Yes` or `No`. Print an empty line after each block.",
     "sample_input": "5\n1 2 3 4 5\n5 4 1 2 3\n0\n6\n6 5 4 3 2 1\n0\n0\n",
-    "sample_output": "Yes\nNo\n\nYes\n",
+    "sample_output": "Yes\nNo\n\nYes\n\n",
     "translations": {
       "zh": "車廂 1 到 `N` 依序抵達，進入一個像堆疊一樣運作的盡頭車站：最後進去的車廂最先出來。車廂一次一節駛向另一側。判斷給定的出站順序是否可能。\n\n## 輸入\n\n有多個區塊。每個區塊開頭是 `N`（`N ≤ 1000`），接著一行或多行 1 到 `N` 的排列，然後是一行 `0`。只由 `0` 組成的區塊表示輸入結束。\n\n## 輸出\n\n對每個排列輸出 `Yes` 或 `No`。每個區塊之後輸出一行空行。"
     }
@@ -605,7 +605,7 @@
     ],
     "statement": "A frog wants to get from stone 1 to stone 2 by jumping between stones. The difficulty of a route is its longest single jump. Find the smallest possible difficulty over all routes.\n\n## Input\n\nSeveral test cases. Each starts with `n` (`2 ≤ n ≤ 200`), then `n` lines with the integer coordinates of the stones (0 to 1000). An empty line follows each case. `n = 0` ends the input.\n\n## Output\n\nFor test case `k`, print `Scenario #k`, then `Frog Distance = d` with `d` to three decimal places, then an empty line, also after the last case.",
     "sample_input": "2\n0 0\n3 4\n3\n17 4\n19 4\n18 5\n0\n",
-    "sample_output": "Scenario #1\nFrog Distance = 5.000\n\nScenario #2\nFrog Distance = 1.414\n",
+    "sample_output": "Scenario #1\nFrog Distance = 5.000\n\nScenario #2\nFrog Distance = 1.414\n\n",
     "translations": {
       "zh": "一隻青蛙想從石頭 1 跳石頭到石頭 2。一條路線的難度是其中最長的一跳。求所有路線中最小的難度。\n\n## 輸入\n\n有多組測資。每組開頭是 `n`（`2 ≤ n ≤ 200`），接著 `n` 行，每行是一顆石頭的整數座標（0 到 1000）。每組測資之後有一行空行。`n = 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 組測資，輸出 `Scenario #k`，接著輸出 `Frog Distance = d`，其中 `d` 取到小數點後三位，然後輸出一行空行，最後一組之後也要。"
     }
@@ -628,7 +628,7 @@
     ],
     "statement": "Simulate a team queue. Every element belongs to a team. A new element walks along the queue and stands right behind the last member of its team already waiting; if none is waiting, it joins at the back. Elements leave from the front as usual.\n\n## Input\n\nSeveral test cases. Each starts with the number of teams `t` (`t ≤ 1000`), then one line per team: its size followed by its elements (integers up to 999999). Then commands: `ENQUEUE x`, `DEQUEUE` and `STOP`, which ends the case. `t = 0` ends the input.\n\n## Output\n\nFor test case `k`, print `Scenario #k`, then each element removed by `DEQUEUE` on its own line, then an empty line, also after the last case.\n\n## Notes\n\nA test case can have up to 200000 commands.",
     "sample_input": "2\n3 101 102 103\n3 201 202 203\nENQUEUE 101\nENQUEUE 201\nENQUEUE 102\nENQUEUE 202\nENQUEUE 103\nENQUEUE 203\nDEQUEUE\nDEQUEUE\nDEQUEUE\nDEQUEUE\nDEQUEUE\nDEQUEUE\nSTOP\n2\n5 259001 259002 259003 259004 259005\n6 260001 260002 260003 260004 260005 260006\nENQUEUE 259001\nENQUEUE 260001\nENQUEUE 259002\nENQUEUE 259003\nENQUEUE 259004\nENQUEUE 259005\nDEQUEUE\nDEQUEUE\nENQUEUE 260002\nENQUEUE 260003\nDEQUEUE\nDEQUEUE\nDEQUEUE\nDEQUEUE\nSTOP\n0\n",
-    "sample_output": "Scenario #1\n101\n102\n103\n201\n202\n203\n\nScenario #2\n259001\n259002\n259003\n259004\n259005\n260001\n",
+    "sample_output": "Scenario #1\n101\n102\n103\n201\n202\n203\n\nScenario #2\n259001\n259002\n259003\n259004\n259005\n260001\n\n",
     "translations": {
       "zh": "模擬團隊佇列。每個元素都屬於某個團隊。新元素會沿著佇列往前走，站到已在排隊的同隊最後一位成員後面；如果沒有同隊成員在排隊，就排到最後面。元素照常從佇列前端離開。\n\n## 輸入\n\n有多組測資。每組開頭是團隊數 `t`（`t ≤ 1000`），接著每個團隊一行：團隊人數，後面是它的元素（不超過 999999 的整數）。然後是指令：`ENQUEUE x`、`DEQUEUE` 以及結束該組測資的 `STOP`。`t = 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 組測資，輸出 `Scenario #k`，接著把每個被 `DEQUEUE` 移出的元素各輸出在獨立的一行，然後輸出一行空行，最後一組之後也要。\n\n## 備註\n\n一組測資最多可能有 200000 個指令。"
     }
@@ -661,7 +661,7 @@
     ],
     "statement": "Roads between cities each have a weight limit. A truck's load must not exceed the limit of any road it drives on. Find the heaviest load that can be carried from the start city to the destination.\n\n## Input\n\nSeveral test cases. Each starts with `n r` (`2 ≤ n ≤ 200` cities, `1 ≤ r ≤ 19900` roads), then `r` lines `cityA cityB limit` (two way roads, limits 0 to 10000), then a line with the start and destination names. Names have at most 30 characters and no spaces. `0 0` ends the input.\n\n## Output\n\nFor test case `k`, print `Scenario #k`, then `y tons` with the maximum load, then an empty line.",
     "sample_input": "4 3\nKarlsruhe Stuttgart 100\nStuttgart Ulm 80\nUlm Muenchen 120\nKarlsruhe Muenchen\n5 5\nKarlsruhe Stuttgart 100\nStuttgart Ulm 80\nUlm Muenchen 120\nKarlsruhe Hamburg 220\nHamburg Muenchen 170\nMuenchen Karlsruhe\n0 0\n",
-    "sample_output": "Scenario #1\n80 tons\n\nScenario #2\n170 tons\n",
+    "sample_output": "Scenario #1\n80 tons\n\nScenario #2\n170 tons\n\n",
     "translations": {
       "zh": "城市之間的每條道路都有重量限制。卡車的載重不能超過它行經的任何一條道路的限制。求從起點城市運到目的地城市時，能載運的最大重量。\n\n## 輸入\n\n有多組測資。每組開頭是 `n r`（`2 ≤ n ≤ 200` 個城市，`1 ≤ r ≤ 19900` 條道路），接著 `r` 行 `cityA cityB limit`（雙向道路，限制為 0 到 10000），然後一行是起點和目的地的名稱。名稱最多 30 個字元且不含空白。`0 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 組測資，輸出 `Scenario #k`，接著以 `y tons` 輸出最大載重，然後輸出一行空行。"
     }
@@ -684,7 +684,7 @@
     ],
     "statement": "Stacks of bricks have different heights. Move bricks one at a time so that every stack ends up the same height, using as few moves as possible. The total always divides evenly.\n\n## Input\n\nSeveral sets. Each has a line with `n` (`1 ≤ n ≤ 50`) and a line with the `n` heights (1 to 100). `n = 0` ends the input.\n\n## Output\n\nFor set `k`, print `Set #k`, then `The minimum number of moves is m.`, then an empty line.",
     "sample_input": "6\n5 2 4 1 7 5\n0\n",
-    "sample_output": "Set #1\nThe minimum number of moves is 5.\n",
+    "sample_output": "Set #1\nThe minimum number of moves is 5.\n\n",
     "translations": {
       "zh": "幾疊磚塊的高度各不相同。一次移動一塊磚，使每一疊最後都一樣高，並讓移動次數盡量少。總數一定可以平均分配。\n\n## 輸入\n\n有多組資料。每組有一行 `n`（`1 ≤ n ≤ 50`）和一行 `n` 個高度（1 到 100）。`n = 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 組資料，輸出 `Set #k`，接著輸出 `The minimum number of moves is m.`，然後輸出一行空行。"
     }
@@ -731,7 +731,7 @@
     ],
     "statement": "A picture shows dice: `.` is background, `*` is part of a die and `X` is part of a dot on a die. Pixels belong together only if they share a side. A die is a group of connected `*` and `X` pixels; a dot is a group of connected `X` pixels. Count the dots on every die.\n\n## Input\n\nSeveral pictures. Each starts with `w h` (`5 ≤ w, h ≤ 50`), followed by `h` lines of `w` characters. `0 0` ends the input.\n\n## Output\n\nFor picture `k`, print `Throw k`, then the dot counts of all dice in increasing order on one line, separated by spaces, then an empty line.",
     "sample_input": "30 15\n..............................\n..............................\n...............*..............\n...*****......****............\n...*X***.....**X***...........\n...*****....***X**............\n...***X*.....****.............\n...*****.......*..............\n..............................\n........***........******.....\n.......**X****.....*X**X*.....\n......*******......******.....\n.....****X**.......*X**X*.....\n........***........******.....\n..............................\n0 0\n",
-    "sample_output": "Throw 1\n1 2 2 4\n",
+    "sample_output": "Throw 1\n1 2 2 4\n\n",
     "translations": {
       "zh": "一張圖片畫著骰子：`.` 是背景，`*` 是骰子的一部分，`X` 是骰子上點數圓點的一部分。像素只有在共用一條邊時才算相連。一顆骰子是一群相連的 `*` 與 `X` 像素；一個圓點是一群相連的 `X` 像素。請計算每顆骰子上的點數。\n\n## 輸入\n\n有多張圖片。每張開頭是 `w h`（`5 ≤ w, h ≤ 50`），接著 `h` 行，每行 `w` 個字元。`0 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 張圖片，輸出 `Throw k`，接著在一行中由小到大輸出所有骰子的點數，以空白隔開，然後輸出一行空行。"
     }
@@ -812,7 +812,7 @@
     ],
     "statement": "Rewrap each paragraph so that every line is exactly `n` characters wide, including the last one. Words stay in order and are never split; lines start and end with a word.\n\nEvery gap of `g` spaces between two words costs `(g - 1)²`. A line with a single word is left aligned, and costs 500 if it is shorter than `n`. Choose the layout with the smallest total cost. If several layouts tie, compare them gap by gap from the start and prefer the one whose first differing gap is smaller.\n\n## Input\n\nSeveral paragraphs. Each starts with a line holding `n` (`1 ≤ n ≤ 80`), then one or more lines of words separated by spaces, then one empty line. Words use characters with codes 33 to 126 and are never longer than `n`. A paragraph with `n = 0` ends the input.\n\n## Output\n\nPrint each formatted paragraph followed by an empty line.",
     "sample_input": "28\nThis is the example you are\nactually considering.\n\n25\nWriting e-mails is fun, and with this program,\nthey even look nice.\n\n0\n",
-    "sample_output": "This  is  the  example   you\nare  actually   considering.\n\nWriting e-mails  is  fun,\nand  with  this  program,\nthey  even   look   nice.\n",
+    "sample_output": "This  is  the  example   you\nare  actually   considering.\n\nWriting e-mails  is  fun,\nand  with  this  program,\nthey  even   look   nice.\n\n",
     "translations": {
       "zh": "重新排版每個段落，使每一行（包括最後一行）的寬度都恰好是 `n` 個字元。單字保持原本的順序且不能拆開；每一行都以單字開頭、以單字結尾。\n\n兩個單字之間每個長度為 `g` 的空白間隔，成本為 `(g - 1)²`。只有一個單字的行要靠左對齊，如果它短於 `n`，成本為 500。請選出總成本最小的排版。如果有多種排版成本相同，從頭開始逐一比較各個間隔，選第一個不同的間隔較小的那一種。\n\n## 輸入\n\n有多個段落。每個段落開頭是一行 `n`（`1 ≤ n ≤ 80`），接著一行或多行以空白隔開的單字，然後是一行空行。單字由編碼 33 到 126 的字元組成，長度不會超過 `n`。`n = 0` 的段落表示輸入結束。\n\n## 輸出\n\n輸出每個排版後的段落，之後接一行空行。"
     }
@@ -880,7 +880,7 @@
     ],
     "statement": "A region is a grid of 10 m × 10 m squares with given elevations. A given volume of water collects in the lowest squares first and spreads evenly, as if all squares were connected. Find the water level and the share of squares that end up strictly below it.\n\n## Input\n\nSeveral regions. Each starts with `m n` (both below 30), then `m` lines of `n` elevations in meters, then the water volume in cubic meters. `0 0` ends the input.\n\n## Output\n\nFor region `k`, print `Region k`, then `Water level is x meters.`, then `y percent of the region is under water.`, both numbers to two decimal places, then an empty line.",
     "sample_input": "3 3\n25 37 45\n51 12 34\n94 83 27\n10000\n0 0\n",
-    "sample_output": "Region 1\nWater level is 46.67 meters.\n66.67 percent of the region is under water.\n",
+    "sample_output": "Region 1\nWater level is 46.67 meters.\n66.67 percent of the region is under water.\n\n",
     "translations": {
       "zh": "一個區域是由 10 m × 10 m 的方格組成的網格，每格有給定的海拔高度。給定體積的水會先聚集在最低的方格，並平均地擴散開來，就好像所有方格都相連一樣。求水位，以及最後嚴格低於水位的方格所佔的比例。\n\n## 輸入\n\n有多個區域。每個開頭是 `m n`（兩者都小於 30），接著 `m` 行，每行 `n` 個以公尺為單位的海拔，然後是以立方公尺為單位的水量。`0 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 個區域，輸出 `Region k`，接著輸出 `Water level is x meters.`，再輸出 `y percent of the region is under water.`，兩個數字都取到小數點後兩位，然後輸出一行空行。"
     }
@@ -891,7 +891,7 @@
     ],
     "statement": "A network has `n` nodes joined by two way connections, each with a bandwidth (the total in both directions). Find the largest total amount of data per time that can flow from node `s` to node `t`, splitting it over several paths if needed.\n\n## Input\n\nSeveral networks. Each starts with `n` (`2 ≤ n ≤ 100`), then `s t c`, then `c` lines `a b bandwidth` (bandwidth 0 to 1000). Two nodes can share several connections. A line with `0` ends the input.\n\n## Output\n\nFor network `k`, print `Network k`, then `The bandwidth is x.`, then an empty line.",
     "sample_input": "4\n1 4 5\n1 2 20\n1 3 10\n2 3 5\n2 4 10\n3 4 20\n0\n",
-    "sample_output": "Network 1\nThe bandwidth is 25.\n",
+    "sample_output": "Network 1\nThe bandwidth is 25.\n\n",
     "translations": {
       "zh": "一個網路有 `n` 個節點，以雙向連線相連，每條連線有一個頻寬（兩個方向合計）。求單位時間內從節點 `s` 流到節點 `t` 的最大資料總量，必要時可以分散到多條路徑上。\n\n## 輸入\n\n有多個網路。每個開頭是 `n`（`2 ≤ n ≤ 100`），接著是 `s t c`，然後 `c` 行 `a b bandwidth`（頻寬 0 到 1000）。兩個節點之間可能有多條連線。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 個網路，輸出 `Network k`，接著輸出 `The bandwidth is x.`，然後輸出一行空行。"
     }
@@ -1017,7 +1017,7 @@
     ],
     "statement": "In a network of people with two way relationships, the separation of two people is the fewest relationships linking them. Find the largest separation over all pairs of people, or report that some pair is not connected at all.\n\n## Input\n\nSeveral networks. Each starts with `P R` (`2 ≤ P ≤ 50` people, `R ≥ 1` relationships), followed by `R` pairs of names, which may be spread over several lines. Names have no spaces. `0 0` ends the input.\n\n## Output\n\nFor network `k`, print `Network k: d` with the largest separation, or `Network k: DISCONNECTED`, then an empty line.\n\n## Notes\n\nSome of the `P` people may not appear in any relationship.",
     "sample_input": "4 4\nAshok Kiyoshi Ursala Chun Ursala Kiyoshi\nKiyoshi Chun\n4 2\nAshok Chun Ursala Kiyoshi\n6 5\nBubba Cooter Ashok Kiyoshi Ursala Chun\nUrsala Kiyoshi Kiyoshi Chun\n0 0\n",
-    "sample_output": "Network 1: 2\n\nNetwork 2: DISCONNECTED\n\nNetwork 3: DISCONNECTED\n",
+    "sample_output": "Network 1: 2\n\nNetwork 2: DISCONNECTED\n\nNetwork 3: DISCONNECTED\n\n",
     "translations": {
       "zh": "在一個人際關係為雙向的網路中，兩個人的分隔度是連接他們所需的最少關係數。請求出所有兩人組合中最大的分隔度，或回報有某兩人之間完全不相連。\n\n## 輸入\n\n有多個網路。每個開頭是 `P R`（`2 ≤ P ≤ 50` 個人，`R ≥ 1` 個關係），接著 `R` 對名字，可能分布在多行。名字不含空白。`0 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 個網路，輸出 `Network k: d`（最大的分隔度），或輸出 `Network k: DISCONNECTED`，然後輸出一行空行。\n\n## 備註\n\n這 `P` 個人中，可能有些人沒有出現在任何關係裡。"
     }
@@ -1429,7 +1429,7 @@
     ],
     "statement": "Two towers are stacks of round tiles, listed by radius from top to bottom. Remove tiles from both so that the two remaining towers are identical, keeping the tiles in their original order. Find the largest number of tiles each remaining tower can have.\n\n## Input\n\nSeveral blocks. Each has `N1 N2` (`1 ≤ N1, N2 ≤ 100`), then a line with the `N1` radii of the first tower and a line with the `N2` radii of the second. `0 0` ends the input.\n\n## Output\n\nFor block `k`, print `Twin Towers #k`, then `Number of Tiles : t`, then an empty line.",
     "sample_input": "7 6\n20 15 10 15 25 20 15\n15 25 10 20 15 20\n8 9\n10 20 20 10 20 10 20 10\n20 10 20 10 10 20 10 10 20\n0 0\n",
-    "sample_output": "Twin Towers #1\nNumber of Tiles : 4\n\nTwin Towers #2\nNumber of Tiles : 6\n",
+    "sample_output": "Twin Towers #1\nNumber of Tiles : 4\n\nTwin Towers #2\nNumber of Tiles : 6\n\n",
     "translations": {
       "zh": "兩座塔是由圓形磚塊疊成的，從上到下列出每塊的半徑。從兩座塔中移除一些磚塊，使剩下的兩座塔完全相同，且磚塊保持原本的順序。求剩下的每座塔最多能有幾塊磚。\n\n## 輸入\n\n有多個區塊。每個區塊有 `N1 N2`（`1 ≤ N1, N2 ≤ 100`），接著一行是第一座塔的 `N1` 個半徑，以及一行是第二座塔的 `N2` 個半徑。`0 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 個區塊，輸出 `Twin Towers #k`，接著輸出 `Number of Tiles : t`，然後輸出一行空行。"
     }
@@ -1474,7 +1474,7 @@
     ],
     "statement": "A guide must take `T` tourists from city `S` to city `D`. Every road has a bus with a passenger limit. The guide picks one route and repeats it as often as needed; the guide travels on every trip and takes one seat. Find the fewest trips needed.\n\n## Input\n\nSeveral test cases. Each starts with `N R` (`N ≤ 100` cities), then `R` lines `C1 C2 P` (a two way road whose bus carries `P > 1` people, the guide included), then a line `S D T`. `0 0` ends the input.\n\n## Output\n\nFor test case `k`, print `Scenario #k`, then `Minimum Number of Trips = x`, then an empty line.",
     "sample_input": "7 10\n1 2 30\n1 3 15\n1 4 10\n2 4 25\n2 5 60\n3 4 40\n3 6 20\n4 7 35\n5 7 20\n6 7 30\n1 7 99\n0 0\n",
-    "sample_output": "Scenario #1\nMinimum Number of Trips = 5\n",
+    "sample_output": "Scenario #1\nMinimum Number of Trips = 5\n\n",
     "translations": {
       "zh": "一位導遊要帶 `T` 位遊客從城市 `S` 到城市 `D`。每條道路上都有一班有乘客人數上限的巴士。導遊選定一條路線，並視需要重複走這條路線；導遊每一趟都要同行，且要佔一個座位。求最少需要幾趟。\n\n## 輸入\n\n有多組測資。每組開頭是 `N R`（`N ≤ 100` 個城市），接著 `R` 行 `C1 C2 P`（一條雙向道路，其巴士可載 `P > 1` 人，包括導遊），然後是一行 `S D T`。`0 0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 組測資，輸出 `Scenario #k`，接著輸出 `Minimum Number of Trips = x`，然後輸出一行空行。"
     }
@@ -1486,7 +1486,7 @@
     ],
     "statement": "Write a number in words using Bangla units: `kuti` (10⁷), `lakh` (10⁵), `hajar` (10³) and `shata` (100). Parts larger than a kuti are themselves written with the same units. For example 45897458973958 becomes `45 lakh 89 hajar 7 shata 45 kuti 89 lakh 73 hajar 9 shata 58`. Units whose part is 0 are left out.\n\n## Input\n\nOne non negative number per line, at most 999999999999999, until the end of input.\n\n## Output\n\nFor case `k`, print `k` right aligned in 4 characters, a period, then the text, separated by single spaces as in the sample.",
     "sample_input": "23764\n45897458973958\n",
-    "sample_output": "1. 23 hajar 7 shata 64\n   2. 45 lakh 89 hajar 7 shata 45 kuti 89 lakh 73 hajar 9 shata 58\n",
+    "sample_output": "   1. 23 hajar 7 shata 64\n   2. 45 lakh 89 hajar 7 shata 45 kuti 89 lakh 73 hajar 9 shata 58\n",
     "translations": {
       "zh": "用孟加拉語的單位把數字寫成文字：`kuti`（10⁷）、`lakh`（10⁵）、`hajar`（10³）和 `shata`（100）。大於一個 kuti 的部分本身也用相同的單位表示。例如 45897458973958 寫成 `45 lakh 89 hajar 7 shata 45 kuti 89 lakh 73 hajar 9 shata 58`。數值為 0 的單位要省略。\n\n## 輸入\n\n每行一個非負數，最多為 999999999999999，直到輸入結束。\n\n## 輸出\n\n對第 `k` 筆測資，輸出靠右對齊、寬 4 個字元的 `k`，接著一個句點，然後是文字，以一個空白隔開，格式同範例。"
     }
@@ -2098,7 +2098,7 @@
     ],
     "statement": "Draw the price of a stock over time. The price is a string of `R` (rise), `F` (fall) and `C` (constant); each letter takes one column and is drawn with `/`, `\\` or `_`. A rise is drawn at the current height and then the height goes up by one; a fall first goes down by one and is drawn at the new height; a constant step is drawn at the current height.\n\n## Input\n\nThe first line is `N`. Each next line holds a string of 1 to 50 letters from `R`, `F` and `C`.\n\n## Output\n\nFor case `x`, print `Case #x:`, then the graph framed by axes: every graph row starts with `| ` (the y axis and one space), and the bottom line is `+` followed by dashes, one longer than the graph is wide. Print only the rows the graph uses, with no trailing spaces, and an empty line after each case. Match the sample output exactly.",
     "sample_input": "1\nRCRFCRFFCCRRC\n",
-    "sample_output": "Case #1:\n|             _\n|  _/\\_/\\    /\n| /      \\__/\n+---------------\n",
+    "sample_output": "Case #1:\n|             _\n|  _/\\_/\\    /\n| /      \\__/\n+---------------\n\n",
     "translations": {
       "zh": "畫出一支股票隨時間變化的價格。價格以 `R`（上漲）、`F`（下跌）和 `C`（持平）組成的字串表示；每個字母佔一欄，分別以 `/`、`\\` 或 `_` 畫出。上漲畫在目前的高度，之後高度加一；下跌先把高度減一，再畫在新的高度；持平畫在目前的高度。\n\n## 輸入\n\n第一行是 `N`。接下來每行一個由 `R`、`F`、`C` 組成的字串，長度 1 到 50。\n\n## 輸出\n\n對第 `x` 筆測資，輸出 `Case #x:`，接著輸出以座標軸框住的圖：圖的每一列都以 `| `（y 軸加一個空白）開頭，最底下一行是 `+` 後面接著破折號，長度比圖的寬度多一。只輸出圖有用到的列，行尾不要有空白，每筆測資之後輸出一行空行。請完全依照範例輸出。"
     }
@@ -2242,7 +2242,7 @@
     ],
     "statement": "A B2-Sequence is a strictly increasing sequence of positive integers `b1 < b2 < ...` in which all sums `bi + bj` with `i ≤ j` are different. Decide whether a given sequence is one.\n\n## Input\n\nTest cases until the end of input. Each is a line with `N` (`2 ≤ N ≤ 100`) and a line with `N` integers, each at most 10000. An empty line follows every test case.\n\n## Output\n\nFor case `k`, print `Case #k: It is a B2-Sequence.` or `Case #k: It is not a B2-Sequence.`, followed by an empty line.\n\n## Notes\n\nA sequence that is not strictly increasing or contains a number below 1 is not a B2-Sequence. A sum of an element with itself counts too.",
     "sample_input": "4\n1 2 4 8\n4\n3 7 10 14\n",
-    "sample_output": "Case #1: It is a B2-Sequence.\n\nCase #2: It is not a B2-Sequence.\n",
+    "sample_output": "Case #1: It is a B2-Sequence.\n\nCase #2: It is not a B2-Sequence.\n\n",
     "translations": {
       "zh": "B2 數列（B2-Sequence）是一個嚴格遞增的正整數數列 `b1 < b2 < ...`，其中所有 `i ≤ j` 的和 `bi + bj` 都不相同。判斷給定的數列是不是 B2 數列。\n\n## 輸入\n\n多組測資，直到輸入結束。每組是一行 `N`（`2 ≤ N ≤ 100`）以及一行 `N` 個整數，每個最多 10000。每組測資之後有一行空行。\n\n## 輸出\n\n對第 `k` 組測資，輸出 `Case #k: It is a B2-Sequence.` 或 `Case #k: It is not a B2-Sequence.`，之後接一行空行。\n\n## 備註\n\n不是嚴格遞增、或含有小於 1 的數的數列，都不是 B2 數列。一個元素加上它自己的和也要算進去。"
     }
@@ -2434,7 +2434,7 @@
     ],
     "statement": "Apply a list of operations to an `N × N` matrix of digits:\n\n- `row a b` swaps rows `a` and `b`;\n- `col a b` swaps columns `a` and `b`;\n- `inc` adds 1 to every cell modulo 10 (9 becomes 0);\n- `dec` subtracts 1 from every cell modulo 10 (0 becomes 9);\n- `transpose` turns rows into columns.\n\n## Input\n\nThe first line is `T` (`T < 50`). Each case gives `N` (`N < 10`), then `N` lines of `N` digits written without spaces, then `M` (`M < 50`), then `M` operations, one per line. Row and column numbers are 1 based and different.\n\n## Output\n\nFor case `k`, print `Case #k`, then the final matrix as `N` lines of digits without spaces, then an empty line (also after the last case).",
     "sample_input": "2\n4\n1234\n5678\n1234\n5678\n1\ntranspose\n3\n000\n111\n000\n2\nrow 1 2\ninc\n",
-    "sample_output": "Case #1\n1515\n2626\n3737\n4848\n\nCase #2\n222\n111\n111\n",
+    "sample_output": "Case #1\n1515\n2626\n3737\n4848\n\nCase #2\n222\n111\n111\n\n",
     "translations": {
       "zh": "對一個 `N × N` 的數字矩陣套用一串操作：\n\n- `row a b` 交換第 `a` 列和第 `b` 列；\n- `col a b` 交換第 `a` 行和第 `b` 行；\n- `inc` 把每一格加 1 後取除以 10 的餘數（9 變成 0）；\n- `dec` 把每一格減 1 後取除以 10 的餘數（0 變成 9）；\n- `transpose` 把列變成行（轉置）。\n\n## 輸入\n\n第一行是 `T`（`T < 50`）。每筆測資給出 `N`（`N < 10`），接著 `N` 行，每行 `N` 個不含空白的數字，然後是 `M`（`M < 50`），再來 `M` 個操作，每行一個。列與行的編號從 1 開始，且兩者不同。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case #k`，接著把最後的矩陣輸出成 `N` 行不含空白的數字，然後輸出一行空行（最後一筆之後也要）。"
     }
@@ -3344,7 +3344,7 @@
     ],
     "statement": "Rotate a block of sentences 90 degrees clockwise: the last sentence becomes the leftmost column and the first sentence the rightmost column, each read from top to bottom.\n\n## Input\n\nAt most 100 sentences, one per line, each at most 100 characters (letters, digits, spaces and punctuation, no tabs), until the end of input.\n\n## Output\n\nPrint the rotated text. Output line `i` holds the `i`-th character of every sentence, from the last sentence to the first. Where a sentence is too short, use a space, so every output line is exactly as long as the number of sentences, trailing spaces included.",
     "sample_input": "Rene Decartes once said,\n\"I think, therefore I am.\"\n",
-    "sample_output": "\"R\nIe\n n\nte\nh \niD\nne\nkc\n,a\n r\ntt\nhe\nes\nr \neo\nfn\noc\nre\ne \n s\nIa\n i\nad\nm,\n. \n\"\n",
+    "sample_output": "\"R\nIe\n n\nte\nh \niD\nne\nkc\n,a\n r\ntt\nhe\nes\nr \neo\nfn\noc\nre\ne \n s\nIa\n i\nad\nm,\n. \n\" \n",
     "translations": {
       "zh": "把一段句子順時針旋轉 90 度：最後一個句子變成最左邊的一行，第一個句子變成最右邊的一行，每一行都由上往下讀。\n\n## 輸入\n\n最多 100 個句子，每行一個，每個最多 100 個字元（字母、數字、空白和標點符號，不含 tab），直到輸入結束。\n\n## 輸出\n\n輸出旋轉後的文字。第 `i` 行輸出由每個句子的第 `i` 個字元組成，從最後一個句子排到第一個句子。如果某個句子太短，就用空白補上，所以每一行輸出的長度都恰好等於句子的數量，包括行尾的空白。"
     }

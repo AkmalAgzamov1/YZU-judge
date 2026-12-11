@@ -229,7 +229,9 @@ def generate_outputs(problem: ExamProblem) -> tuple[list[tuple[str, str]] | None
             return None, f"official solution failed on test {name} (exit {result['exit_code']})", 0
         if not result["stdout"].strip():
             return None, f"official solution printed nothing on test {name}", 0
-        tests.append((test_input, result["stdout"].strip() + "\n"))
+        # Exactly as printed: the judge is strict, so a stripped final blank line or
+        # leading spaces would turn every correct answer into a presentation error.
+        tests.append((test_input, result["stdout"]))
         slowest = max(slowest, result["time_taken_ms"])
 
     return tests, "verified", slowest

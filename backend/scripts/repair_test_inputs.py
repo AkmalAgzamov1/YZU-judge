@@ -55,7 +55,8 @@ def repair(db, problem: Problem, broken: list[tuple[TestCase, str]], dry_run: bo
         result = run_official(code, compiled, fixed_input)
         if result["timed_out"] or result["is_oom"] or result["exit_code"] != 0 or not result["stdout"].strip():
             return f"official solution failed on test {test.id} (exit {result['exit_code']}), left alone"
-        outputs.append(result["stdout"].strip() + "\n")
+        # Exactly as printed, like the hidden tests (see import_cpe.generate_outputs).
+        outputs.append(result["stdout"])
 
     changed = sum(output != read_file(test.output_path) for (test, _), output in zip(broken, outputs))
     if not dry_run:

@@ -164,7 +164,8 @@ def official_output(sittings: list, sample_input: str) -> tuple[str | None, str]
         if not result["stdout"].strip():
             note = "official solution printed nothing on the sample"
             continue
-        return result["stdout"].strip() + "\n", "ok"
+        # Exactly as printed, like the hidden tests (see import_cpe.generate_outputs).
+        return result["stdout"], "ok"
     return None, note
 
 
