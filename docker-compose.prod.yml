@@ -53,7 +53,8 @@ services:
     # One line on purpose: in a folded block, lines indented deeper than the first keep
     # their line breaks, and the uvicorn flags used to run as a separate shell command.
     # The API port is not published, so only Caddy can send forwarded headers.
-    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --root-path /api --proxy-headers --forwarded-allow-ips '*'"]
+    # API_WORKERS in .env: 1 on a 1 GB server, where each extra worker costs ~100 MB.
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers ${API_WORKERS:-2} --root-path /api --proxy-headers --forwarded-allow-ips '*'"]
 
   worker:
     <<: *backend
@@ -64,11 +65,13 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     # On a redeploy Celery finishes the submissions it is judging before it stops.
     stop_grace_period: 2m
-    # Each submission gets one CPU, so two at a time fits a 2 vCPU server.
+    # Each submission gets one CPU, so WORKER_CONCURRENCY in .env should match the
+    # server's vCPUs: 2 on a 2 vCPU server, 1 on a 1 vCPU one. More than that and
+    # submissions share a CPU and get time limits they did not earn.
     # --beat runs the cleanup of stuck submissions; there is only one worker.
     command: >
       sh -c "python -m scripts.pull_judge_images &&
-             exec celery -A app.celery_app worker --beat --schedule=/tmp/celerybeat-schedule --concurrency=2 --loglevel=info"
+             exec celery -A app.celery_app worker --beat --schedule=/tmp/celerybeat-schedule --concurrency=${WORKER_CONCURRENCY:-2} --loglevel=info"
 
   web:
     build:
