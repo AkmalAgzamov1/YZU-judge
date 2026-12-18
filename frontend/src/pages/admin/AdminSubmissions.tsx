@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { adminApi, ApiError, type AdminSubmission } from "../../api/client";
+import { useAuth } from "../../auth/AuthContext";
 import Message from "../../components/Message";
 import { buttonSecondary, focusRing } from "../../components/ui";
 import { formatDateTime, formatRelative, languageLabel } from "../../lib/format";
@@ -24,6 +25,7 @@ export default function AdminSubmissions() {
 }
 
 function SubmissionList({ userId }: { userId?: number }) {
+  const { user: me } = useAuth();
   const [, setParams] = useSearchParams();
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
@@ -64,9 +66,11 @@ function SubmissionList({ userId }: { userId?: number }) {
       actions={
         userId != null && (
           <>
-            <Link to={`/admin/messages/${userId}`} className={buttonSecondary}>
-              Message {filteredName ?? "this user"}
-            </Link>
+            {userId !== me?.id && (
+              <Link to={`/admin/messages/${userId}`} className={buttonSecondary}>
+                Message {filteredName ?? "this user"}
+              </Link>
+            )}
             <button type="button" className={buttonSecondary} onClick={() => setParams({})}>
               Show everyone
             </button>

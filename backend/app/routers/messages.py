@@ -42,6 +42,7 @@ TOO_LONG = f"The message is too long. Keep it under {MAX_MESSAGE_LENGTH} charact
 NOT_OPEN = "You can reply once the YZU Judge team writes to you."
 MAX_NAME_LENGTH = 40
 NAME_TOO_LONG = f"Keep the name under {MAX_NAME_LENGTH} characters."
+TO_SELF = "You cannot write to yourself. Pick another user."
 
 
 def _clean_body(data: MessageCreate) -> str:
@@ -129,8 +130,10 @@ def send_to_team(data: MessageCreate, current_user: User = Depends(get_current_u
 def threads(current_user: User = Depends(get_current_admin_user), db: Session = Depends(get_db)):
     """Every student who has a conversation with the team, the latest activity first."""
     last_ids = db.query(func.max(Message.id).label("id")).group_by(Message.user_id).subquery()
+    # An admin's own thread can't be opened by them (see _student), so it is left out.
     latest = db.query(Message, User).join(last_ids, Message.id == last_ids.c.id) \
-        .join(User, User.id == Message.user_id).order_by(Message.id.desc()).all()
+        .join(User, User.id == Message.user_id) \
+        .filter(Message.user_id != current_user.id).order_by(Message.id.desc()).all()
 
     unread = dict(
         db.query(Message.user_id, func.count(Message.id))
@@ -179,7 +182,10 @@ def set_my_name(data: MessageName, current_user: User = Depends(get_current_admi
     return MessageName(display_name = name)
 
 
-def _student(db: Session, user_id: int) -> User:
+def _student(db: Session, user_id: int, current_user: User) -> User:
+    """The student whose thread this is. An admin has no thread with themselves."""
+    if user_id == current_user.id:
+        raise HTTPException(status_code = 400, detail = TO_SELF)
     user = db.query(User).filter(User.id == user_id).first()
     if user is None:
         raise HTTPException(status_code = 404, detail = "User not found")
@@ -189,7 +195,7 @@ def _student(db: Session, user_id: int) -> User:
 @admin_router.get("/{user_id}", response_model = AdminThread)
 def thread(user_id: int, current_user: User = Depends(get_current_admin_user), db: Session = Depends(get_db)):
     """A student's whole thread. It may be empty: that is how an admin starts one."""
-    user = _student(db, user_id)
+    user = _student(db, user_id, current_user)
     rows = db.query(Message, User.username, User.display_name) \
         .outerjoin(User, User.id == Message.sender_id) \
         .filter(Message.user_id == user_id).order_by(Message.id).all()
@@ -210,7 +216,7 @@ def thread(user_id: int, current_user: User = Depends(get_current_admin_user), d
 
 @admin_router.post("/{user_id}/read", status_code = 204)
 def read_thread(user_id: int, current_user: User = Depends(get_current_admin_user), db: Session = Depends(get_db)):
-    _student(db, user_id)
+    _student(db, user_id, current_user)
     _mark_read(db, user_id, from_admin = False)
 
 
@@ -221,7 +227,7 @@ def send_to_student(
     current_user: User = Depends(get_current_admin_user),
     db: Session = Depends(get_db),
 ):
-    _student(db, user_id)
+    _student(db, user_id, current_user)
     body = _clean_body(data)
 
     message = Message(user_id = user_id, from_admin = True, sender_id = current_user.id, body = body)

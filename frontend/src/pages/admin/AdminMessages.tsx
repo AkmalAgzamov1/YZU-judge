@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { adminApi, ApiError, type AdminThreadSummary, type AdminUser } from "../../api/client";
+import { useAuth } from "../../auth/AuthContext";
 import Message from "../../components/Message";
 import { buttonPrimarySmall, buttonSecondary, focusRing } from "../../components/ui";
 import { formatDateTime, formatRelative } from "../../lib/format";
@@ -121,8 +122,9 @@ export default function AdminMessages() {
   );
 }
 
-// Pick any user by name or email to write to them first.
+// Pick any other user by name or email to write to them first.
 function NewConversation() {
+  const { user: me } = useAuth();
   const [users, setUsers] = useState<AdminUser[] | null>(null);
   const [query, setQuery] = useState("");
 
@@ -144,10 +146,12 @@ function NewConversation() {
   const matches = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle || !users) return [];
+    // You cannot write to yourself, so you are never offered.
     return users
+      .filter((user) => user.id !== me?.id)
       .filter((user) => user.username.toLowerCase().includes(needle) || user.email.toLowerCase().includes(needle))
       .slice(0, 6);
-  }, [users, query]);
+  }, [users, query, me?.id]);
 
   return (
     <div>
