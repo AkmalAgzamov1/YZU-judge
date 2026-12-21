@@ -20,7 +20,7 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="text-hero mt-6 max-w-[680px] text-5xl font-semibold tracking-tight xl:text-6xl">
+            <h1 className="text-hero mt-6 max-w-[680px] text-4xl font-semibold tracking-tight min-[360px]:text-5xl xl:text-6xl">
               {t("Pass the CPE")}
               <br />
               {t("and graduate on time")}

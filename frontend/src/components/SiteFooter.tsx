@@ -56,7 +56,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-3">
+        <nav aria-label="Footer" className="grid grid-cols-[auto_auto] gap-x-6 gap-y-3 sm:grid-cols-2 sm:gap-x-12">
           <Link to={{ pathname: "/", hash: "#how" }} className={linkClass}>
             {t("How it works")}
           </Link>
