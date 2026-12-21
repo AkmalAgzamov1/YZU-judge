@@ -197,7 +197,7 @@ export default function HowToRegister() {
         <Reveal className="mt-16 lg:ml-[33.333%]">
           <ol className="divide-y divide-white/10 border-y border-white/10">
             {steps.map((step, index) => (
-              <li key={step.title} className="grid gap-3 py-8 sm:grid-cols-[3rem_1fr] sm:gap-6">
+              <li key={step.title} className="grid grid-cols-1 gap-3 py-8 sm:grid-cols-[3rem_1fr] sm:gap-6">
                 <p className="font-mono text-sm text-neutral-500">
                   {String(index + 1).padStart(2, "0")}
                 </p>

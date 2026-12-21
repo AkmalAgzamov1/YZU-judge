@@ -115,7 +115,7 @@ export const ru = {
     "Требования зависят от кафедры и года поступления — уточняйте свои в деканате своей кафедры. Даты экзамена и регистрация — на <a>официальном сайте CPE</a>.",
 
   // Landing: how to register
-  "How to register for the CPE": "Как зарегистрироваться на CPE",
+  "How to register for the CPE": "Как записаться на CPE",
   "With a Taiwanese national ID card you sign up on the <a>official CPE website</a> yourself. The site cannot check an ARC, so international students need the CPE office to open the account for them.":
     "С тайваньской национальной картой (ID) вы регистрируетесь самостоятельно — на <a>официальном сайте CPE</a>. Сайт не проверяет ARC (ARC/вид на жительство), поэтому иностранным студентам аккаунт открывает офис CPE.",
   "The whole process takes one to two weeks. Start well before registration opens.":
