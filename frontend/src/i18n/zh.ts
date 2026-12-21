@@ -257,13 +257,14 @@ export const zh = {
   "Last updated {date}": "最後更新：{date}",
 
   // Sign in, sign up, codes
-  "Enter your username.": "請輸入使用者名稱。",
+  "Enter your username or email.": "請輸入使用者名稱或電子郵件。",
   "Enter your password.": "請輸入密碼。",
   "Something went wrong. Please try again.": "發生錯誤，請再試一次。",
   "Welcome back": "歡迎回來",
   "Sign in to keep practicing for the CPE.": "登入後繼續練習 CPE。",
   "Your session expired. Sign in again to continue where you left off.": "登入已過期，請重新登入以繼續。",
   "Username": "使用者名稱",
+  "Username or email": "使用者名稱或電子郵件",
   "Password": "密碼",
   "Forgot password?": "忘記密碼？",
   "Signing in…": "登入中…",
@@ -694,7 +695,7 @@ export const zh = {
 export const apiMessages: Record<string, string> = {
   "This problem has no hidden tests yet.": "這題還沒有隱藏測資。",
   "The text contains a null character. Save the file as UTF-8 and try again.": "內容含有空字元（NUL）。請將檔案另存為 UTF-8 後再試一次。",
-  "Invalid username or password": "使用者名稱或密碼錯誤",
+  "Wrong username, email or password": "使用者名稱、電子郵件或密碼錯誤",
   "Too many attempts. Wait a minute and try again.": "嘗試次數過多，請一分鐘後再試。",
   "Too many emails from your network. Try again in an hour.": "你所在的網路寄出太多信件，請一小時後再試。",
   "The site has already sent its full quota of verification emails today. Please try again tomorrow, or sign in if you already have an account.":

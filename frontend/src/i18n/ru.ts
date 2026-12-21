@@ -259,13 +259,14 @@ export const ru = {
   "Last updated {date}": "Обновлено {date}",
 
   // Sign in, sign up, codes
-  "Enter your username.": "Введите логин.",
+  "Enter your username or email.": "Введите логин или email.",
   "Enter your password.": "Введите пароль.",
   "Something went wrong. Please try again.": "Что-то пошло не так. Попробуйте ещё раз.",
   "Welcome back": "С возвращением",
   "Sign in to keep practicing for the CPE.": "Войдите, чтобы продолжить подготовку к CPE.",
   "Your session expired. Sign in again to continue where you left off.": "Сессия истекла. Войдите заново — продолжите с того же места.",
   "Username": "Логин",
+  "Username or email": "Логин или email",
   "Password": "Пароль",
   "Forgot password?": "Забыли пароль?",
   "Signing in…": "Входим…",
@@ -696,7 +697,7 @@ export const ru = {
 export const apiMessages: Record<string, string> = {
   "This problem has no hidden tests yet.": "У этой задачи пока нет скрытых тестов.",
   "The text contains a null character. Save the file as UTF-8 and try again.": "В тексте есть нулевой символ (NUL). Сохраните файл в UTF-8 и попробуйте снова.",
-  "Invalid username or password": "Неверный логин или пароль",
+  "Wrong username, email or password": "Неверный логин, email или пароль",
   "Too many attempts. Wait a minute and try again.": "Слишком много попыток. Подождите минуту и попробуйте снова.",
   "Too many emails from your network. Try again in an hour.": "С вашей сети отправлено слишком много писем. Попробуйте через час.",
   "The site has already sent its full quota of verification emails today. Please try again tomorrow, or sign in if you already have an account.":

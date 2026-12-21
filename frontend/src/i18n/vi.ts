@@ -257,13 +257,14 @@ export const vi = {
   "Last updated {date}": "Cập nhật lần cuối: {date}",
 
   // Sign in, sign up, codes
-  "Enter your username.": "Hãy nhập tên đăng nhập.",
+  "Enter your username or email.": "Hãy nhập tên đăng nhập hoặc email.",
   "Enter your password.": "Hãy nhập mật khẩu.",
   "Something went wrong. Please try again.": "Đã xảy ra lỗi. Vui lòng thử lại.",
   "Welcome back": "Chào mừng trở lại",
   "Sign in to keep practicing for the CPE.": "Đăng nhập để tiếp tục luyện CPE.",
   "Your session expired. Sign in again to continue where you left off.": "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại để tiếp tục chỗ bạn đang làm dở.",
   "Username": "Tên đăng nhập",
+  "Username or email": "Tên đăng nhập hoặc email",
   "Password": "Mật khẩu",
   "Forgot password?": "Quên mật khẩu?",
   "Signing in…": "Đang đăng nhập…",
@@ -694,7 +695,7 @@ export const vi = {
 export const apiMessages: Record<string, string> = {
   "This problem has no hidden tests yet.": "Bài này chưa có test ẩn.",
   "The text contains a null character. Save the file as UTF-8 and try again.": "Văn bản chứa ký tự null. Hãy lưu tệp dưới dạng UTF-8 rồi thử lại.",
-  "Invalid username or password": "Tên đăng nhập hoặc mật khẩu không đúng",
+  "Wrong username, email or password": "Tên đăng nhập, email hoặc mật khẩu không đúng",
   "Too many attempts. Wait a minute and try again.": "Bạn thử quá nhiều lần. Hãy đợi một phút rồi thử lại.",
   "Too many emails from your network. Try again in an hour.": "Mạng của bạn đã gửi quá nhiều email. Hãy thử lại sau một tiếng.",
   "The site has already sent its full quota of verification emails today. Please try again tomorrow, or sign in if you already have an account.":

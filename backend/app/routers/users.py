@@ -69,6 +69,17 @@ def _find_by_email(db, email: str) -> User | None:
     return db.query(User).filter(func.lower(User.email) == email.strip().lower()).first()
 
 
+def _find_for_login(db, identifier: str) -> User | None:
+    """The account a username or an email belongs to."""
+    # A username may look like an email, so the email's owner comes first. Otherwise
+    # anyone could take a stranger's address as a username and keep them out.
+    if "@" in identifier:
+        by_email = _find_by_email(db, identifier)
+        if by_email is not None:
+            return by_email
+    return db.query(User).filter(User.username == identifier).first()
+
+
 def _token_response(user: User, auth_time: int | None = None) -> dict:
     """A new sign in starts a new session; a refresh passes the old auth_time on."""
     access_token = create_access_token({
@@ -236,17 +247,22 @@ def reset_password(data: ResetPassword, db = Depends(get_db)):
 @router.post("/login", response_model = Token)
 def login(user: UserLogin, request: Request, db = Depends(get_db)):
     hit(f"login-ip:{client_ip(request)}", LOGIN_LIMIT_PER_IP_PER_MINUTE, 60, TOO_MANY)
-    hit(f"login-user:{user.username.lower()}", LOGIN_LIMIT_PER_USERNAME_PER_MINUTE, 60, TOO_MANY)
 
-    existing_user = db.query(User).filter(
-        (User.username == user.username)
-    ).first()
+    existing_user = _find_for_login(db, user.username)
+
+    # The first limit counts what was typed. The second counts the account, so its username
+    # and its email share one allowance. An unknown name is counted twice as well: both
+    # cases then reach the limit after the same number of tries and with the same work.
+    typed = user.username.strip().lower()
+    account_key = f"login-account:{existing_user.id}" if existing_user else f"login-unknown:{typed}"
+    hit(f"login-typed:{typed}", LOGIN_LIMIT_PER_USERNAME_PER_MINUTE, 60, TOO_MANY)
+    hit(account_key, LOGIN_LIMIT_PER_USERNAME_PER_MINUTE, 60, TOO_MANY)
 
     password_hash = existing_user.password_hash if existing_user else None
     if not verify_password_or_dummy(user.password, password_hash):
         raise HTTPException(
             status_code = 401,
-            detail = "Invalid username or password"
+            detail = "Wrong username, email or password"
         )
 
     if not existing_user.email_verified:

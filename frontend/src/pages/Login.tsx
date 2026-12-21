@@ -31,7 +31,7 @@ export default function Login() {
     setError("");
 
     const nextErrors: Errors = {};
-    if (!username.trim()) nextErrors.username = t("Enter your username.");
+    if (!username.trim()) nextErrors.username = t("Enter your username or email.");
     if (!password) nextErrors.password = t("Enter your password.");
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -66,8 +66,11 @@ export default function Login() {
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         <Field
           id="username"
-          label={t("Username")}
+          label={t("Username or email")}
           autoComplete="username"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           value={username}
           onChange={(event) => setUsername(event.target.value)}
           error={errors.username}

@@ -21,6 +21,7 @@ class UserOut(BaseModel):
 
 # Only a cap against huge requests; the real rules are checked at sign up.
 class UserLogin(BaseModel):
+    # A username or an email. The name stays, because pages opened before a deploy still send it.
     username: Annotated[str, Field(max_length = 256)]
     password: Annotated[str, Field(max_length = 1024)]
 
