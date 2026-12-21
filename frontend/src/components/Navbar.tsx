@@ -108,7 +108,7 @@ export default function Navbar({ floating = false }: NavbarProps) {
             open ? "-translate-y-1/2 -rotate-45" : "translate-y-0.5"
           }`}
         />
-        {unread.mine > 0 && !open && (
+        {unread.mine + unread.admin > 0 && !open && (
           <span aria-hidden="true" className="absolute top-2 right-2 h-2 w-2 rounded-full bg-yzu-yellow" />
         )}
       </button>
@@ -144,6 +144,24 @@ export default function Navbar({ floating = false }: NavbarProps) {
           <NavLink key="account" to="/account" className={panelLinkClass}>
             {t("Your account")}
           </NavLink>,
+          ...(user.is_admin
+            ? [
+                <NavLink
+                  key="admin"
+                  to={unread.admin > 0 ? "/admin/messages" : "/admin"}
+                  className={({ isActive }) => panelLinkClass({ isActive: isActive || location.pathname.startsWith("/admin") })}
+                >
+                  {t("Admin")}
+                  {unread.admin > 0 && (
+                    <span className="ml-3 rounded-full bg-yzu-yellow px-2.5 align-middle font-mono text-base font-semibold text-black">
+                      <span className="sr-only">, </span>
+                      {unread.admin}
+                      <span className="sr-only"> {t("unread")}</span>
+                    </span>
+                  )}
+                </NavLink>,
+              ]
+            : []),
         ]
       : [
           <div key="auth" className="flex flex-col gap-3 px-3 pt-6">
