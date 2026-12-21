@@ -65,6 +65,18 @@ class PythonJudgeTests(unittest.TestCase):
         result = judge_submission(fake_runner(["3\n"], []), "code", tests, 1000, 64)
         self.assertEqual(result["verdict"], "accepted")
 
+    def test_expected_output_without_final_newline_accepts_the_same_output(self):
+        # UVa 10878 decodes a tape that may not end with a newline.
+        tests = [{"id": 1, "input": "", "output": "3"}]
+        result = judge_submission(fake_runner(["3"], []), "code", tests, 1000, 64)
+        self.assertEqual(result["verdict"], "accepted")
+        self.assertFalse(result["missing_final_newline"])
+
+    def test_expected_output_without_final_newline_still_rejects_a_blank_line(self):
+        tests = [{"id": 1, "input": "", "output": "3"}]
+        result = judge_submission(fake_runner(["3\n\n"], []), "code", tests, 1000, 64)
+        self.assertEqual(result["verdict"], "presentation_error")
+
     def test_lenient_problem_accepts_a_missing_final_newline_with_a_warning(self):
         # A + B is not a UVa problem, so it keeps the old behaviour.
         result = judge_submission(

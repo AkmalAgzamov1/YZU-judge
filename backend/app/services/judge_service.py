@@ -102,11 +102,11 @@ def compare_output(actual_output, expected_output, strict=True):
     if not strict:
         return "accepted" if actual.strip() == expected.strip() else "wrong_answer"
 
-    # A test file saved without its last newline must not fail every correct answer.
-    if expected.strip() != "" and not expected.endswith("\n"):
-        expected += "\n"
-
     if actual == expected:
+        return "accepted"
+
+    # A test file without its last newline must not fail every answer that prints one.
+    if expected.strip() != "" and not expected.endswith("\n") and actual == expected + "\n":
         return "accepted"
 
     if actual.split() == expected.split():
@@ -235,9 +235,10 @@ def judge_submission(
     return {
         "verdict": "accepted",
         "results": results,
-        # Only a lenient problem gets here with such an output: a strict one answered
-        # presentation_error. UVa and the CPE would still reject it, so warn.
-        "missing_final_newline": any(
+        # Only a lenient problem can be wrong about it here: a strict one answered
+        # presentation_error, unless the expected output has no final newline either.
+        # UVa and the CPE would still reject it, so warn.
+        "missing_final_newline": not strict_output and any(
             missing_final_newline(result["stdout"]) for result in results
         ),
     }
