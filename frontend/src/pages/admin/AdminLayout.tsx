@@ -6,7 +6,7 @@ import { useUnreadMessages } from "../../lib/unreadMessages";
 import { focusRing } from "../../components/ui";
 
 const tabClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded px-3 py-1 text-sm font-medium transition duration-300 ease-soft ${focusRing} ${
+  `shrink-0 whitespace-nowrap rounded px-3 py-1 text-sm font-medium transition duration-300 ease-soft ${focusRing} ${
     isActive ? "bg-ink-3 text-white" : "text-neutral-400 hover:text-white"
   }`;
 
@@ -24,7 +24,7 @@ export default function AdminLayout({ title, description, actions, children }: A
   return (
     <AppShell>
       <div className="mx-auto max-w-6xl py-12">
-        <nav aria-label="Admin sections" className="inline-flex rounded-lg border border-white/10 bg-ink-1 p-1">
+        <nav aria-label="Admin sections" className="flex w-fit max-w-full overflow-x-auto rounded-lg border border-white/10 bg-ink-1 p-1 [scrollbar-width:none]">
           <NavLink to="/admin/problems" className={tabClass}>
             Problems
           </NavLink>
