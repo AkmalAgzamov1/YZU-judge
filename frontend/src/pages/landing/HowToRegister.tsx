@@ -182,7 +182,7 @@ export default function HowToRegister() {
   return (
     <section id="register" className="px-4 py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader index="02" label={t("Registration")} title={t("How to register for the CPE")}>
+        <SectionHeader index="03" label={t("Registration")} title={t("How to register for the CPE")}>
           <p>
             {tx(
               "With a Taiwanese national ID card you sign up on the <a>official CPE website</a> yourself. The site cannot check an ARC, so international students need the CPE office to open the account for them.",

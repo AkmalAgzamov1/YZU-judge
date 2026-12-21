@@ -192,7 +192,7 @@ export default function NextCpe() {
     <section id="next-cpe" className="px-4 py-24">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
-          index="03"
+          index="01"
           label={t("Next CPE")}
           title={
             sitting

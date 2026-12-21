@@ -17,7 +17,7 @@ export default function WhyCpe() {
   return (
     <section id="why" className="px-4 py-24">
       <div className="mx-auto max-w-6xl">
-        <SectionHeader index="01" label={t("The exam")} title={t("Most students meet the CPE too late")}>
+        <SectionHeader index="02" label={t("The exam")} title={t("Most students meet the CPE too late")}>
           <p>
             {t(
               "The Collegiate Programming Exam is a graduation requirement in several YZU engineering departments. Many freshmen have never heard of it. Some seniors see the format for the first time on exam day, and some of them stay an extra year because of it.",
