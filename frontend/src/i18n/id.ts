@@ -257,13 +257,14 @@ export const id = {
   "Last updated {date}": "Terakhir diperbarui {date}",
 
   // Sign in, sign up, codes
-  "Enter your username.": "Masukkan nama pengguna.",
+  "Enter your username or email.": "Masukkan nama pengguna atau email.",
   "Enter your password.": "Masukkan kata sandi.",
   "Something went wrong. Please try again.": "Terjadi kesalahan. Silakan coba lagi.",
   "Welcome back": "Selamat datang kembali",
   "Sign in to keep practicing for the CPE.": "Masuk untuk terus berlatih untuk CPE.",
   "Your session expired. Sign in again to continue where you left off.": "Sesi kamu kedaluwarsa. Masuk lagi untuk melanjutkan dari tempat kamu berhenti.",
   "Username": "Nama pengguna",
+  "Username or email": "Nama pengguna atau email",
   "Password": "Kata sandi",
   "Forgot password?": "Lupa kata sandi?",
   "Signing in…": "Masuk…",
@@ -694,7 +695,7 @@ export const id = {
 export const apiMessages: Record<string, string> = {
   "This problem has no hidden tests yet.": "Soal ini belum memiliki tes tersembunyi.",
   "The text contains a null character. Save the file as UTF-8 and try again.": "Teks berisi karakter null. Simpan berkas sebagai UTF-8, lalu coba lagi.",
-  "Invalid username or password": "Nama pengguna atau kata sandi tidak valid",
+  "Wrong username, email or password": "Nama pengguna, email, atau kata sandi salah",
   "Too many attempts. Wait a minute and try again.": "Terlalu banyak percobaan. Tunggu semenit dan coba lagi.",
   "Too many emails from your network. Try again in an hour.": "Terlalu banyak email dari jaringanmu. Coba lagi dalam sejam.",
   "The site has already sent its full quota of verification emails today. Please try again tomorrow, or sign in if you already have an account.":
