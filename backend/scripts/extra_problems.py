@@ -14,7 +14,8 @@ topics come from cpe_content.json like every other CPE problem.
 
     # Add the problems with their tests to the database (safe to run again;
     # problems that already have tests are left alone). Then run
-    # `scripts.cpe_content apply` for statements and samples.
+    # `scripts.cpe_content apply` for statements and samples. Also adds our own
+    # warm-ups, see scripts/warmups.py.
     venv/Scripts/python.exe -m scripts.extra_problems add
 """
 
@@ -517,6 +518,7 @@ def add():
     from app.models.testcase import TestCase
     from app.models.user import User
     from app.storage import save_file
+    from scripts import warmups
 
     db = SessionLocal()
     added, skipped = [], []
@@ -562,6 +564,8 @@ def add():
                 testcase.input_path = save_file(problem.id, f"{testcase.id}_input.txt", test_input)
                 testcase.output_path = save_file(problem.id, f"{testcase.id}_output.txt", test_output)
             added.append(str(uva))
+        db.flush()
+        warmups.add_to(db)
         db.commit()
     finally:
         db.close()
