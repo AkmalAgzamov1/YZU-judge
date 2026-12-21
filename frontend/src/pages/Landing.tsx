@@ -26,9 +26,9 @@ export default function Landing() {
   return (
     <PageShell>
       <Hero />
+      <NextCpe />
       <WhyCpe />
       <HowToRegister />
-      <NextCpe />
       <section aria-label={t("Our promise")} className="mx-auto max-w-6xl px-4 py-24 lg:pl-[33.333%]">
         <TaglineReveal
           lines={[
