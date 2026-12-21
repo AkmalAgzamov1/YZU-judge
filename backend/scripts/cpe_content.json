@@ -3607,5 +3607,63 @@
     "translations": {
       "zh": "一家商店每收 3 個空瓶，就給一瓶新的可樂。你買了 `N` 瓶。求你最多能喝幾瓶。你可以向朋友借空瓶，但最後必須能把借來的每個瓶子都還回去。\n\n## 輸入\n\n每行一個整數 `N`（`1 ≤ N ≤ 200`），直到輸入結束。\n\n## 輸出\n\n對每個 `N`，輸出你最多能喝的瓶數。\n\n## 備註\n\n`N = 8` 時：喝 8 瓶，用 6 個空瓶換 2 瓶，喝掉它們，再用 4 個空瓶中的 3 個換 1 瓶並喝掉，總共 11 瓶。如果先多借 1 個空瓶，你就能喝 12 瓶，最後再把你的最後一個空瓶還回去。"
     }
+  },
+  "10878": {
+    "topics": [
+      "implementation",
+      "strings"
+    ],
+    "statement": "An old computer tape has a message punched into it as rows of holes. Decode the tape and print the message.\n\n## Input\n\nOne tape. It starts and ends with a line of underscores. Every row between them stands for one character. A row is `|`, five positions, a `.` for the small guide hole, three more positions, and `|`. In the eight positions `o` is a hole and a space is no hole.\n\n## Output\n\nPrint the message on the tape. A line break is a character on the tape like any other, so print exactly what the rows say and add nothing at the end.",
+    "sample_input": "___________\n| o   .  o|\n|  o  .   |\n| ooo .  o|\n| ooo .o o|\n| oo o.  o|\n| oo  . oo|\n| oo o. oo|\n|  o  .   |\n| oo  . o |\n| ooo . o |\n| oo o.ooo|\n| ooo .ooo|\n| oo o.oo |\n|  o  .   |\n| oo  .oo |\n| oo o.ooo|\n| oooo.   |\n|  o  .   |\n| oo o. o |\n| ooo .o o|\n| oo o.o o|\n| ooo .   |\n| ooo . oo|\n|  o  .   |\n| oo o.ooo|\n| ooo .oo |\n| oo  .o o|\n| ooo . o |\n|  o  .   |\n| ooo .o  |\n| oo o.   |\n| oo  .o o|\n|  o  .   |\n| oo o.o  |\n| oo  .  o|\n| oooo. o |\n| oooo.  o|\n|  o  .   |\n| oo  .o  |\n| oo o.ooo|\n| oo  .ooo|\n|  o o.oo |\n|    o. o |\n___________\n",
+    "sample_output": "A quick brown fox jumps over the lazy dog.\n",
+    "translations": {
+      "zh": "一卷舊的電腦紙帶上，用一列一列的孔打出了一段訊息。請解讀紙帶並輸出訊息。\n\n## 輸入\n\n一卷紙帶，開頭和結尾各是一行底線。中間的每一列代表一個字元。每一列依序是 `|`、五個位置、代表小導孔的 `.`、另外三個位置，以及 `|`。這八個位置中，`o` 表示有孔，空白表示沒有孔。\n\n## 輸出\n\n輸出紙帶上的訊息。換行和其他字元一樣，也記錄在紙帶上，所以只要輸出各列代表的內容，結尾不要多加任何東西。"
+    }
+  },
+  "10377": {
+    "topics": [
+      "simulation"
+    ],
+    "statement": "A robot stands in a maze and follows commands. Find where it stops and which way it faces. It starts facing north, toward the first row.\n\n- `R` turns it 90 degrees to the right.\n- `L` turns it 90 degrees to the left.\n- `F` moves it one cell forward, or does nothing if a wall is in the way.\n- `Q` ends the program.\n\n## Input\n\nThe first line is the number of cases, followed by a blank line. There is also a blank line between cases. Each case starts with the number of rows and columns, both at most 60. Then come the rows of the maze, where `*` is a wall and a space is a corridor. The next line has the robot's starting row and column, counted from 1. After it come the commands, with spaces and line breaks anywhere between them, up to `Q`.\n\n## Output\n\nFor each case print the final row, column and direction (`N`, `E`, `S` or `W`), separated by spaces. Print a blank line between cases.",
+    "sample_input": "1\n\n7 8\n********\n* * * **\n* *    *\n* * ** *\n* * *  *\n*   * **\n********\n2 4\nRRFLFF FFR\nFF\nRFFQ\n",
+    "sample_output": "5 6 W\n",
+    "translations": {
+      "zh": "一個機器人站在迷宮裡，依照指令行動。求它最後停在哪裡、面向哪個方向。一開始它面向北方，也就是朝向第一列。\n\n- `R` 向右轉 90 度。\n- `L` 向左轉 90 度。\n- `F` 往前走一格；如果前面是牆，就什麼都不做。\n- `Q` 結束程式。\n\n## 輸入\n\n第一行是測資筆數，接著是一行空行。測資之間也有一行空行。每筆測資先給出列數和行數，兩者都不超過 60。接著是迷宮的每一列，其中 `*` 是牆，空白是走道。下一行是機器人起始的列與行，從 1 開始計算。之後是指令，指令之間可能有任意的空白和換行，直到 `Q` 為止。\n\n## 輸出\n\n對每筆測資，輸出最後的列、行和方向（`N`、`E`、`S` 或 `W`），以空白隔開。測資之間輸出一行空行。"
+    }
+  },
+  "10344": {
+    "topics": [
+      "brute-force"
+    ],
+    "statement": "You are given five numbers. Put them in any order and place `+`, `-` or `*` between neighbours. The result is worked out strictly from left to right, so `*` does not go first: `(((a o b) o c) o d) o e`. Decide whether some order and choice of operators gives exactly 23.\n\n## Input\n\nAt most 25 lines, each with five integers from 1 to 50. A line with five zeros ends the input.\n\n## Output\n\nFor each line print `Possible` or `Impossible`.",
+    "sample_input": "1 1 1 1 1\n1 2 3 4 5\n2 3 5 7 11\n0 0 0 0 0\n",
+    "sample_output": "Impossible\nPossible\nPossible\n",
+    "translations": {
+      "zh": "給定五個數字。你可以任意排列它們，並在相鄰的數字之間放入 `+`、`-` 或 `*`。運算嚴格由左到右進行，所以 `*` 不會優先計算：`(((a o b) o c) o d) o e`。判斷是否有某種排列和運算子的選法，能讓結果剛好等於 23。\n\n## 輸入\n\n最多 25 行，每行有五個 1 到 50 的整數。一行五個零表示輸入結束。\n\n## 輸出\n\n對每一行，輸出 `Possible` 或 `Impossible`。"
+    }
+  },
+  "10104": {
+    "topics": [
+      "number-theory"
+    ],
+    "statement": "For any positive integers `A` and `B` there are integers `X` and `Y` with `A·X + B·Y = D`, where `D` is the greatest common divisor of `A` and `B`. Find `X`, `Y` and `D`.\n\n## Input\n\nLines with two integers `A` and `B`, both below 1000000001, until the end of input.\n\n## Output\n\nFor each line print `X`, `Y` and `D` separated by spaces. If several pairs work, choose the one with the smallest `|X| + |Y|`, and if there is still a tie, the one with `X ≤ Y`.",
+    "sample_input": "4 6\n17 17\n",
+    "sample_output": "-1 1 2\n0 1 17\n",
+    "translations": {
+      "zh": "對任意正整數 `A` 和 `B`，都存在整數 `X` 和 `Y`，使得 `A·X + B·Y = D`，其中 `D` 是 `A` 和 `B` 的最大公因數。求 `X`、`Y` 和 `D`。\n\n## 輸入\n\n每行有兩個整數 `A` 和 `B`，都小於 1000000001，直到輸入結束。\n\n## 輸出\n\n對每一行，輸出 `X`、`Y` 和 `D`，以空白隔開。如果有多組解，選 `|X| + |Y|` 最小的一組；如果仍然相同，選 `X ≤ Y` 的那一組。"
+    }
+  },
+  "10712": {
+    "topics": [
+      "dp",
+      "math"
+    ],
+    "statement": "Count the integers from `A` to `B`, both included, whose decimal digits contain the digits of `N` in a row. The official statement says \"subsequence\", but the digits must be next to each other: for `N = 17`, the number 117 counts and 107 does not. Numbers are written without leading zeros.\n\n## Input\n\nLines with `A`, `B` and `N` (`0 ≤ A ≤ B ≤ 2000000000`, `0 ≤ N ≤ 999`). The line `-1 -1 -1` ends the input.\n\n## Output\n\nFor each line print the count.",
+    "sample_input": "3 17 3\n0 20 0\n0 150 17\n-1 -1 -1\n",
+    "sample_output": "2\n3\n2\n",
+    "translations": {
+      "zh": "計算從 `A` 到 `B`（包含兩端）的整數中，有多少個的十進位數字裡連續出現 `N` 的數字。官方題目寫的是「subsequence」，但這些數字必須緊鄰在一起：當 `N = 17` 時，117 算在內，107 不算。數字不寫前導零。\n\n## 輸入\n\n每行有 `A`、`B` 和 `N`（`0 ≤ A ≤ B ≤ 2000000000`，`0 ≤ N ≤ 999`）。一行 `-1 -1 -1` 表示輸入結束。\n\n## 輸出\n\n對每一行，輸出個數。"
+    },
+    "time_limit_ms": 10000
   }
 }
