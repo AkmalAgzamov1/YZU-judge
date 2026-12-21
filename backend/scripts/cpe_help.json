@@ -2077,6 +2077,26 @@
       }
     }
   },
+  "10344": {
+    "hints": [
+      "Count all the possibilities: 5! orders times 3 choices for each of the 4 operators. Is that too many to try them all?"
+    ],
+    "explanation": "There are 120 orders and 81 ways to choose the operators, so at most 9720 expressions per line, and you can simply try them all. Start with any number as the value. Then pick an unused number, add, subtract or multiply it, and continue with the rest. When all five numbers are used, check whether the value is 23. Going from left to right like this is exactly how the problem evaluates the expression, so there is no operator precedence to handle.",
+    "python": "import sys\n\n\ndef can_make(value, left):\n    if not left:\n        return value == 23\n    for i, number in enumerate(left):\n        rest = left[:i] + left[i + 1:]\n        if (\n            can_make(value + number, rest)\n            or can_make(value - number, rest)\n            or can_make(value * number, rest)\n        ):\n            return True\n    return False\n\n\nfor line in sys.stdin:\n    numbers = list(map(int, line.split()))\n    if not any(numbers):\n        break\n    found = any(can_make(numbers[i], numbers[:i] + numbers[i + 1:]) for i in range(5))\n    print(\"Possible\" if found else \"Impossible\")\n",
+    "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint a[5];\nbool used[5];\n\nbool canMake(int value, int count) {\n    if (count == 5) return value == 23;\n    for (int i = 0; i < 5; i++) {\n        if (used[i]) continue;\n        used[i] = true;\n        bool found = canMake(value + a[i], count + 1)\n            || canMake(value - a[i], count + 1)\n            || canMake(value * a[i], count + 1);\n        used[i] = false;\n        if (found) return true;\n    }\n    return false;\n}\n\nint main() {\n    while (cin >> a[0] >> a[1] >> a[2] >> a[3] >> a[4]) {\n        if (!a[0] && !a[1] && !a[2] && !a[3] && !a[4]) break;\n        bool found = false;\n        for (int i = 0; i < 5 && !found; i++) {\n            used[i] = true;\n            found = canMake(a[i], 1);\n            used[i] = false;\n        }\n        cout << (found ? \"Possible\" : \"Impossible\") << \"\\n\";\n    }\n}\n",
+    "verified": {
+      "python": "24a5197be484f127a906c73bea7636283f33575f46fe49b4fd61b901391a0df9",
+      "cpp": "59c231c48fa3c6cbf60e3045ea86da0a06a9ca51c08cd43ad1eda20a7f4fdab2"
+    },
+    "translations": {
+      "zh": {
+        "hints": [
+          "算算看總共有多少種可能：5! 種排列，乘上 4 個運算子各 3 種選擇。全部試一遍會太多嗎？"
+        ],
+        "explanation": "排列有 120 種，運算子的選法有 81 種，所以每行最多 9720 個算式，直接全部試過就可以了。先選任意一個數字當作目前的值，再選一個還沒用過的數字，把它加上、減去或乘上，然後對剩下的數字繼續做。五個數字都用完時，檢查值是否為 23。這樣由左到右進行，正好就是題目計算算式的方式，所以不需要處理運算子的優先順序。"
+      }
+    }
+  },
   "10365": {
     "hints": [
       "`N` is at most 1000, so you can try every box. Choose the sides `a ≤ b ≤ c` with `a · b · c = N`.",
@@ -2096,6 +2116,28 @@
           "在 `a³ ≤ N` 時對 `a` 做迴圈，在 `a · b² ≤ N` 時讓 `b` 從 `a` 開始做迴圈，只使用因數。這樣 `c` 就由 `N / (a · b)` 決定了。"
         ],
         "explanation": "邊長為 `a`、`b`、`c` 的箱子，表面積是 `2(ab + bc + ca)`。嘗試每個整除 `N` 的 `a` 和 `b`，並保持 `a ≤ b ≤ c` 以避免重複，計算 `c = N / (a · b)`，並保留最小的面積。`N ≤ 1000` 時這樣的三元組非常少。"
+      }
+    }
+  },
+  "10377": {
+    "hints": [
+      "Number the directions N, E, S, W as 0, 1, 2, 3. Then a turn is just adding or subtracting 1.",
+      "Corridors are spaces, so read the maze as whole lines. Reading word by word would lose them."
+    ],
+    "explanation": "Keep the robot's row, column and direction, and follow the commands one at a time. With the directions numbered clockwise, `R` adds 1 and `L` adds 3, both modulo 4. For `F`, look at the next cell and move only if it is inside the maze and not a wall. Read the maze line by line to keep its spaces, but read the commands character by character, because spaces and line breaks can be anywhere between them. The input counts rows and columns from 1. Print a blank line between cases, not after the last one.",
+    "python": "import sys\n\nlines = sys.stdin.read().split(\"\\n\")\nmoves = [(-1, 0), (0, 1), (1, 0), (0, -1)]  # N, E, S, W\nat = 1\nanswers = []\n\nfor _ in range(int(lines[0])):\n    while not lines[at].strip():\n        at += 1\n    rows, cols = map(int, lines[at].split())\n    maze = lines[at + 1:at + 1 + rows]\n    row, col = (int(value) - 1 for value in lines[at + 1 + rows].split())\n    at += rows + 2\n\n    facing = 0\n    running = True\n    while running:\n        for command in lines[at]:\n            if command == \"R\":\n                facing = (facing + 1) % 4\n            elif command == \"L\":\n                facing = (facing + 3) % 4\n            elif command == \"F\":\n                r, c = row + moves[facing][0], col + moves[facing][1]\n                if 0 <= r < rows and 0 <= c < cols and maze[r][c] != \"*\":\n                    row, col = r, c\n            elif command == \"Q\":\n                running = False\n                break\n        at += 1\n    answers.append(f\"{row + 1} {col + 1} {'NESW'[facing]}\\n\")\n\nsys.stdout.write(\"\\n\".join(answers))\n",
+    "cpp": "#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\n\nint main() {\n    const int dr[] = {-1, 0, 1, 0}, dc[] = {0, 1, 0, -1};  // N, E, S, W\n    int cases;\n    cin >> cases;\n    for (int k = 0; k < cases; k++) {\n        int rows, cols;\n        cin >> rows >> cols;\n        string rest;\n        getline(cin, rest);\n        vector<string> maze(rows);\n        for (string& line : maze) getline(cin, line);\n\n        int row, col, facing = 0;\n        cin >> row >> col;\n        row--;\n        col--;\n        char command;\n        while (cin >> command && command != 'Q') {\n            if (command == 'R') facing = (facing + 1) % 4;\n            if (command == 'L') facing = (facing + 3) % 4;\n            if (command == 'F') {\n                int r = row + dr[facing], c = col + dc[facing];\n                if (r >= 0 && r < rows && c >= 0 && c < cols && maze[r][c] != '*') {\n                    row = r;\n                    col = c;\n                }\n            }\n        }\n        if (k > 0) cout << \"\\n\";\n        cout << row + 1 << \" \" << col + 1 << \" \" << \"NESW\"[facing] << \"\\n\";\n    }\n}\n",
+    "verified": {
+      "python": "41d95d60f3b7c7892261a72d98f9cb90e17843e1e1ae664cd81ad85253555454",
+      "cpp": "20109fffd92d292db2228d72a64e318d6fed11686c91124e5cf36e9e4c17b385"
+    },
+    "translations": {
+      "zh": {
+        "hints": [
+          "把方向 N、E、S、W 編號為 0、1、2、3，這樣轉彎就只是加 1 或減 1。",
+          "走道是空白，所以要整行讀入迷宮。如果逐字讀取，空白就會不見。"
+        ],
+        "explanation": "記錄機器人的列、行和方向，一次執行一個指令。方向依順時針編號時，`R` 加 1，`L` 加 3，兩者都對 4 取餘數。遇到 `F` 時，先看下一格，只有在迷宮範圍內而且不是牆時才移動。迷宮要逐行讀取才能保留空白，指令則要逐字元讀取，因為它們之間到處都可能有空白和換行。輸入的列與行從 1 開始計算。測資之間要輸出一行空行，但最後一筆之後不要。"
       }
     }
   },
@@ -2518,6 +2560,28 @@
           "集合讓每個單字只保留一次，把它排序就得到字母順序。"
         ],
         "explanation": "把每個非字母換成空白並轉成小寫，這樣 `Left.\"` 就變成 `left`。切成單字，放進集合去除重複，然後把排序後的集合每行一個單字地輸出。"
+      }
+    }
+  },
+  "10878": {
+    "hints": [
+      "Every character has a number between 0 and 127, its ASCII code. Compare the row for `A` in the sample with 65 written in binary.",
+      "Skip the `.` in the middle. The eight positions left are the bits of the code, from 128 down to 1."
+    ],
+    "explanation": "Each row is one ASCII code in binary: `o` is 1 and a space is 0, and the `.` is only a guide hole. Read the eight positions from left to right, and for each one double the value so far and add 1 if there is a hole. Then print the character with that code. The lines of underscores do not start with `|`, so they are easy to skip. Don't print a line break of your own at the end: if the message has one, it is on the tape.",
+    "python": "import sys\n\nmessage = []\nfor line in sys.stdin.read().split(\"\\n\"):\n    if not line.startswith(\"|\"):\n        continue\n    code = 0\n    for ch in line[1:10]:\n        if ch != \".\":\n            code = code * 2 + (ch == \"o\")\n    message.append(chr(code))\nsys.stdout.write(\"\".join(message))\n",
+    "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string line;\n    while (getline(cin, line)) {\n        if (line.empty() || line[0] != '|') continue;\n        int code = 0;\n        for (int i = 1; i < 10; i++) {\n            if (line[i] != '.') code = code * 2 + (line[i] == 'o');\n        }\n        cout << (char)code;\n    }\n}\n",
+    "verified": {
+      "python": "051579b6db56f2f30b20a7a03c7edbd16e4564888b82af2c30c0a4c49cef5a39",
+      "cpp": "ae79e198e716ede193b3928c693d4dfc79cd0e20a39d46fc629ca1890e43cb69"
+    },
+    "translations": {
+      "zh": {
+        "hints": [
+          "每個字元都有一個 0 到 127 之間的編號，也就是它的 ASCII 碼。把範例中 `A` 的那一列，和 65 的二進位寫法比較看看。",
+          "跳過中間的 `.`。剩下的八個位置就是這個編號的各個位元，從 128 到 1。"
+        ],
+        "explanation": "每一列就是一個以二進位表示的 ASCII 碼：`o` 是 1，空白是 0，而 `.` 只是導孔。由左到右讀這八個位置，每讀一個就把目前的值乘以 2，有孔的話再加 1。最後輸出這個編號對應的字元。底線那兩行不是以 `|` 開頭，很容易跳過。結尾不要自己多輸出換行：如果訊息有換行，它就在紙帶上。"
       }
     }
   },
