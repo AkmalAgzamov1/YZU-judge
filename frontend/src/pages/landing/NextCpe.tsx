@@ -28,12 +28,6 @@ function groupStarProblems(examDay: number): { title: Key; note: Key; problems: 
 
   return [
     {
-      title: "Never asked yet",
-      note: "On the list since the start, never picked.",
-      problems: STAR_PROBLEMS.filter((problem) => problem.asked.length === 0),
-      muted: false,
-    },
-    {
       title: "Due again",
       note: "Last asked more than {years} years before this exam.",
       problems: STAR_PROBLEMS.filter((problem) => {
@@ -50,6 +44,12 @@ function groupStarProblems(examDay: number): { title: Key; note: Key; problems: 
         return last !== undefined && Date.parse(last) >= cutoff;
       }).sort(byOldest),
       muted: true,
+    },
+    {
+      title: "Never asked yet",
+      note: "On the list since the start, never picked.",
+      problems: STAR_PROBLEMS.filter((problem) => problem.asked.length === 0),
+      muted: false,
     },
   ];
 }
