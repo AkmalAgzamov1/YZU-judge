@@ -1,6 +1,6 @@
 // The CPE's official one star list (cpe.cse.nsysu.edu.tw/environment.php#starList).
 // Every past CPE has had exactly one problem from it. `asked` holds the dates each
-// problem appeared in the past exams on cpe.mcu.edu.tw (52 exams, 2013 to 2026).
+// problem appeared in the past exams on cpe.mcu.edu.tw (53 exams, 2013 to 2026).
 
 export interface CpeSitting {
   examStarts: Date;
@@ -34,7 +34,7 @@ export function nextCpeSitting(now: number): CpeSitting | undefined {
   return CPE_SITTINGS.find((sitting) => now < sitting.examEnds.getTime());
 }
 
-export const PAST_EXAM_COUNT = 52;
+export const PAST_EXAM_COUNT = 53;
 
 export interface StarProblem {
   uva: number;
@@ -80,7 +80,7 @@ export const STAR_PROBLEMS: StarProblem[] = [
   { uva: 10783, title: "Odd Sum", asked: ["2014-05-27"] },
   { uva: 10812, title: "Beat the Spread!", asked: [] },
   { uva: 10908, title: "Largest Square", asked: ["2015-05-26", "2024-05-21"] },
-  { uva: 10922, title: "2 the 9s", asked: ["2015-03-24"] },
+  { uva: 10922, title: "2 the 9s", asked: ["2015-03-24", "2026-12-08"] },
   { uva: 10929, title: "You can say 11", asked: [] },
   { uva: 10931, title: "Parity", asked: ["2014-03-25", "2022-12-13"] },
   { uva: 11005, title: "Cheapest Base", asked: ["2014-12-23"] },
