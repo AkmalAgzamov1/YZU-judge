@@ -24,13 +24,14 @@ export default function AuthLayout({ title, subtitle, children }: AuthLayoutProp
           <Logo />
         </Link>
         <div className="flex items-center gap-1">
-          <LanguageSwitch className="w-44" />
+          <LanguageSwitch compact />
           <Link
             to="/"
-            className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-neutral-400 transition duration-300 ease-soft hover:text-white ${focusRing}`}
+            className={`flex h-10 min-w-10 items-center justify-center gap-2 rounded-lg px-2 text-sm whitespace-nowrap text-neutral-400 transition duration-300 ease-soft hover:text-white sm:px-3 ${focusRing}`}
           >
             <ArrowLeft size={16} aria-hidden="true" />
-            {t("Back to home")}
+            {/* Phones show only the arrow; the text stays as the accessible name. */}
+            <span className="sr-only sm:not-sr-only">{t("Back to home")}</span>
           </Link>
         </div>
       </header>
