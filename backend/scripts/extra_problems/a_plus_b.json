@@ -1,0 +1,10 @@
+{
+  "title": "A + B",
+  "statement": "Given two numbers, find their sum\n\n## Input\n\nOne line with two integers A and B separated by a space (−1000 ≤ A, B ≤ 1000).\n\n## Output\n\nOne integer, A + B.",
+  "translations": {
+    "zh": "給你兩個數字，請算出它們的和。\n\n## 輸入\n\n一行兩個以空格分開的整數 A 和 B（−1000 ≤ A, B ≤ 1000）。\n\n## 輸出\n\n一個整數，也就是 A + B。",
+    "vi": "Cho hai số, hãy tìm tổng của chúng.\n\n## Đầu vào\n\nMột dòng gồm hai số nguyên A và B cách nhau bằng khoảng trắng (−1000 ≤ A, B ≤ 1000).\n\n## Đầu ra\n\nMột số nguyên, A + B.",
+    "ru": "Даны два числа, найдите их сумму.\n\n## Ввод\n\nОдна строка с двумя целыми числами A и B через пробел (−1000 ≤ A, B ≤ 1000).\n\n## Вывод\n\nОдно целое число — A + B.",
+    "id": "Diberikan dua bilangan, carilah jumlahnya.\n\n## Masukan\n\nSatu baris berisi dua bilangan bulat A dan B yang dipisahkan spasi (−1000 ≤ A, B ≤ 1000).\n\n## Keluaran\n\nSatu bilangan bulat, A + B."
+  }
+}

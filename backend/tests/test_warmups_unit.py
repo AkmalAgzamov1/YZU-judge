@@ -10,10 +10,12 @@ from unittest.mock import patch
 
 from app.services.judge_service import compare_output
 from app.topics import TOPICS
-from scripts.warmups import FIRST_UVA_SORT_ORDER, load_warmups
+from scripts.warmups import FIRST_UVA_SORT_ORDER, load_a_plus_b, load_warmups
 
 # A + B was added by hand with this sort_order.
 A_PLUS_B_SORT_ORDER = 100
+# Every site language except English.
+TRANSLATED_LANGUAGES = {"zh", "vi", "ru", "id"}
 
 
 def run_python(code: str, test_input: str) -> str:
@@ -46,9 +48,13 @@ class WarmupsTest(unittest.TestCase):
             with self.subTest(title = warmup["title"]):
                 self.assertTrue(warmup["samples"] and warmup["tests"])
                 self.assertLessEqual(set(warmup["topics"]), set(TOPICS))
-                translation = warmup["translations"]["zh"]
-                self.assertEqual(len(translation["hints"]), len(warmup["hints"]))
-                self.assertTrue(translation["statement"] and translation["explanation"])
+                self.assertEqual(set(warmup["translations"]), TRANSLATED_LANGUAGES)
+                for translation in warmup["translations"].values():
+                    self.assertEqual(len(translation["hints"]), len(warmup["hints"]))
+                    self.assertTrue(translation["statement"] and translation["explanation"])
+
+    def test_a_plus_b_is_translated(self):
+        self.assertEqual(set(load_a_plus_b()["translations"]), TRANSLATED_LANGUAGES)
 
 
 if __name__ == "__main__":

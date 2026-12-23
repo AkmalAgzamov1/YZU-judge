@@ -235,6 +235,9 @@ def apply_sample(db, problem: Problem, entry: dict) -> bool:
 PDF_LINK_TEXT = {
     "en": "Read the official statement (PDF)",
     "zh": "閱讀官方題目（PDF）",
+    "vi": "Đọc đề bài chính thức (PDF)",
+    "ru": "Читать официальное условие (PDF)",
+    "id": "Baca soal resmi (PDF)",
 }
 SUMMARY_NOTE = {
     "en": (
@@ -242,6 +245,18 @@ SUMMARY_NOTE = {
         "official statement, the official statement is right."
     ),
     "zh": "這份題目摘要由 YZU Judge 撰寫並翻譯。若內容與官方題目不一致，以官方題目為準。",
+    "vi": (
+        "Bản tóm tắt này do YZU Judge viết và dịch. Nếu có gì khác với đề bài chính thức, "
+        "đề bài chính thức mới là đúng."
+    ),
+    "ru": (
+        "Это краткое изложение написано и переведено YZU Judge. Если что-то расходится с "
+        "официальным условием, верно официальное условие."
+    ),
+    "id": (
+        "Ringkasan ini ditulis dan diterjemahkan oleh YZU Judge. Jika ada yang berbeda dari "
+        "soal resmi, soal resmi yang benar."
+    ),
 }
 
 
