@@ -3588,6 +3588,18 @@
       "zh": {
         "hints": [],
         "explanation": "把鍵盤上的按鍵寫成一個小寫字串，例如 ``\"`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./\"``。把每個輸入字元轉成小寫，在字串中找到它，並輸出它左邊兩格的按鍵。空白和換行保持不變。輸入在 `N` 之前可能有一行空行，所以要先略過空行。"
+      },
+      "vi": {
+        "hints": [],
+        "explanation": "Viết các phím của bàn phím vào một xâu chữ thường, ví dụ ``\"`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./\"``. Đổi mỗi ký tự đầu vào sang chữ thường, tìm nó trong xâu và in phím cách nó hai vị trí về bên trái. Khoảng trắng và dấu xuống dòng giữ nguyên. Đầu vào có thể bắt đầu bằng một dòng trống trước `N`, nên hãy bỏ qua các dòng trống trước."
+      },
+      "ru": {
+        "hints": [],
+        "explanation": "Запишите клавиши в одну строку в нижнем регистре, например ``\"`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./\"``. Каждый символ ввода переведите в нижний регистр, найдите в строке и выведите клавишу на две позиции левее. Пробелы и переводы строк остаются как есть. Ввод может начинаться с пустой строки перед `N`, поэтому сначала пропустите пустые строки."
+      },
+      "id": {
+        "hints": [],
+        "explanation": "Tulis tombol papan ketik dalam satu string huruf kecil, misalnya ``\"`1234567890-=qwertyuiop[]\\asdfghjkl;'zxcvbnm,./\"``. Ubah setiap karakter masukan ke huruf kecil, temukan di string itu, dan cetak tombol dua posisi di kirinya. Spasi dan ganti baris tetap apa adanya. Masukan bisa diawali baris kosong sebelum `N`, jadi lewati dulu baris kosong."
       }
     }
   },
@@ -3772,6 +3784,27 @@
           "測資中有超出圖像範圍的指令，例如 `L 0 0 X`。那些像素必須忽略。在 Python 中，索引 `-1` 會悄悄地塗到另一側的邊緣。"
         ],
         "explanation": "逐行讀取，並依第一個字母分派處理。`L`、`V`、`H` 和 `K` 在把兩端排好順序之後，都是塗滿一個矩形的像素。`F` 記下 `(X, Y)` 的顏色，如果它和新顏色不同，就用堆疊重新塗色：彈出一個像素，把它塗上新色後，推入仍是舊顏色的 4 個鄰居。如果兩個顏色相同就什麼都不用做，而沒有防範這點的填色永遠不會結束。用堆疊而不是遞迴，因為區域可能很大。每個指令都要略過圖像外的像素。其他開頭字母都忽略，`X` 則結束程式。"
+      },
+      "vi": {
+        "hints": [
+          "Giữ ảnh dưới dạng danh sách các hàng ký tự. Nhớ rằng `X` là cột và `Y` là hàng, và hai đầu của một đoạn có thể đến theo thứ tự bất kỳ, nên hãy dùng `min` và `max`.",
+          "Các test có những lệnh vươn ra ngoài ảnh, như `L 0 0 X`. Phải bỏ qua các điểm ảnh đó. Trong Python, chỉ số `-1` sẽ âm thầm tô mép đối diện."
+        ],
+        "explanation": "Đọc từng dòng và phân nhánh theo chữ cái đầu. `L`, `V`, `H` và `K` đều tô một hình chữ nhật điểm ảnh sau khi các đầu mút đã được sắp thứ tự. `F` ghi nhớ màu tại `(X, Y)` và, nếu nó khác màu mới, tô lại bằng một ngăn xếp: lấy ra một điểm ảnh, rồi đẩy vào từng điểm trong 4 điểm kề vẫn còn màu cũ sau khi tô nó. Nếu hai màu giống nhau thì không cần làm gì, và nếu không kiểm tra điều này thì việc tô sẽ không bao giờ kết thúc. Hãy dùng ngăn xếp thay vì đệ quy, vì vùng tô có thể lớn. Mọi lệnh đều bỏ qua các điểm ảnh nằm ngoài ảnh. Các chữ cái đầu khác bị bỏ qua, và `X` dừng chương trình."
+      },
+      "ru": {
+        "hints": [
+          "Храните изображение как список строк символов. Помните, что `X` — столбец, а `Y` — строка, и что концы отрезка могут идти в любом порядке, поэтому используйте `min` и `max`.",
+          "В тестах есть команды, выходящие за пределы изображения, например `L 0 0 X`. Такие пиксели нужно пропускать. В Python индекс `-1` незаметно закрасил бы противоположный край."
+        ],
+        "explanation": "Читайте построчно и выбирайте действие по первой букве. `L`, `V`, `H` и `K` закрашивают прямоугольник пикселей, если сначала упорядочить концы. `F` запоминает цвет в `(X, Y)` и, если он отличается от нового, перекрашивает с помощью стека: достаньте пиксель и положите каждого из 4 соседей, у которого ещё старый цвет, закрасив его. Если цвета совпадают, делать нечего, а без этой проверки заливка никогда бы не закончилась. Используйте стек, а не рекурсию, потому что область может быть большой. Пиксели за пределами изображения пропускаются во всех командах. Другие первые буквы игнорируются, а `X` завершает программу."
+      },
+      "id": {
+        "hints": [
+          "Simpan gambar sebagai daftar baris karakter. Ingat bahwa `X` adalah kolom dan `Y` baris, dan ujung-ujung ruas bisa datang dalam urutan apa pun, jadi pakai `min` dan `max`.",
+          "Tesnya berisi perintah yang menjangkau ke luar gambar, seperti `L 0 0 X`. Piksel itu harus diabaikan. Di Python, indeks `-1` diam-diam akan mengecat tepi seberangnya."
+        ],
+        "explanation": "Baca baris demi baris dan bercabang menurut huruf pertama. `L`, `V`, `H`, dan `K` semuanya mengecat persegi panjang piksel setelah ujung-ujungnya diurutkan. `F` mengingat warna di `(X, Y)` dan, jika berbeda dari warna baru, mengecat ulang dengan tumpukan: ambil satu piksel, lalu masukkan setiap tetangga dari 4 tetangganya yang masih berwarna lama setelah mengecatnya. Jika kedua warna sama, tidak ada yang perlu dilakukan, dan pengisian tanpa pemeriksaan ini tidak akan pernah selesai. Pakai tumpukan, bukan rekursi, karena daerahnya bisa besar. Piksel di luar gambar dilewati pada setiap perintah. Huruf pertama lain diabaikan, dan `X` menghentikan program."
       }
     }
   },
@@ -3794,6 +3827,27 @@
           "用乘積法則對這一步微分：`slope = slope · x + value`。要先更新 `slope` 再更新 `value`，因為它需要舊的值。"
         ],
         "explanation": "讀取係數的同時保留兩個數：`value` 是目前為止的多項式值，`slope` 是它在 `x` 的導數，兩者都從 0 開始。對每個係數 `a`，Horner 法則給出 `value = value · x + a`，微分後得到 `slope = slope · x + value`，其中用的是更新前的值。讀完最後一個係數後，`slope` 就是答案。"
+      },
+      "vi": {
+        "hints": [
+          "Tính riêng từng lũy thừa của `x` là lãng phí. Quy tắc Horner tính đa thức từ trái sang phải: `value = value · x + coefficient`.",
+          "Lấy đạo hàm bước đó bằng quy tắc tích: `slope = slope · x + value`. Cập nhật `slope` trước `value`, vì nó cần giá trị cũ."
+        ],
+        "explanation": "Giữ hai số trong khi đọc các hệ số: `value` là đa thức tính đến lúc này và `slope` là đạo hàm của nó tại `x`, cả hai bắt đầu từ 0. Với mỗi hệ số `a`, quy tắc Horner cho `value = value · x + a`, và lấy đạo hàm cho `slope = slope · x + value`, dùng giá trị trước khi cập nhật. Sau hệ số cuối cùng, `slope` là đáp án."
+      },
+      "ru": {
+        "hints": [
+          "Вычислять каждую степень `x` отдельно расточительно. Схема Горнера считает многочлен слева направо: `value = value · x + coefficient`.",
+          "Продифференцируйте этот шаг по правилу произведения: `slope = slope · x + value`. Обновляйте `slope` раньше `value`, ему нужно старое значение."
+        ],
+        "explanation": "Читая коэффициенты, храните два числа: `value` — уже прочитанная часть многочлена, `slope` — её производная в точке `x`, оба сначала 0. Для каждого коэффициента `a` схема Горнера даёт `value = value · x + a`, а дифференцирование — `slope = slope · x + value` со значением до обновления. После последнего коэффициента ответ — `slope`."
+      },
+      "id": {
+        "hints": [
+          "Menghitung setiap pangkat `x` secara terpisah itu boros. Aturan Horner menghitung polinomial dari kiri ke kanan: `value = value · x + coefficient`.",
+          "Turunkan langkah itu dengan aturan perkalian: `slope = slope · x + value`. Perbarui `slope` sebelum `value`, karena ia memerlukan nilai lama."
+        ],
+        "explanation": "Simpan dua bilangan sambil membaca koefisien: `value` adalah polinomial sejauh ini dan `slope` turunannya di `x`, keduanya mulai dari 0. Untuk setiap koefisien `a`, aturan Horner memberikan `value = value · x + a`, dan penurunannya memberikan `slope = slope · x + value`, memakai nilai sebelum pembaruan. Setelah koefisien terakhir, `slope` adalah jawabannya."
       }
     }
   },
@@ -3816,6 +3870,27 @@
           "什麼時候停止？週期長度是 1 到 10，它們的最小公倍數是 2520。連續 2520 天沒有牛被吃掉之後，同樣的日子只會不斷重複。"
         ],
         "explanation": "保留一份活著的牛的列表。每天計算每頭牛的產奶量和最小值。如果只有一頭牛是那個最小值，就把它移除並記下這一天。當沒有牛剩下，或距離上次被吃已經過了 2520 天時停止：所有模式每 2520 天重複一次，所以不可能再發生新的事。輸出活著的牛的數量和最後被吃的那一天。每天檢查所有的牛就足以通過，但在 Python 中會用掉大部分的時間限制。這裡的 Python 解法比較快：它依週期長度把牛分組，對每個長度和週期位置，存下最小的產奶量以及有幾頭牛是這個量。這樣每一天只看 10 個項目，而每次有牛被吃掉後只需要重新計算一組。"
+      },
+      "vi": {
+        "hints": [
+          "Mô phỏng từng ngày: lượng sữa của con bò `i` vào ngày `d` là `pattern[(d - 1) % length]`. Tìm giá trị nhỏ nhất trong các con bò còn sống và kiểm tra xem có đúng một con đạt giá trị đó không.",
+          "Khi nào thì dừng? Độ dài các chu kỳ từ 1 đến 10, và bội chung nhỏ nhất của chúng là 2520. Sau 2520 ngày liên tiếp không có bữa ăn nào, các ngày chỉ lặp lại như cũ."
+        ],
+        "explanation": "Giữ danh sách các con bò còn sống. Mỗi ngày, tính lượng sữa của từng con và giá trị nhỏ nhất. Nếu chỉ một con có giá trị nhỏ nhất đó, loại nó ra và ghi nhớ ngày này. Dừng khi không còn con nào hoặc khi đã qua 2520 ngày kể từ bữa ăn cuối: mọi chu kỳ lặp lại sau 2520 ngày, nên không thể có gì mới. In số bò còn sống và ngày của bữa ăn cuối. Kiểm tra mọi con bò mỗi ngày là đủ để đạt, nhưng trong Python cách này dùng gần hết giới hạn thời gian. Lời giải Python ở đây nhanh hơn: nó nhóm các con bò theo độ dài chu kỳ và lưu, với mỗi độ dài và vị trí trong chu kỳ, lượng sữa nhỏ nhất và số con bò cho lượng đó. Khi đó mỗi ngày chỉ xét 10 mục, và sau một bữa ăn chỉ phải tính lại một nhóm."
+      },
+      "ru": {
+        "hints": [
+          "Моделируйте день за днём: молоко коровы `i` в день `d` — это `pattern[(d - 1) % length]`. Найдите минимум среди живых коров и проверьте, что он ровно у одной.",
+          "Когда остановиться? Длины циклов от 1 до 10, их наименьшее общее кратное — 2520. После 2520 дней подряд без еды дни просто повторяются."
+        ],
+        "explanation": "Храните список живых коров. Каждый день вычисляйте молоко каждой и минимум. Если минимум только у одной коровы, уберите её и запомните этот день. Остановитесь, когда коров не осталось или когда с последней еды прошло 2520 дней: все циклы повторяются каждые 2520 дней, поэтому ничего нового произойти не может. Выведите число живых коров и день последней еды. Проверять всех коров каждый день достаточно, чтобы пройти, но в Python это занимает почти весь лимит времени. Решение на Python здесь быстрее: оно группирует коров по длине цикла и для каждой длины и позиции в цикле хранит наименьшее количество молока и сколько коров его дают. Тогда за день просматривается 10 записей, а после еды пересчитывается только одна группа."
+      },
+      "id": {
+        "hints": [
+          "Simulasikan hari demi hari: susu sapi `i` pada hari `d` adalah `pattern[(d - 1) % length]`. Cari minimumnya di antara sapi yang hidup dan periksa apakah tepat satu sapi memilikinya.",
+          "Kapan berhenti? Panjang siklusnya 1 sampai 10, dan kelipatan persekutuan terkecilnya 2520. Setelah 2520 hari berturut-turut tanpa makan, hari-hari yang sama hanya berulang."
+        ],
+        "explanation": "Simpan daftar sapi yang hidup. Setiap hari, hitung susu semuanya dan minimumnya. Jika hanya satu sapi yang memiliki minimum itu, keluarkan dan ingat hari ini. Berhenti jika tidak ada sapi yang tersisa atau jika 2520 hari sudah lewat sejak makan terakhir: semua pola berulang setiap 2520 hari, jadi tidak ada hal baru yang bisa terjadi. Cetak jumlah sapi yang hidup dan hari makan terakhir. Memeriksa semua sapi setiap hari sudah cukup untuk lulus, tetapi di Python hampir menghabiskan batas waktu. Solusi Python di sini lebih cepat: ia mengelompokkan sapi menurut panjang siklus dan menyimpan, untuk setiap panjang dan posisi siklus, jumlah susu terkecil dan berapa sapi yang memberikannya. Satu hari lalu hanya melihat 10 entri, dan hanya satu kelompok yang dihitung ulang setelah makan."
       }
     }
   },
@@ -3838,6 +3913,27 @@
           "真正的工作在於輸出。分別處理第一項、中間的項（略過 0、省略 1、1 次方寫成 `x`）和常數項（一定要顯示）。"
         ],
         "explanation": "係數以最高次方在前的方式存放，從 `[1]` 開始。乘上 `(x - r)` 會產生一個新列表，其中每一項是舊列表在該位置的項減去 `r` 乘上它前一項。輸出時，先寫 `x^N`，然後對每個係數不為零的較低次方，加上 ` + ` 或 ` - `、絕對值（除非它是 1）和次方。最後是常數，它一定要連同正負號輸出，然後是 ` = 0`。"
+      },
+      "vi": {
+        "hints": [
+          "Bắt đầu từ đa thức `1` và nhân với `(x - r)` cho từng nghiệm. Phép nhân rất dễ trên danh sách hệ số.",
+          "Phần việc thật sự là in ra. Xử lý riêng số hạng đầu, các số hạng giữa (bỏ qua 0, lược số 1, viết `x` cho lũy thừa 1) và số hạng tự do (luôn hiển thị)."
+        ],
+        "explanation": "Giữ các hệ số với lũy thừa cao nhất trước và bắt đầu bằng `[1]`. Nhân với `(x - r)` tạo một danh sách mới, trong đó mỗi phần tử là phần tử cũ ở vị trí đó trừ `r` lần phần tử đứng trước. Để in, bắt đầu bằng `x^N`, rồi với mỗi lũy thừa thấp hơn có hệ số khác 0 thì thêm ` + ` hoặc ` - `, giá trị tuyệt đối trừ khi nó bằng 1, và lũy thừa. Kết thúc bằng số hạng tự do, luôn được in kèm dấu, rồi ` = 0`."
+      },
+      "ru": {
+        "hints": [
+          "Начните с многочлена `1` и умножайте на `(x - r)` для каждого корня. Умножать легко на списке коэффициентов.",
+          "Главная работа — вывод. Отдельно обработайте первый член, средние (пропускайте 0, опускайте 1, для степени 1 пишите `x`) и свободный член (выводится всегда)."
+        ],
+        "explanation": "Храните коэффициенты начиная со старшей степени, сначала `[1]`. Умножение на `(x - r)` даёт новый список, где каждый элемент — старый элемент на этой позиции минус `r`, умноженное на предыдущий. Чтобы вывести, начните с `x^N`, затем для каждой меньшей степени с ненулевым коэффициентом добавьте ` + ` или ` - `, модуль, если он не 1, и степень. В конце идёт свободный член, он всегда выводится со знаком, затем ` = 0`."
+      },
+      "id": {
+        "hints": [
+          "Mulai dari polinomial `1` dan kalikan dengan `(x - r)` untuk setiap akar. Perkaliannya mudah pada daftar koefisien.",
+          "Pekerjaan sebenarnya adalah mencetaknya. Tangani suku pertama, suku-suku tengah (lewati 0, hilangkan angka 1, tulis `x` untuk pangkat 1), dan suku konstanta (selalu ditampilkan) secara terpisah."
+        ],
+        "explanation": "Simpan koefisien dengan pangkat tertinggi di depan dan mulai dengan `[1]`. Mengalikan dengan `(x - r)` menghasilkan daftar baru yang setiap entrinya adalah entri lama di posisi itu dikurangi `r` kali entri sebelumnya. Untuk mencetak, mulai dengan `x^N`, lalu untuk setiap pangkat lebih rendah dengan koefisien bukan nol tambahkan ` + ` atau ` - `, nilai mutlaknya kecuali jika 1, dan pangkatnya. Akhiri dengan konstanta, yang selalu dicetak dengan tandanya, lalu ` = 0`."
       }
     }
   },
@@ -3858,6 +3954,24 @@
           "每次交換兩個相鄰的數，恰好會修正一對順序錯誤的數。所以你真正需要計算的是這種數對。"
         ],
         "explanation": "答案是逆序對的數量：滿足 `a[i] > a[j]` 的數對 `i < j`，因為每次相鄰交換恰好消除一個。在 `N ≤ 1000` 的情況下，C++ 用雙層迴圈就可以。在 Python 中，用合併排序計算逆序對：合併時每次從右半邊取出一個元素，它就跳過了左半邊中所有還沒取出的元素。"
+      },
+      "vi": {
+        "hints": [
+          "Mỗi lần đổi chỗ hai phần tử kề nhau sửa đúng một cặp số đang sai thứ tự. Vậy thứ bạn thật sự cần đếm là các cặp đó."
+        ],
+        "explanation": "Đáp án là số nghịch thế: các cặp `i < j` có `a[i] > a[j]`, vì mỗi lần đổi chỗ kề nhau loại bỏ đúng một cặp. Với `N ≤ 1000`, hai vòng lặp lồng nhau chạy được trong C++. Trong Python, hãy đếm nghịch thế bằng sắp xếp trộn: khi trộn, mỗi lần lấy một phần tử từ nửa phải, nó nhảy qua mọi phần tử còn lại ở nửa trái."
+      },
+      "ru": {
+        "hints": [
+          "Каждый обмен двух соседей исправляет ровно одну пару чисел, стоящих в неправильном порядке. Значит, на самом деле нужно посчитать эти пары."
+        ],
+        "explanation": "Ответ — количество инверсий: пар `i < j`, где `a[i] > a[j]`, ведь каждый обмен соседей убирает ровно одну. При `N ≤ 1000` в C++ хватает двойного цикла. В Python считайте инверсии сортировкой слиянием: каждый раз, когда при слиянии берётся элемент из правой половины, он перескакивает через все элементы, оставшиеся в левой."
+      },
+      "id": {
+        "hints": [
+          "Setiap pertukaran dua tetangga memperbaiki tepat satu pasangan bilangan yang urutannya salah. Jadi yang sebenarnya perlu kamu hitung adalah pasangan-pasangan itu."
+        ],
+        "explanation": "Jawabannya adalah jumlah inversi: pasangan `i < j` dengan `a[i] > a[j]`, karena setiap pertukaran tetangga menghilangkan tepat satu. Dengan `N ≤ 1000` perulangan ganda berjalan baik di C++. Di Python, hitung inversi dengan pengurutan gabung: saat menggabungkan, setiap kali kamu mengambil elemen dari paruh kanan, elemen itu melompati semua elemen yang masih tersisa di paruh kiri."
       }
     }
   },
@@ -3880,6 +3994,27 @@
           "把結果依數量由多到少排序，再依字母排序。像 `(-count, letter)` 這樣的排序鍵可以同時做到兩件事。"
         ],
         "explanation": "掃描方格。在每個尚未拜訪的格子，把它的字母的計數加 1，並從那裡做洪水填充，把每個相連且字母相同的格子標記為已拜訪。然後依 `(-count, letter)` 排序字母，並在 `World #n` 標題下輸出。"
+      },
+      "vi": {
+        "hints": [
+          "Một bang là một thành phần liên thông gồm các chữ cái giống nhau, nên đây là bài loang. Mỗi lần gặp một ô chưa thăm, một bang mới của chữ cái đó bắt đầu.",
+          "Sắp kết quả theo số lượng từ nhiều đến ít, rồi theo chữ cái. Một khóa sắp xếp như `(-count, letter)` làm được cả hai."
+        ],
+        "explanation": "Duyệt lưới. Tại mỗi ô chưa thăm, cộng 1 vào số đếm của chữ cái đó và loang từ đấy để đánh dấu đã thăm mọi ô liên thông có cùng chữ cái. Sau đó sắp các chữ cái theo `(-count, letter)` và in chúng dưới tiêu đề `World #n`."
+      },
+      "ru": {
+        "hints": [
+          "Штат — это связная компонента одинаковых букв, поэтому здесь нужна заливка. Каждый раз, когда встречается непосещённая клетка, начинается новый штат с этой буквой.",
+          "Отсортируйте результаты по количеству от большего к меньшему, затем по букве. Ключ сортировки вроде `(-count, letter)` делает и то и другое."
+        ],
+        "explanation": "Просматривайте таблицу. В каждой непосещённой клетке прибавьте 1 к количеству её буквы и запустите заливку, чтобы отметить посещёнными все связанные клетки с той же буквой. Затем отсортируйте буквы по `(-count, letter)` и выведите их под заголовком `World #n`."
+      },
+      "id": {
+        "hints": [
+          "Sebuah negara bagian adalah komponen terhubung dari huruf yang sama, jadi ini adalah pengisian banjir. Setiap kali menemukan sel yang belum dikunjungi, negara bagian baru dengan huruf itu dimulai.",
+          "Urutkan hasilnya menurut jumlah dari terbanyak ke paling sedikit, lalu menurut huruf. Kunci pengurutan seperti `(-count, letter)` melakukan keduanya."
+        ],
+        "explanation": "Pindai petaknya. Di setiap sel yang belum dikunjungi, tambahkan 1 ke hitungan hurufnya dan lakukan pengisian banjir dari sana untuk menandai semua sel terhubung dengan huruf yang sama sebagai sudah dikunjungi. Lalu urutkan huruf menurut `(-count, letter)` dan cetak di bawah judul `World #n`."
       }
     }
   },
@@ -3900,6 +4035,24 @@
           "算算看總共有多少種可能：5! 種排列，乘上 4 個運算子各 3 種選擇。全部試一遍會太多嗎？"
         ],
         "explanation": "排列有 120 種，運算子的選法有 81 種，所以每行最多 9720 個算式，直接全部試過就可以了。先選任意一個數字當作目前的值，再選一個還沒用過的數字，把它加上、減去或乘上，然後對剩下的數字繼續做。五個數字都用完時，檢查值是否為 23。這樣由左到右進行，正好就是題目計算算式的方式，所以不需要處理運算子的優先順序。"
+      },
+      "vi": {
+        "hints": [
+          "Đếm mọi khả năng: 5! thứ tự nhân với 3 lựa chọn cho mỗi phép toán trong 4 phép. Như vậy có quá nhiều để thử hết không?"
+        ],
+        "explanation": "Có 120 thứ tự và 81 cách chọn phép toán, nên mỗi dòng có nhiều nhất 9720 biểu thức, và bạn cứ thử hết. Bắt đầu với một số bất kỳ làm giá trị. Sau đó chọn một số chưa dùng, cộng, trừ hoặc nhân nó, rồi tiếp tục với các số còn lại. Khi đã dùng cả năm số, kiểm tra giá trị có bằng 23 hay không. Đi từ trái sang phải như thế này chính là cách đề bài tính biểu thức, nên không cần xử lý độ ưu tiên của phép toán."
+      },
+      "ru": {
+        "hints": [
+          "Посчитайте все варианты: 5! порядков, умноженные на 3 варианта для каждого из 4 знаков. Слишком ли это много, чтобы перебрать все?"
+        ],
+        "explanation": "Порядков 120, способов выбрать знаки 81, то есть не больше 9720 выражений на строку, и их можно просто перебрать. Начните с любого числа как значения. Затем возьмите неиспользованное число, прибавьте, вычтите или умножьте и продолжайте с остальными. Когда использованы все пять чисел, проверьте, равно ли значение 23. Такое движение слева направо — ровно тот порядок, в котором задача вычисляет выражение, поэтому приоритеты операций учитывать не нужно."
+      },
+      "id": {
+        "hints": [
+          "Hitung semua kemungkinannya: 5! urutan dikali 3 pilihan untuk masing-masing dari 4 operator. Apakah itu terlalu banyak untuk dicoba semuanya?"
+        ],
+        "explanation": "Ada 120 urutan dan 81 cara memilih operator, jadi paling banyak 9720 ekspresi per baris, dan kamu bisa mencoba semuanya. Mulai dengan bilangan mana pun sebagai nilainya. Lalu pilih bilangan yang belum dipakai, tambahkan, kurangkan, atau kalikan, dan lanjutkan dengan sisanya. Setelah kelima bilangan dipakai, periksa apakah nilainya 23. Berjalan dari kiri ke kanan seperti ini persis cara soal menghitung ekspresinya, jadi tidak ada prioritas operator yang perlu ditangani."
       }
     }
   },
@@ -3922,6 +4075,27 @@
           "在 `a³ ≤ N` 時對 `a` 做迴圈，在 `a · b² ≤ N` 時讓 `b` 從 `a` 開始做迴圈，只使用因數。這樣 `c` 就由 `N / (a · b)` 決定了。"
         ],
         "explanation": "邊長為 `a`、`b`、`c` 的箱子，表面積是 `2(ab + bc + ca)`。嘗試每個整除 `N` 的 `a` 和 `b`，並保持 `a ≤ b ≤ c` 以避免重複，計算 `c = N / (a · b)`，並保留最小的面積。`N ≤ 1000` 時這樣的三元組非常少。"
+      },
+      "vi": {
+        "hints": [
+          "`N` nhiều nhất là 1000, nên bạn có thể thử mọi hộp. Chọn các cạnh `a ≤ b ≤ c` với `a · b · c = N`.",
+          "Lặp `a` khi `a³ ≤ N` và `b` từ `a` khi `a · b² ≤ N`, chỉ dùng các ước. Khi đó `c` được xác định bởi `N / (a · b)`."
+        ],
+        "explanation": "Hộp có các cạnh `a`, `b`, `c` có diện tích bề mặt `2(ab + bc + ca)`. Thử mọi `a` và `b` là ước của `N`, với `a ≤ b ≤ c` để tránh lặp lại, tính `c = N / (a · b)`, và giữ diện tích nhỏ nhất. Với `N ≤ 1000` có rất ít bộ ba như vậy."
+      },
+      "ru": {
+        "hints": [
+          "`N` не больше 1000, поэтому можно перебрать все коробки. Выбирайте стороны `a ≤ b ≤ c`, для которых `a · b · c = N`.",
+          "Перебирайте `a`, пока `a³ ≤ N`, и `b` начиная с `a`, пока `a · b² ≤ N`, беря только делители. Тогда `c` определяется как `N / (a · b)`."
+        ],
+        "explanation": "Площадь поверхности коробки со сторонами `a`, `b`, `c` — `2(ab + bc + ca)`. Переберите все `a` и `b`, делящие `N`, с `a ≤ b ≤ c`, чтобы не повторяться, вычислите `c = N / (a · b)` и оставьте наименьшую площадь. При `N ≤ 1000` таких троек очень мало."
+      },
+      "id": {
+        "hints": [
+          "`N` paling besar 1000, jadi kamu bisa mencoba setiap kotak. Pilih sisi `a ≤ b ≤ c` dengan `a · b · c = N`.",
+          "Lakukan perulangan `a` selama `a³ ≤ N` dan `b` mulai dari `a` selama `a · b² ≤ N`, hanya memakai pembagi. Lalu `c` ditentukan oleh `N / (a · b)`."
+        ],
+        "explanation": "Kotak dengan sisi `a`, `b`, `c` memiliki luas permukaan `2(ab + bc + ca)`. Coba setiap `a` dan `b` yang membagi `N`, dengan `a ≤ b ≤ c` agar tidak berulang, hitung `c = N / (a · b)`, dan simpan luas terkecil. Tripel seperti itu sangat sedikit untuk `N ≤ 1000`."
       }
     }
   },
@@ -3944,6 +4118,27 @@
           "走道是空白，所以要整行讀入迷宮。如果逐字讀取，空白就會不見。"
         ],
         "explanation": "記錄機器人的列、行和方向，一次執行一個指令。方向依順時針編號時，`R` 加 1，`L` 加 3，兩者都對 4 取餘數。遇到 `F` 時，先看下一格，只有在迷宮範圍內而且不是牆時才移動。迷宮要逐行讀取才能保留空白，指令則要逐字元讀取，因為它們之間到處都可能有空白和換行。輸入的列與行從 1 開始計算。測資之間要輸出一行空行，但最後一筆之後不要。"
+      },
+      "vi": {
+        "hints": [
+          "Đánh số các hướng N, E, S, W là 0, 1, 2, 3. Khi đó mỗi lần quay chỉ là cộng hoặc trừ 1.",
+          "Lối đi là khoảng trắng, nên hãy đọc mê cung theo cả dòng. Đọc từng từ sẽ làm mất chúng."
+        ],
+        "explanation": "Giữ hàng, cột và hướng của robot, và làm theo từng lệnh một. Khi các hướng được đánh số theo chiều kim đồng hồ, `R` cộng 1 và `L` cộng 3, cả hai theo modulo 4. Với `F`, xét ô tiếp theo và chỉ đi nếu nó nằm trong mê cung và không phải tường. Đọc mê cung theo từng dòng để giữ khoảng trắng, nhưng đọc các lệnh theo từng ký tự, vì giữa chúng có thể có khoảng trắng và dấu xuống dòng ở bất kỳ đâu. Đầu vào đếm hàng và cột từ 1. In một dòng trống giữa các trường hợp, không in sau trường hợp cuối."
+      },
+      "ru": {
+        "hints": [
+          "Пронумеруйте направления N, E, S, W как 0, 1, 2, 3. Тогда поворот — это просто прибавить или вычесть 1.",
+          "Проходы — это пробелы, поэтому читайте лабиринт целыми строками. При чтении по словам они потеряются."
+        ],
+        "explanation": "Храните строку, столбец и направление робота и выполняйте команды по одной. Если направления пронумерованы по часовой стрелке, `R` прибавляет 1, а `L` — 3, оба по модулю 4. Для `F` посмотрите на следующую клетку и идите, только если она внутри лабиринта и не стена. Лабиринт читайте построчно, чтобы сохранить пробелы, а команды — посимвольно, потому что между ними где угодно могут быть пробелы и переводы строк. Строки и столбцы во вводе считаются с 1. Пустую строку выводите между случаями, но не после последнего."
+      },
+      "id": {
+        "hints": [
+          "Nomori arah N, E, S, W sebagai 0, 1, 2, 3. Dengan begitu belok hanyalah menambah atau mengurangi 1.",
+          "Lorong berupa spasi, jadi baca labirin sebagai baris utuh. Membacanya kata demi kata akan menghilangkannya."
+        ],
+        "explanation": "Simpan baris, kolom, dan arah robot, dan ikuti perintahnya satu per satu. Dengan arah bernomor searah jarum jam, `R` menambah 1 dan `L` menambah 3, keduanya modulo 4. Untuk `F`, lihat sel berikutnya dan bergerak hanya jika berada di dalam labirin dan bukan dinding. Baca labirin baris demi baris agar spasinya terjaga, tetapi baca perintah karakter demi karakter, karena spasi dan ganti baris bisa ada di mana pun di antaranya. Masukan menghitung baris dan kolom dari 1. Cetak baris kosong di antara kasus, bukan setelah yang terakhir."
       }
     }
   },
@@ -3966,6 +4161,27 @@
           "使用經典的表格：`L[i][j]` 是一個字串的前 `i` 個字元和另一個字串的前 `j` 個字元的答案。如果字元相同，它是 `L[i-1][j-1] + 1`；否則是 `L[i-1][j]` 和 `L[i][j-1]` 中較大的那個。"
         ],
         "explanation": "這是教科書上的最長共同子序列。填一個表格，其中 `L[i][j]` 使用 `a` 的前 `i` 個字元和 `b` 的前 `j` 個字元：字元相同時取 `L[i-1][j-1] + 1`，否則取 `max(L[i-1][j], L[i][j-1])`。只保留兩列可以節省記憶體。Python 版本則改用大整數上的位元技巧，因為普通的 1000 乘 1000 表格在 Python 中很慢。"
+      },
+      "vi": {
+        "hints": [
+          "Đọc cả dòng, theo từng cặp. Một xâu có thể chứa khoảng trắng và có thể rỗng, nên tách theo khoảng trắng sẽ làm hỏng nó.",
+          "Dùng bảng kinh điển: `L[i][j]` là đáp án cho `i` ký tự đầu của xâu này và `j` ký tự đầu của xâu kia. Nếu hai ký tự khớp thì nó là `L[i-1][j-1] + 1`; nếu không thì là số lớn hơn trong `L[i-1][j]` và `L[i][j-1]`."
+        ],
+        "explanation": "Đây là bài dãy con chung dài nhất trong sách giáo khoa. Điền một bảng trong đó `L[i][j]` dùng `i` ký tự đầu của `a` và `j` ký tự đầu của `b`: khi khớp lấy `L[i-1][j-1] + 1`, nếu không thì `max(L[i-1][j], L[i][j-1])`. Chỉ giữ hai hàng sẽ tiết kiệm bộ nhớ. Bản Python thay vào đó dùng một mẹo bit trên số nguyên lớn, vì bảng 1000 nhân 1000 thông thường chạy chậm trong Python."
+      },
+      "ru": {
+        "hints": [
+          "Читайте целые строки парами. В строке могут быть пробелы, и она может быть пустой, поэтому разбиение по пробелам всё ломает.",
+          "Используйте классическую таблицу: `L[i][j]` — ответ для первых `i` символов одной строки и первых `j` другой. Если символы совпали, это `L[i-1][j-1] + 1`; иначе большее из `L[i-1][j]` и `L[i][j-1]`."
+        ],
+        "explanation": "Это наибольшая общая подпоследовательность из учебника. Заполните таблицу, где `L[i][j]` использует первые `i` символов `a` и первые `j` символов `b`: при совпадении берите `L[i-1][j-1] + 1`, иначе `max(L[i-1][j], L[i][j-1])`. Если хранить только две строки таблицы, экономится память. Версия на Python вместо этого использует битовый приём на больших целых, потому что обычная таблица 1000 на 1000 в Python медленная."
+      },
+      "id": {
+        "hints": [
+          "Baca baris utuh, berpasangan. Sebuah string bisa berisi spasi dan bisa kosong, jadi memecah berdasarkan spasi akan merusaknya.",
+          "Pakai tabel klasik: `L[i][j]` adalah jawaban untuk `i` karakter pertama string yang satu dan `j` karakter pertama yang lain. Jika karakternya cocok, nilainya `L[i-1][j-1] + 1`; jika tidak, yang lebih besar dari `L[i-1][j]` dan `L[i][j-1]`."
+        ],
+        "explanation": "Ini adalah subsekuens bersama terpanjang seperti di buku pelajaran. Isi tabel dengan `L[i][j]` memakai `i` karakter pertama `a` dan `j` karakter pertama `b`: jika cocok ambil `L[i-1][j-1] + 1`, jika tidak `max(L[i-1][j], L[i][j-1])`. Menyimpan hanya dua baris menghemat memori. Versi Python memakai trik bit pada bilangan bulat besar, karena tabel biasa 1000 kali 1000 lambat di Python."
       }
     }
   },
@@ -3988,6 +4204,27 @@
           "根據題目中的規則推出每種移動。對於 `north`：新的北面是舊的上面，新的上面是舊的南面，也就是 `7 - north`。"
         ],
         "explanation": "記錄 `top`、`north` 和 `west`，從 1、2 和 3 開始。`north`：上面變成 `7 - north`，北面變成舊的上面。`south`：上面變成 `north`，北面變成 `7 - top`。`east`：上面變成 `west`，西面變成 `7 - top`。`west`：上面變成 `7 - west`，西面變成舊的上面。每種移動只會改動其中兩個數。"
+      },
+      "vi": {
+        "hints": [
+          "Bạn chỉ cần ba con số để biết cả viên xúc xắc: mặt trên, mặt bắc và mặt tây. Các mặt còn lại là `7` trừ đi những mặt này.",
+          "Suy ra từng nước lăn từ quy tắc trong đề bài. Với `north`: mặt bắc mới là mặt trên cũ, và mặt trên mới là mặt nam cũ, tức là `7 - north`."
+        ],
+        "explanation": "Theo dõi `top`, `north` và `west`, bắt đầu là 1, 2 và 3. `north`: mặt trên thành `7 - north`, mặt bắc thành mặt trên cũ. `south`: mặt trên thành `north`, mặt bắc thành `7 - top`. `east`: mặt trên thành `west`, mặt tây thành `7 - top`. `west`: mặt trên thành `7 - west`, mặt tây thành mặt trên cũ. Mỗi nước lăn chỉ đụng đến hai trong ba con số."
+      },
+      "ru": {
+        "hints": [
+          "Чтобы знать весь кубик, хватит трёх чисел: верхняя грань, северная и западная. Остальные — это `7` минус эти.",
+          "Выведите каждое движение из правила в условии. Для `north`: новая северная — старая верхняя, а новая верхняя — старая южная, то есть `7 - north`."
+        ],
+        "explanation": "Следите за `top`, `north` и `west`, сначала это 1, 2 и 3. `north`: верх становится `7 - north`, север — старым верхом. `south`: верх становится `north`, север — `7 - top`. `east`: верх становится `west`, запад — `7 - top`. `west`: верх становится `7 - west`, запад — старым верхом. Каждое движение меняет только два числа."
+      },
+      "id": {
+        "hints": [
+          "Kamu hanya memerlukan tiga angka untuk mengetahui seluruh dadu: sisi atas, sisi utara, dan sisi barat. Yang lain adalah `7` dikurangi angka-angka ini.",
+          "Turunkan setiap gerakan dari aturan di soal. Untuk `north`: utara yang baru adalah atas yang lama, dan atas yang baru adalah selatan yang lama, yaitu `7 - north`."
+        ],
+        "explanation": "Lacak `top`, `north`, dan `west`, dimulai dari 1, 2, dan 3. `north`: atas menjadi `7 - north`, utara menjadi atas yang lama. `south`: atas menjadi `north`, utara menjadi `7 - top`. `east`: atas menjadi `west`, barat menjadi `7 - top`. `west`: atas menjadi `7 - west`, barat menjadi atas yang lama. Setiap gerakan hanya menyentuh dua dari angka-angka itu."
       }
     }
   },
@@ -4010,6 +4247,27 @@
           "歌曲可能是空行，所以要讀取整行，而不是讀取單字。對每個音符，在新集合中但不在前一個集合中的每根手指，都按一次。"
         ],
         "explanation": "保留 `previous`，也就是上一個音符的手指，一開始是空的。對歌曲中的每個音符，把在該音符集合中但不在 `previous` 中的每根手指的計數加 1，然後把 `previous` 設為這個音符的集合。空的歌曲會讓所有計數都保持 0，但仍然要輸出一行。"
+      },
+      "vi": {
+        "hints": [
+          "Đặt danh sách ngón tay của mọi nốt vào một bảng, dưới dạng tập hợp hoặc mặt nạ bit. Phần lớn công việc là gõ đúng bảng đó.",
+          "Bài hát có thể là dòng trống, nên hãy đọc cả dòng, không đọc từng token. Với mỗi nốt, mọi ngón có trong tập mới mà không có trong tập trước được tính một lần bấm."
+        ],
+        "explanation": "Giữ `previous`, các ngón của nốt trước, ban đầu rỗng. Với mỗi nốt trong bài, cộng 1 vào bộ đếm của từng ngón có trong tập của nốt mà không có trong `previous`, rồi đặt `previous` thành tập của nốt này. Một bài rỗng để mọi bộ đếm bằng 0, nhưng vẫn in ra một dòng."
+      },
+      "ru": {
+        "hints": [
+          "Занесите список пальцев каждой ноты в таблицу — множествами или битовыми масками. Основная работа — набрать эту таблицу без ошибок.",
+          "Мелодия может быть пустой строкой, поэтому читайте целые строки, а не токены. Для каждой ноты каждый палец, который есть в новом наборе и не был в предыдущем, нажимает один раз."
+        ],
+        "explanation": "Храните `previous` — пальцы предыдущей ноты, сначала пусто. Для каждой ноты мелодии прибавьте 1 к счётчику каждого пальца, который есть в наборе ноты, но не в `previous`, затем присвойте `previous` набор этой ноты. Пустая мелодия оставляет все счётчики равными 0, но строку всё равно нужно вывести."
+      },
+      "id": {
+        "hints": [
+          "Letakkan daftar jari setiap not dalam tabel, sebagai himpunan atau bitmask. Sebagian besar pekerjaannya adalah mengetik tabel itu dengan benar.",
+          "Lagu bisa berupa baris kosong, jadi baca baris utuh, bukan token. Untuk setiap not, setiap jari di himpunan baru yang tidak ada di himpunan sebelumnya mendapat satu tekanan."
+        ],
+        "explanation": "Simpan `previous`, yaitu jari-jari not terakhir, awalnya kosong. Untuk setiap not dalam lagu, tambahkan 1 ke penghitung setiap jari yang ada di himpunan not itu tetapi tidak di `previous`, lalu isi `previous` dengan himpunan not ini. Lagu kosong membiarkan semua penghitung 0, tetapi tetap mencetak satu baris."
       }
     }
   },
@@ -4032,6 +4290,27 @@
           "用 map 計算各國家的數量，並依排序後的順序輸出。"
         ],
         "explanation": "對 `n` 行中的每一行，取第一個單字，也就是國家，並在 map 中把它的計數加一。然後依字母順序輸出各國家和它們的數量。"
+      },
+      "vi": {
+        "hints": [
+          "Bạn chỉ cần từ đầu tiên của mỗi dòng; phần còn lại là tên người và có thể bỏ qua.",
+          "Đếm các quốc gia trong một map và in theo thứ tự đã sắp xếp."
+        ],
+        "explanation": "Với mỗi dòng trong `n` dòng, lấy từ đầu tiên, tức tên quốc gia, và cộng một vào số đếm của nó trong map. Sau đó in các quốc gia theo thứ tự từ điển kèm số đếm."
+      },
+      "ru": {
+        "hints": [
+          "Нужно только первое слово каждой строки; остальное — имя, его можно не учитывать.",
+          "Посчитайте страны в map и выведите её по порядку."
+        ],
+        "explanation": "В каждой из `n` строк возьмите первое слово — страну — и увеличьте на один её счётчик в map. Затем выведите страны по алфавиту с количествами."
+      },
+      "id": {
+        "hints": [
+          "Kamu hanya memerlukan kata pertama setiap baris; sisanya adalah nama dan bisa diabaikan.",
+          "Hitung negara dalam map dan cetak secara terurut."
+        ],
+        "explanation": "Untuk setiap baris dari `n` baris ambil kata pertamanya, yaitu negaranya, dan tambahkan satu ke hitungannya di map. Lalu cetak negara menurut abjad beserta hitungannya."
       }
     }
   },
@@ -4052,6 +4331,24 @@
           "完全照題目描述的做：先把彈珠排序。然後對每個查詢，第一顆有這個號碼的彈珠在排序後的列表中位於哪裡？"
         ],
         "explanation": "把彈珠號碼排序。對每個查詢，找出它可以插入的第一個位置（二分搜尋，`lower_bound` / `bisect_left`）。如果該位置上的號碼等於查詢值，它就在那個位置加 1 的地方被找到；否則它不存在。在每筆測資之前輸出 `CASE# k:`。"
+      },
+      "vi": {
+        "hints": [
+          "Làm đúng như đề bài mô tả: trước hết sắp xếp các viên bi. Sau đó, với mỗi truy vấn, viên bi đầu tiên mang số đó nằm ở đâu trong danh sách đã sắp xếp?"
+        ],
+        "explanation": "Sắp xếp các số trên bi. Với mỗi truy vấn, tìm vị trí đầu tiên có thể chèn nó vào (tìm kiếm nhị phân, `lower_bound` / `bisect_left`). Nếu số ở vị trí đó bằng truy vấn thì đã tìm thấy tại vị trí đó cộng 1; nếu không thì nó không có. In `CASE# k:` trước mỗi trường hợp."
+      },
+      "ru": {
+        "hints": [
+          "Делайте ровно то, что описано в условии: сначала отсортируйте шарики. Затем для каждого запроса: где в отсортированном списке стоит первый шарик с этим числом?"
+        ],
+        "explanation": "Отсортируйте числа на шариках. Для каждого запроса найдите первую позицию, куда его можно вставить (двоичный поиск, `lower_bound` / `bisect_left`). Если число на этой позиции равно запросу, он найден на этой позиции плюс 1; иначе его нет. Перед каждым случаем выводите `CASE# k:`."
+      },
+      "id": {
+        "hints": [
+          "Lakukan persis yang digambarkan soal: urutkan kelerengnya dulu. Lalu, untuk setiap pertanyaan, di mana letak kelereng pertama dengan angka itu dalam daftar terurut?"
+        ],
+        "explanation": "Urutkan angka-angka kelereng. Untuk setiap pertanyaan, cari posisi pertama tempat angka itu bisa disisipkan (pencarian biner, `lower_bound` / `bisect_left`). Jika angka di posisi itu sama dengan pertanyaannya, ia ditemukan di posisi itu ditambah 1; jika tidak, ia tidak ada. Cetak `CASE# k:` sebelum setiap kasus."
       }
     }
   },
@@ -4074,6 +4371,27 @@
           "如果目前的和太小，把左指標往右移；如果太大，把右指標往左移。在過程中記下最接近查詢值的和。"
         ],
         "explanation": "把集合排序。對每個查詢，`lo` 從第一個元素開始，`hi` 從最後一個開始。看 `a[lo] + a[hi]`，如果它比目前最好的更接近查詢值就保留它，然後和太小就把 `lo` 往上移，太大就把 `hi` 往下移，剛好相等就停止。這樣每個查詢只會走過每個元素一次，比嘗試每一對快得多。"
+      },
+      "vi": {
+        "hints": [
+          "Sắp xếp các số. Sau đó, với một truy vấn, dùng hai con trỏ: một ở số nhỏ nhất và một ở số lớn nhất.",
+          "Nếu tổng hiện tại quá nhỏ, dời con trỏ trái sang phải; nếu quá lớn, dời con trỏ phải sang trái. Ghi nhớ tổng gần truy vấn nhất trên đường đi."
+        ],
+        "explanation": "Sắp xếp tập số. Với mỗi truy vấn, bắt đầu với `lo` ở phần tử đầu và `hi` ở phần tử cuối. Xét `a[lo] + a[hi]`, giữ nó nếu gần truy vấn hơn giá trị tốt nhất đến lúc này, rồi tăng `lo` nếu tổng quá nhỏ, giảm `hi` nếu quá lớn, và dừng khi trùng khớp. Cách này thăm mỗi phần tử một lần cho mỗi truy vấn, nhanh hơn nhiều so với thử mọi cặp."
+      },
+      "ru": {
+        "hints": [
+          "Отсортируйте числа. Затем для запроса используйте два указателя: один на наименьшем числе, другой на наибольшем.",
+          "Если текущая сумма слишком мала, сдвиньте левый указатель вправо; если слишком велика — правый влево. По пути запоминайте сумму, ближайшую к запросу."
+        ],
+        "explanation": "Отсортируйте набор. Для каждого запроса начните с `lo` на первом элементе и `hi` на последнем. Посмотрите на `a[lo] + a[hi]`, запомните, если она ближе к запросу, чем лучшая до сих пор, затем увеличьте `lo`, если сумма мала, или уменьшите `hi`, если велика, и остановитесь при точном совпадении. Каждый элемент посещается один раз за запрос, это намного быстрее перебора всех пар."
+      },
+      "id": {
+        "hints": [
+          "Urutkan bilangannya. Lalu, untuk sebuah pertanyaan, pakai dua penunjuk: satu di bilangan terkecil dan satu di yang terbesar.",
+          "Jika jumlah saat ini terlalu kecil, geser penunjuk kiri ke kanan; jika terlalu besar, geser penunjuk kanan ke kiri. Ingat jumlah yang paling dekat dengan pertanyaan sepanjang jalan."
+        ],
+        "explanation": "Urutkan himpunannya. Untuk setiap pertanyaan mulai dengan `lo` di elemen pertama dan `hi` di elemen terakhir. Lihat `a[lo] + a[hi]`, simpan jika lebih dekat ke pertanyaan daripada yang terbaik sejauh ini, lalu naikkan `lo` jika jumlahnya terlalu kecil, turunkan `hi` jika terlalu besar, dan berhenti jika tepat sama. Ini mengunjungi setiap elemen sekali per pertanyaan, jauh lebih cepat daripada mencoba setiap pasangan."
       }
     }
   },
@@ -4096,6 +4414,27 @@
           "在 `right on` 時，若且唯若猜測值仍在範圍內，Stan 才是誠實的。為下一局重設範圍。"
         ],
         "explanation": "從 `low = 0` 和 `high = 11` 開始，表示秘密數字嚴格介於兩者之間。遇到 `too high` 時，設 `high = min(high, guess)`。遇到 `too low` 時，設 `low = max(low, guess)`。在 `right on` 時，若 `low < guess < high` 則回答前後一致。回答含有空白，所以要讀取整行。"
+      },
+      "vi": {
+        "hints": [
+          "Giữ khoảng các số mà số bí mật vẫn có thể là. `too high` hạ cận trên của khoảng và `too low` nâng cận dưới.",
+          "Khi gặp `right on`, Stan trung thực đúng khi số đoán vẫn nằm trong khoảng. Đặt lại khoảng cho ván tiếp theo."
+        ],
+        "explanation": "Bắt đầu với `low = 0` và `high = 11`, nghĩa là số bí mật nằm hẳn giữa hai số đó. Với `too high`, đặt `high = min(high, guess)`. Với `too low`, đặt `low = max(low, guess)`. Khi gặp `right on`, các câu trả lời là nhất quán khi `low < guess < high`. Câu trả lời có khoảng trắng, nên hãy đọc cả dòng."
+      },
+      "ru": {
+        "hints": [
+          "Храните диапазон чисел, в котором ещё может быть загаданное. `too high` опускает верхнюю границу, `too low` поднимает нижнюю.",
+          "На `right on` Стэн честен ровно тогда, когда догадка всё ещё внутри диапазона. Для следующей игры сбросьте диапазон."
+        ],
+        "explanation": "Начните с `low = 0` и `high = 11`: загаданное число строго между ними. На `too high` присвойте `high = min(high, guess)`. На `too low` — `low = max(low, guess)`. На `right on` ответы согласованы, если `low < guess < high`. В ответах есть пробелы, поэтому читайте целые строки."
+      },
+      "id": {
+        "hints": [
+          "Simpan rentang bilangan yang masih mungkin menjadi angka rahasia. `too high` menurunkan batas atas rentang dan `too low` menaikkan batas bawah.",
+          "Pada `right on`, Stan jujur tepat ketika tebakannya masih berada di dalam rentang. Atur ulang rentangnya untuk permainan berikutnya."
+        ],
+        "explanation": "Mulai dengan `low = 0` dan `high = 11`, artinya angka rahasianya berada tepat di antara keduanya. Untuk `too high`, isi `high = min(high, guess)`. Untuk `too low`, isi `low = max(low, guess)`. Pada `right on`, jawaban-jawabannya konsisten jika `low < guess < high`. Jawaban mengandung spasi, jadi baca baris utuh."
       }
     }
   },
@@ -4118,6 +4457,27 @@
           "篩出 1000000 以下的質數，標記數字和也是質數的質數，並建立前綴計數。`t1 t2` 的答案是 `prefix[t2] - prefix[t1 - 1]`。"
         ],
         "explanation": "篩出 1000000 以下的質數，並標記數字和也是質數的每個質數。建立 `prefix[x]`，也就是到 `x` 為止這種質數的個數。之後每個查詢就是 `prefix[t2] - prefix[t1 - 1]`。因為輸入很大，要一次讀入所有輸入，並一次輸出所有答案。"
+      },
+      "vi": {
+        "hints": [
+          "Có thể có 500000 truy vấn, nên đếm số nguyên tố cho từng truy vấn là quá chậm. Hãy tính trước một lần, trước khi đọc các truy vấn.",
+          "Sàng các số nguyên tố nhỏ hơn 1000000, đánh dấu các số nguyên tố chữ số, và lập mảng đếm cộng dồn. Đáp án cho `t1 t2` là `prefix[t2] - prefix[t1 - 1]`."
+        ],
+        "explanation": "Sàng các số nguyên tố nhỏ hơn 1000000 và đánh dấu mỗi số nguyên tố có tổng chữ số cũng là số nguyên tố. Lập `prefix[x]`, số lượng số nguyên tố chữ số đến `x`. Khi đó mỗi truy vấn là `prefix[t2] - prefix[t1 - 1]`. Đọc toàn bộ đầu vào một lần và in mọi đáp án một lần, vì đầu vào lớn."
+      },
+      "ru": {
+        "hints": [
+          "Запросов может быть 500000, поэтому считать простые для каждого слишком медленно. Посчитайте всё один раз до чтения запросов.",
+          "Найдите решетом простые меньше 1000000, отметьте цифровые простые и постройте префиксные суммы. Ответ для `t1 t2` — `prefix[t2] - prefix[t1 - 1]`."
+        ],
+        "explanation": "Найдите решетом простые меньше 1000000 и отметьте те, у которых сумма цифр тоже простая. Постройте `prefix[x]` — количество цифровых простых до `x`. Тогда каждый запрос — `prefix[t2] - prefix[t1 - 1]`. Читайте весь ввод сразу и выводите все ответы сразу, потому что ввод большой."
+      },
+      "id": {
+        "hints": [
+          "Bisa ada 500000 pertanyaan, jadi menghitung prima untuk masing-masing terlalu lambat. Hitung lebih dulu sekali saja, sebelum membaca pertanyaan.",
+          "Saring prima di bawah 1000000, tandai prima digit, dan buat hitungan prefiks. Jawaban untuk `t1 t2` adalah `prefix[t2] - prefix[t1 - 1]`."
+        ],
+        "explanation": "Saring prima di bawah 1000000 dan tandai setiap prima yang jumlah digitnya juga prima. Buat `prefix[x]`, yaitu banyaknya prima digit sampai `x`. Setiap pertanyaan lalu menjadi `prefix[t2] - prefix[t1 - 1]`. Baca seluruh masukan sekaligus dan cetak semua jawaban sekaligus, karena masukannya besar."
       }
     }
   },
@@ -4140,6 +4500,27 @@
           "把轉盤順時針轉，會讓指標下的數字變小。所以從 `a` 順時針轉到 `b` 是 `(a - b + 40) % 40` 個刻度，逆時針則是 `(b - a + 40) % 40`。"
         ],
         "explanation": "整圈一定會加上 120 個刻度（1080 度）。順時針轉會讓數字變小，所以從 `a` 到 `b` 的順時針距離是 `(a - b + 40) % 40`，逆時針距離是 `(b - a + 40) % 40`。加上從起點順時針到第一個數、從第一個數逆時針到第二個數，以及從第二個數順時針到第三個數的距離，然後乘以 9。"
+      },
+      "vi": {
+        "hints": [
+          "Làm việc với số vạch, không phải độ, rồi nhân 9 ở cuối. Ba vòng quay đầy đủ luôn là `3 * 40` vạch.",
+          "Quay núm theo chiều kim đồng hồ làm số nằm dưới mốc giảm đi. Vậy quay thuận từ `a` đến `b` là `(a - b + 40) % 40` vạch, và quay ngược là `(b - a + 40) % 40`."
+        ],
+        "explanation": "Các vòng quay đầy đủ luôn cộng 120 vạch (1080 độ). Quay theo chiều kim đồng hồ làm các số giảm, nên khoảng cách thuận từ `a` đến `b` là `(a - b + 40) % 40` và khoảng cách ngược là `(b - a + 40) % 40`. Cộng khoảng cách thuận từ vị trí đầu đến số thứ nhất, ngược từ số thứ nhất đến số thứ hai, và thuận từ số thứ hai đến số thứ ba, rồi nhân với 9."
+      },
+      "ru": {
+        "hints": [
+          "Считайте в делениях, а не в градусах, и в конце умножьте на 9. Три полных оборота — это всегда `3 * 40` делений.",
+          "При вращении по часовой стрелке число под меткой уменьшается. Поэтому по часовой от `a` до `b` — `(a - b + 40) % 40` делений, а против — `(b - a + 40) % 40`."
+        ],
+        "explanation": "Полные обороты всегда добавляют 120 делений (1080 градусов). При вращении по часовой стрелке числа уменьшаются, поэтому расстояние по часовой от `a` до `b` — `(a - b + 40) % 40`, а против часовой — `(b - a + 40) % 40`. Сложите путь по часовой от начала до первого числа, против часовой от первого до второго и по часовой от второго до третьего, затем умножьте на 9."
+      },
+      "id": {
+        "hints": [
+          "Bekerjalah dalam garis skala, bukan derajat, dan kalikan 9 di akhir. Tiga putaran penuh selalu `3 * 40` garis.",
+          "Memutar searah jarum jam membuat angka di bawah tanda mengecil. Jadi searah jarum jam dari `a` ke `b` adalah `(a - b + 40) % 40` garis, dan berlawanan arah adalah `(b - a + 40) % 40`."
+        ],
+        "explanation": "Putaran penuh selalu menambah 120 garis (1080 derajat). Memutar searah jarum jam membuat angkanya mengecil, jadi jarak searah dari `a` ke `b` adalah `(a - b + 40) % 40` dan jarak berlawanan arah adalah `(b - a + 40) % 40`. Jumlahkan searah dari posisi awal ke angka pertama, berlawanan arah dari angka pertama ke kedua, dan searah dari angka kedua ke ketiga, lalu kalikan dengan 9."
       }
     }
   },
@@ -4160,6 +4541,24 @@
           "不快樂的數會永遠在一個循環中打轉。你要怎麼發現自己已經進入循環了？"
         ],
         "explanation": "重複套用「各位數字平方和」這一步，並把看過的每個數記在一個集合中。如果到達 1，這個數就是快樂數。如果到達一個已經看過的數，你就在一個永遠不會碰到 1 的循環裡，所以它是不快樂的。第一步之後每個值都很小（最多 81 × 10），所以很快就會結束。"
+      },
+      "vi": {
+        "hints": [
+          "Một số không hạnh phúc sẽ quay vòng mãi mãi. Làm sao nhận ra rằng bạn đã vào vòng lặp?"
+        ],
+        "explanation": "Áp dụng nhiều lần bước tính tổng bình phương các chữ số và ghi nhớ mọi số đã thấy trong một tập. Nếu đến 1 thì số đó hạnh phúc. Nếu đến một số đã thấy, bạn đang ở trong vòng lặp không bao giờ chạm tới 1, nên nó không hạnh phúc. Sau bước đầu tiên mọi giá trị đều nhỏ (nhiều nhất 81 × 10), nên quá trình kết thúc nhanh."
+      },
+      "ru": {
+        "hints": [
+          "Несчастливое число вечно ходит по кругу. Как заметить, что вы попали в цикл?"
+        ],
+        "explanation": "Повторяйте шаг с суммой квадратов цифр и запоминайте в множестве все встреченные числа. Если дошли до 1, число счастливое. Если дошли до уже встречавшегося числа, вы в цикле, который никогда не придёт к 1, значит, оно несчастливое. После первого шага все значения маленькие (не больше 81 × 10), поэтому всё быстро заканчивается."
+      },
+      "id": {
+        "hints": [
+          "Bilangan yang tidak bahagia berputar dalam lingkaran selamanya. Bagaimana cara menyadari bahwa kamu sudah masuk lingkaran?"
+        ],
+        "explanation": "Terapkan langkah jumlah kuadrat digit berulang-ulang dan ingat setiap bilangan yang pernah terlihat dalam himpunan. Jika mencapai 1, bilangannya bahagia. Jika mencapai bilangan yang sudah pernah terlihat, kamu berada dalam lingkaran yang tidak akan pernah menyentuh 1, jadi tidak bahagia. Setelah langkah pertama setiap nilai kecil (paling besar 81 × 10), jadi ini cepat selesai."
       }
     }
   },
@@ -4182,6 +4581,27 @@
           "把給定的值叫做 `X`。對 0 到 9 的每個數字 `d`，當除法能整除時，`M = (X - d) / 9` 就成立。有時候兩個數字都成立，所以要全部檢查。"
         ],
         "explanation": "由 `X = 9M + d`，嘗試 0 到 9 的每個 `d`，保留 `X - d` 能被 9 整除的那些。每一個都給出 `N = 10M + d`。當 `X` 能被 9 整除時，`d = 0` 和 `d = 9` 都成立，所以有兩個答案；否則只有一個。輸出前先排序。請使用 64 位元整數，因為 `N` 可能超過 10¹⁸。"
+      },
+      "vi": {
+        "hints": [
+          "Viết `N = 10M + d`, trong đó `d` là chữ số cuối. Khi đó `N - M = 9M + d`.",
+          "Gọi giá trị đã cho là `X`. Với mỗi chữ số `d` từ 0 đến 9, `M = (X - d) / 9` dùng được khi phép chia hết. Đôi khi có hai chữ số thỏa mãn, nên hãy kiểm tra tất cả."
+        ],
+        "explanation": "Từ `X = 9M + d`, thử mỗi `d` từ 0 đến 9 và giữ những số mà `X - d` chia hết cho 9. Mỗi số cho `N = 10M + d`. Khi `X` chia hết cho 9, cả `d = 0` và `d = 9` đều thỏa mãn, nên có hai đáp án; nếu không thì có một. Sắp xếp chúng trước khi in. Dùng số nguyên 64 bit, vì `N` có thể vượt 10¹⁸."
+      },
+      "ru": {
+        "hints": [
+          "Запишите `N = 10M + d`, где `d` — последняя цифра. Тогда `N - M = 9M + d`.",
+          "Назовите данное значение `X`. Для каждой цифры `d` от 0 до 9 `M = (X - d) / 9` подходит, если делится нацело. Иногда подходят две цифры, поэтому проверьте все."
+        ],
+        "explanation": "Из `X = 9M + d` пробуйте каждую `d` от 0 до 9 и оставляйте те, при которых `X - d` делится на 9. Каждая даёт `N = 10M + d`. Если `X` делится на 9, подходят и `d = 0`, и `d = 9`, поэтому ответов два; иначе один. Перед выводом отсортируйте их. Используйте 64-битные целые: `N` может превысить 10¹⁸."
+      },
+      "id": {
+        "hints": [
+          "Tulis `N = 10M + d`, dengan `d` digit terakhir. Maka `N - M = 9M + d`.",
+          "Sebut nilai yang diberikan `X`. Untuk setiap digit `d` dari 0 sampai 9, `M = (X - d) / 9` berlaku jika pembagiannya habis. Kadang dua digit berlaku, jadi periksa semuanya."
+        ],
+        "explanation": "Dari `X = 9M + d`, coba setiap `d` dari 0 sampai 9 dan simpan yang membuat `X - d` habis dibagi 9. Masing-masing memberikan `N = 10M + d`. Jika `X` habis dibagi 9, `d = 0` dan `d = 9` sama-sama berlaku, jadi ada dua jawaban; selain itu ada satu. Urutkan sebelum mencetak. Pakai bilangan bulat 64 bit, karena `N` bisa melewati 10¹⁸."
       }
     }
   },
@@ -4204,6 +4624,27 @@
           "圓 (x, y) 位於第 k = x + y 條對角線上。它之前的對角線共有 1 + 2 + ... + k 個圓，而在它自己的對角線上它是第 x 個（從 0 開始數）。"
         ],
         "explanation": "依走訪順序從 0 開始為圓編號。圓 `(x, y)` 在對角線 `k = x + y` 上；之前的對角線共有 `k(k+1)/2` 個圓，而在它自己的對角線上，走了 `x` 步後會到達它。所以它的編號是 `k(k+1)/2 + x`，答案是 `number(destination) - number(source)`。請使用 64 位元整數。"
+      },
+      "vi": {
+        "hints": [
+          "Đừng đi theo đường từng bước: tọa độ lên tới 100000. Thay vào đó, hãy cho mỗi hình tròn số thứ tự của nó trên đường đi, rồi lấy hiệu.",
+          "Hình tròn (x, y) nằm trên đường chéo k = x + y. Các đường chéo trước nó chứa 1 + 2 + ... + k hình tròn, và trong đường chéo của mình nó là hình thứ x (đếm từ 0)."
+        ],
+        "explanation": "Đánh số các hình tròn theo thứ tự đi, bắt đầu từ 0. Hình tròn `(x, y)` nằm trên đường chéo `k = x + y`; các đường chéo trước chứa `k(k+1)/2` hình tròn, và trên đường chéo của nó, đường đi đến nó sau `x` bước. Vậy số của nó là `k(k+1)/2 + x`, và đáp án là `number(destination) - number(source)`. Dùng số nguyên 64 bit."
+      },
+      "ru": {
+        "hints": [
+          "Не идите по пути шаг за шагом: координаты доходят до 100000. Вместо этого дайте каждому кругу номер в обходе и вычтите.",
+          "Круг (x, y) лежит на диагонали k = x + y. На диагоналях до неё 1 + 2 + ... + k кругов, а на своей диагонали он x-й (считая с 0)."
+        ],
+        "explanation": "Пронумеруйте круги в порядке обхода начиная с 0. Круг `(x, y)` лежит на диагонали `k = x + y`; на предыдущих диагоналях `k(k+1)/2` кругов, а по своей диагонали до него `x` шагов. Значит, его номер `k(k+1)/2 + x`, а ответ — `number(destination) - number(source)`. Используйте 64-битные целые."
+      },
+      "id": {
+        "hints": [
+          "Jangan menelusuri jalurnya langkah demi langkah: koordinatnya sampai 100000. Sebagai gantinya, beri setiap lingkaran nomor posisinya dalam perjalanan, lalu kurangkan.",
+          "Lingkaran (x, y) terletak pada diagonal k = x + y. Diagonal sebelumnya memuat 1 + 2 + ... + k lingkaran, dan di dalam diagonalnya sendiri ia yang ke-x (dihitung dari 0)."
+        ],
+        "explanation": "Nomori lingkaran menurut urutan perjalanan mulai dari 0. Lingkaran `(x, y)` ada di diagonal `k = x + y`; diagonal-diagonal sebelumnya memuat `k(k+1)/2` lingkaran, dan pada diagonalnya sendiri perjalanan mencapainya setelah `x` langkah. Jadi nomornya `k(k+1)/2 + x`, dan jawabannya `number(destination) - number(source)`. Pakai bilangan bulat 64 bit."
       }
     }
   },
@@ -4224,6 +4665,24 @@
           "用手（或用一個簡短的遞迴程式）對幾個小的 N，例如 1、50、99、100，試試這個函數。你注意到什麼了嗎？"
         ],
         "explanation": "每個 `N ≤ 100` 最後都會得到 91，這是 McCarthy 91 函數著名的性質。所以 `N ≤ 100` 時 `f91(N) = 91`，否則是 `N - 10`，完全不需要遞迴。輸入可能有 250000 行，所以要一次讀入全部，並一次輸出所有結果。"
+      },
+      "vi": {
+        "hints": [
+          "Thử hàm này bằng tay (hoặc bằng một chương trình đệ quy nhanh) cho vài N nhỏ như 1, 50, 99, 100. Bạn có nhận ra điều gì không?"
+        ],
+        "explanation": "Mọi `N ≤ 100` đều kết thúc ở 91, đó là tính chất nổi tiếng của hàm 91 của McCarthy. Vậy `f91(N) = 91` với `N ≤ 100` và bằng `N - 10` trong trường hợp còn lại, không cần đệ quy. Đầu vào có thể có 250000 dòng, nên hãy đọc tất cả một lần và in mọi kết quả một lần."
+      },
+      "ru": {
+        "hints": [
+          "Посчитайте функцию вручную (или быстрой рекурсивной программой) для нескольких небольших N: 1, 50, 99, 100. Замечаете что-нибудь?"
+        ],
+        "explanation": "Все `N ≤ 100` приходят к 91 — это известное свойство функции 91 Маккарти. Поэтому `f91(N) = 91` при `N ≤ 100` и `N - 10` иначе, рекурсия не нужна. Во вводе может быть 250000 строк, поэтому прочитайте всё сразу и выведите все результаты сразу."
+      },
+      "id": {
+        "hints": [
+          "Coba fungsinya secara manual (atau dengan program rekursif singkat) untuk beberapa N kecil seperti 1, 50, 99, 100. Apakah kamu melihat sesuatu?"
+        ],
+        "explanation": "Setiap `N ≤ 100` berakhir di 91, yaitu sifat terkenal dari fungsi 91 McCarthy. Jadi `f91(N) = 91` untuk `N ≤ 100` dan `N - 10` untuk selain itu, tanpa perlu rekursi. Masukannya bisa berisi 250000 baris, jadi baca semuanya sekaligus dan cetak semua hasilnya sekaligus."
       }
     }
   },
@@ -4246,6 +4705,27 @@
           "用以 `(origin, target)` 為鍵的 map 計算行程數，然後對每個鍵檢查 `count[(a, b)] == count[(b, a)]`。把兩個方向分別排序再比較兩個列表也可以。"
         ],
         "explanation": "計算每個有序對 `(a, b)` 有多少位候選人要走。若且唯若對每一對，`(a, b)` 的數量都等於 `(b, a)` 的數量，交換才能成立，因為每一趟都必須和一個不同的回程配對。另一種做法是把 `(a, b)` 的列表和 `(b, a)` 的列表各自排序後比較。"
+      },
+      "vi": {
+        "hints": [
+          "Mỗi chuyến `A -> B` cần một chuyến đối ứng riêng `B -> A`. Vậy với mỗi cặp địa điểm, số chuyến theo chiều này phải bằng số chuyến theo chiều ngược lại.",
+          "Đếm các chuyến trong một map với khóa `(origin, target)`, rồi kiểm tra `count[(a, b)] == count[(b, a)]` cho mọi khóa. Sắp xếp cả hai chiều rồi so sánh hai danh sách cũng được."
+        ],
+        "explanation": "Đếm xem có bao nhiêu ứng viên đi mỗi cặp có thứ tự `(a, b)`. Việc trao đổi thực hiện được khi và chỉ khi với mọi cặp, số đếm của `(a, b)` bằng số đếm của `(b, a)`, vì mỗi chuyến phải ghép với một chuyến về riêng. Cách khác là sắp xếp danh sách các `(a, b)` và danh sách các `(b, a)` rồi so sánh chúng."
+      },
+      "ru": {
+        "hints": [
+          "Каждой поездке `A -> B` нужна своя встречная `B -> A`. Значит, для каждой пары мест число поездок в одну сторону должно равняться числу поездок обратно.",
+          "Посчитайте поездки в map с ключом `(origin, target)` и проверьте `count[(a, b)] == count[(b, a)]` для каждого ключа. Можно и отсортировать оба направления и сравнить два списка."
+        ],
+        "explanation": "Посчитайте, сколько кандидатов едет по каждой упорядоченной паре `(a, b)`. Обмен возможен ровно тогда, когда для каждой пары количество `(a, b)` равно количеству `(b, a)`, ведь каждой поездке нужна отдельная обратная. Другой способ — отсортировать список всех `(a, b)` и список всех `(b, a)` и сравнить их."
+      },
+      "id": {
+        "hints": [
+          "Setiap perjalanan `A -> B` memerlukan pasangannya sendiri `B -> A`. Jadi untuk setiap pasangan tempat, jumlah perjalanan ke satu arah harus sama dengan jumlah perjalanan baliknya.",
+          "Hitung perjalanan dalam map dengan kunci `(origin, target)`, lalu periksa `count[(a, b)] == count[(b, a)]` untuk setiap kunci. Mengurutkan kedua arah lalu membandingkan kedua daftar juga bisa."
+        ],
+        "explanation": "Hitung berapa kandidat yang menempuh setiap pasangan terurut `(a, b)`. Pertukaran berhasil tepat ketika, untuk setiap pasangan, hitungan `(a, b)` sama dengan hitungan `(b, a)`, karena setiap perjalanan harus dipasangkan dengan perjalanan balik yang berbeda. Cara lain, urutkan daftar `(a, b)` dan daftar `(b, a)` lalu bandingkan."
       }
     }
   },
@@ -4262,6 +4742,18 @@
       "zh": {
         "hints": [],
         "explanation": "從 `a` 到 `b` 做迴圈，把每個奇數加起來。數字最多是 100，所以不需要更多技巧。每筆測資輸出 `Case k: s`。"
+      },
+      "vi": {
+        "hints": [],
+        "explanation": "Lặp từ `a` đến `b` và cộng mọi số lẻ. Các số nhiều nhất là 100, nên không cần gì thêm. In `Case k: s` cho mỗi trường hợp."
+      },
+      "ru": {
+        "hints": [],
+        "explanation": "Пройдите от `a` до `b` и сложите все нечётные числа. Числа не больше 100, поэтому больше ничего не нужно. Для каждого случая выведите `Case k: s`."
+      },
+      "id": {
+        "hints": [],
+        "explanation": "Lakukan perulangan dari `a` sampai `b` dan jumlahkan setiap bilangan ganjil. Bilangannya paling besar 100, jadi tidak perlu apa-apa lagi. Cetak `Case k: s` untuk setiap kasus."
       }
     }
   },
@@ -4278,6 +4770,18 @@
       "zh": {
         "hints": [],
         "explanation": "計算字串中每個字元的次數。然後依 ASCII 碼由小到大走過各字元，保留次數為質數的那些。次數最多是 2000，所以用試除法做簡單的質數檢查就夠了。如果什麼都沒剩下，輸出 `empty`。"
+      },
+      "vi": {
+        "hints": [],
+        "explanation": "Đếm từng ký tự của xâu. Sau đó duyệt các ký tự theo thứ tự ASCII tăng dần và giữ những ký tự có số lần là số nguyên tố. Số lần nhiều nhất là 2000, nên kiểm tra nguyên tố đơn giản bằng chia thử là đủ. Nếu không còn ký tự nào, in `empty`."
+      },
+      "ru": {
+        "hints": [],
+        "explanation": "Посчитайте каждый символ строки. Затем пройдите по символам в порядке возрастания ASCII и оставьте те, количество которых простое. Количества не больше 2000, поэтому хватит простой проверки пробным делением. Если ничего не осталось, выведите `empty`."
+      },
+      "id": {
+        "hints": [],
+        "explanation": "Hitung setiap karakter dalam string. Lalu telusuri karakter menurut urutan ASCII menaik dan simpan yang hitungannya bilangan prima. Hitungannya paling besar 2000, jadi pemeriksaan prima sederhana dengan percobaan pembagian sudah cukup. Jika tidak ada yang tersisa, cetak `empty`."
       }
     }
   },
@@ -4300,6 +4804,27 @@
           "然後從最高列到最低列輸出。把每一列建成一個由空白組成的列表，填入它的字元，輸出前去掉結尾的空白。"
         ],
         "explanation": "保留一個高度 `h`。遇到 `R` 時，在第 `h` 列畫 `/`，然後加 1。遇到 `F` 時，先減 1，再在新的 `h` 畫 `\\`。遇到 `C` 時，在第 `h` 列畫 `_`。輸出的每一列是 `| ` 加上它的字元，並去掉結尾的空白。最後一行是 `+` 後面接 `len + 2` 個破折號，每筆測資之後輸出一行空行。"
+      },
+      "vi": {
+        "hints": [
+          "Trước hết duyệt xâu và ghi lại, với mỗi cột, ký tự và hàng mà nó rơi vào. Hàng có thể xuống dưới 0, nên hãy theo dõi cả hàng thấp nhất và cao nhất đã dùng.",
+          "Sau đó in các hàng từ cao nhất đến thấp nhất. Dựng mỗi hàng thành một danh sách khoảng trắng, điền các ký tự của nó, và bỏ khoảng trắng ở cuối trước khi in."
+        ],
+        "explanation": "Giữ một độ cao `h`. Với `R`, vẽ `/` ở hàng `h` rồi cộng 1. Với `F`, trừ 1 trước rồi vẽ `\\` ở `h` mới. Với `C`, vẽ `_` ở hàng `h`. Mỗi hàng đầu ra là `| ` cộng với các ký tự của nó, đã bỏ khoảng trắng ở cuối. Dòng cuối là `+` theo sau là `len + 2` dấu gạch, và sau mỗi trường hợp có một dòng trống."
+      },
+      "ru": {
+        "hints": [
+          "Сначала пройдите по строке и для каждого столбца запишите символ и ряд, в который он попадает. Ряды могут быть ниже нуля, поэтому следите за самым нижним и самым верхним.",
+          "Затем выводите ряды от верхнего к нижнему. Соберите каждый ряд как список пробелов, впишите символы и перед выводом уберите пробелы в конце."
+        ],
+        "explanation": "Храните высоту `h`. На `R` нарисуйте `/` в ряду `h`, затем прибавьте 1. На `F` сначала вычтите 1, затем нарисуйте `\\` на новой `h`. На `C` нарисуйте `_` в ряду `h`. Каждый ряд вывода — это `| ` и его символы без пробелов в конце. Последняя строка — `+` и `len + 2` дефисов, после каждого случая идёт пустая строка."
+      },
+      "id": {
+        "hints": [
+          "Pertama telusuri string dan catat, untuk setiap kolom, karakter dan baris tempat ia mendarat. Baris bisa di bawah nol, jadi lacak juga baris terendah dan tertinggi yang dipakai.",
+          "Lalu cetak baris dari tertinggi ke terendah. Susun setiap baris sebagai daftar spasi, isi karakternya, dan buang spasi di akhir sebelum mencetak."
+        ],
+        "explanation": "Simpan ketinggian `h`. Untuk `R`, gambar `/` di baris `h` lalu tambah 1. Untuk `F`, kurangi 1 dulu lalu gambar `\\` di `h` yang baru. Untuk `C`, gambar `_` di baris `h`. Setiap baris keluaran adalah `| ` ditambah karakter-karakternya, tanpa spasi di akhir. Baris terakhir adalah `+` diikuti `len + 2` tanda hubung, dan setiap kasus diikuti baris kosong."
       }
     }
   },
@@ -4322,6 +4847,27 @@
           "有 500000 個數時，檢查所有數對太慢了。合併排序可以計算它們：當右半邊的元素先被取出時，它和左半邊中所有還在等待的元素都形成逆序對。"
         ],
         "explanation": "執行合併排序。合併時，如果右半邊的下一個元素比左半邊的下一個元素小，它就跳過了左半邊剩下的所有元素，所以把剩下的長度加到計數中。所有合併的總和就是逆序對的數量，花費 `O(n log n)` 時間。請使用 64 位元的計數器。"
+      },
+      "vi": {
+        "hints": [
+          "Mỗi lần đổi chỗ hai phần tử kề nhau sửa đúng một cặp sai thứ tự, nên đáp án là số nghịch thế: các cặp `i < j` có `a[i] > a[j]`.",
+          "Với 500000 số, kiểm tra mọi cặp là quá chậm. Sắp xếp trộn có thể đếm chúng: khi một phần tử của nửa phải được lấy trước, nó tạo nghịch thế với mọi phần tử còn đang chờ ở nửa trái."
+        ],
+        "explanation": "Chạy sắp xếp trộn. Trong một lần trộn, nếu phần tử tiếp theo của nửa phải nhỏ hơn phần tử tiếp theo của nửa trái, nó nhảy qua mọi thứ còn lại ở nửa trái, nên cộng độ dài còn lại đó vào số đếm. Tổng trên mọi lần trộn là số nghịch thế, và mất thời gian `O(n log n)`. Dùng bộ đếm 64 bit."
+      },
+      "ru": {
+        "hints": [
+          "Каждый обмен соседей исправляет ровно одну пару в неправильном порядке, поэтому ответ — число инверсий: пар `i < j`, где `a[i] > a[j]`.",
+          "Для 500000 чисел проверять все пары слишком медленно. Их может посчитать сортировка слиянием: если первым берётся элемент из правой половины, он образует инверсию с каждым элементом, ещё ждущим в левой."
+        ],
+        "explanation": "Запустите сортировку слиянием. Если при слиянии следующий элемент правой половины меньше следующего элемента левой, он перескакивает через всё, что осталось в левой, поэтому прибавьте к счётчику длину этого остатка. Сумма по всем слияниям — количество инверсий, а время `O(n log n)`. Используйте 64-битный счётчик."
+      },
+      "id": {
+        "hints": [
+          "Setiap pertukaran tetangga memperbaiki tepat satu pasangan yang urutannya salah, jadi jawabannya adalah jumlah inversi: pasangan `i < j` dengan `a[i] > a[j]`.",
+          "Dengan 500000 bilangan, memeriksa semua pasangan terlalu lambat. Pengurutan gabung bisa menghitungnya: jika elemen dari paruh kanan diambil lebih dulu, ia membentuk inversi dengan setiap elemen yang masih menunggu di paruh kiri."
+        ],
+        "explanation": "Jalankan pengurutan gabung. Saat menggabungkan, jika elemen berikutnya dari paruh kanan lebih kecil daripada elemen berikutnya dari paruh kiri, ia melompati semua yang tersisa di paruh kiri, jadi tambahkan panjang sisa itu ke hitungan. Total dari semua penggabungan adalah jumlah inversi, dan memerlukan waktu `O(n log n)`. Pakai penghitung 64 bit."
       }
     }
   },
@@ -4344,6 +4890,27 @@
           "什麼時候解不是非負整數？"
         ],
         "explanation": "由 `a + b = s` 和 `a - b = d` 可以得到 `a = (s + d) / 2` 和 `b = (s - d) / 2`。當 `d > s`（這樣 `b` 會是負的）或 `s + d` 是奇數（這樣分數就不是整數）時，答案是 `impossible`。否則輸出 `a` 和 `b`。"
+      },
+      "vi": {
+        "hints": [
+          "Nếu hai điểm số là a và b với a ≥ b thì a + b = s và a - b = d. Giải để tìm a và b.",
+          "Khi nào nghiệm không phải là số nguyên không âm?"
+        ],
+        "explanation": "Từ `a + b = s` và `a - b = d`, ta có `a = (s + d) / 2` và `b = (s - d) / 2`. Đáp án là `impossible` khi `d > s` (khi đó `b` sẽ âm) hoặc khi `s + d` lẻ (khi đó điểm số không phải số nguyên). Nếu không, in `a` và `b`."
+      },
+      "ru": {
+        "hints": [
+          "Если счета — a и b, где a ≥ b, то a + b = s и a - b = d. Найдите отсюда a и b.",
+          "Когда решения не являются неотрицательными целыми?"
+        ],
+        "explanation": "Из `a + b = s` и `a - b = d` получаем `a = (s + d) / 2` и `b = (s - d) / 2`. Ответ `impossible`, если `d > s` (тогда `b` было бы отрицательным) или если `s + d` нечётно (тогда счета не целые). Иначе выведите `a` и `b`."
+      },
+      "id": {
+        "hints": [
+          "Jika skornya a dan b dengan a ≥ b, maka a + b = s dan a - b = d. Selesaikan untuk a dan b.",
+          "Kapan solusinya bukan bilangan bulat tak negatif?"
+        ],
+        "explanation": "Dari `a + b = s` dan `a - b = d` didapat `a = (s + d) / 2` dan `b = (s - d) / 2`. Jawabannya `impossible` jika `d > s` (karena `b` akan negatif) atau jika `s + d` ganjil (karena skornya tidak akan bulat). Selain itu cetak `a` dan `b`."
       }
     }
   },
@@ -4366,6 +4933,27 @@
           "集合讓每個單字只保留一次，把它排序就得到字母順序。"
         ],
         "explanation": "把每個非字母換成空白並轉成小寫，這樣 `Left.\"` 就變成 `left`。切成單字，放進集合去除重複，然後把排序後的集合每行一個單字地輸出。"
+      },
+      "vi": {
+        "hints": [
+          "Biến mọi ký tự không phải chữ cái thành khoảng trắng, đổi sang chữ thường, rồi tách thành các từ.",
+          "Một tập hợp giữ mỗi từ một lần, và sắp xếp nó cho thứ tự từ điển."
+        ],
+        "explanation": "Thay mọi ký tự không phải chữ cái bằng khoảng trắng và đổi sang chữ thường, nên `Left.\"` trở thành `left`. Tách thành các từ, đưa chúng vào một tập để loại trùng, và in tập đã sắp xếp, mỗi từ một dòng."
+      },
+      "ru": {
+        "hints": [
+          "Замените каждый символ, который не буква, на пробел, переведите в нижний регистр и разбейте на слова.",
+          "Множество хранит каждое слово один раз, а его сортировка даёт алфавитный порядок."
+        ],
+        "explanation": "Замените все не-буквы на пробелы и переведите в нижний регистр, так `Left.\"` станет `left`. Разбейте на слова, положите их в множество, чтобы убрать повторы, и выведите отсортированное множество по одному слову в строке."
+      },
+      "id": {
+        "hints": [
+          "Ubah setiap karakter yang bukan huruf menjadi spasi, jadikan huruf kecil, lalu pecah menjadi kata.",
+          "Himpunan menyimpan setiap kata satu kali, dan mengurutkannya memberikan urutan abjad."
+        ],
+        "explanation": "Ganti setiap karakter bukan huruf dengan spasi dan ubah ke huruf kecil, sehingga `Left.\"` menjadi `left`. Pecah menjadi kata, masukkan ke himpunan untuk menghilangkan duplikat, dan cetak himpunan terurut itu satu kata per baris."
       }
     }
   },
@@ -4388,6 +4976,27 @@
           "跳過中間的 `.`。剩下的八個位置就是這個編號的各個位元，從 128 到 1。"
         ],
         "explanation": "每一列就是一個以二進位表示的 ASCII 碼：`o` 是 1，空白是 0，而 `.` 只是導孔。由左到右讀這八個位置，每讀一個就把目前的值乘以 2，有孔的話再加 1。最後輸出這個編號對應的字元。底線那兩行不是以 `|` 開頭，很容易跳過。結尾不要自己多輸出換行：如果訊息有換行，它就在紙帶上。"
+      },
+      "vi": {
+        "hints": [
+          "Mỗi ký tự có một số từ 0 đến 127, là mã ASCII của nó. So sánh hàng ứng với `A` trong ví dụ với 65 viết ở hệ nhị phân.",
+          "Bỏ qua dấu `.` ở giữa. Tám vị trí còn lại là các bit của mã, từ 128 xuống đến 1."
+        ],
+        "explanation": "Mỗi hàng là một mã ASCII ở hệ nhị phân: `o` là 1 và khoảng trắng là 0, còn `.` chỉ là lỗ dẫn. Đọc tám vị trí từ trái sang phải, và với mỗi vị trí, nhân đôi giá trị hiện có rồi cộng 1 nếu có lỗ. Sau đó in ký tự có mã đó. Các dòng gạch dưới không bắt đầu bằng `|`, nên dễ bỏ qua. Đừng tự in thêm dấu xuống dòng ở cuối: nếu thông điệp có thì nó đã nằm trên băng."
+      },
+      "ru": {
+        "hints": [
+          "У каждого символа есть число от 0 до 127 — его код ASCII. Сравните ряд для `A` в примере с числом 65 в двоичной записи.",
+          "Пропустите `.` в середине. Оставшиеся восемь позиций — биты кода от 128 до 1."
+        ],
+        "explanation": "Каждый ряд — код ASCII в двоичной записи: `o` — это 1, пробел — 0, а `.` — лишь направляющее отверстие. Читайте восемь позиций слева направо и на каждой удваивайте накопленное значение и прибавляйте 1, если там отверстие. Затем выведите символ с этим кодом. Строки из подчёркиваний не начинаются с `|`, поэтому их легко пропустить. Не выводите в конце собственный перевод строки: если он есть в сообщении, он есть и на ленте."
+      },
+      "id": {
+        "hints": [
+          "Setiap karakter memiliki angka antara 0 dan 127, yaitu kode ASCII-nya. Bandingkan baris untuk `A` di contoh dengan 65 yang ditulis dalam biner.",
+          "Lewati `.` di tengah. Delapan posisi sisanya adalah bit-bit kode, dari 128 sampai 1."
+        ],
+        "explanation": "Setiap baris adalah satu kode ASCII dalam biner: `o` adalah 1 dan spasi adalah 0, sedangkan `.` hanya lubang pemandu. Baca delapan posisi dari kiri ke kanan, dan untuk masing-masing gandakan nilai sejauh ini lalu tambahkan 1 jika ada lubang. Lalu cetak karakter dengan kode itu. Baris garis bawah tidak diawali `|`, jadi mudah dilewati. Jangan mencetak ganti baris sendiri di akhir: jika pesannya memilikinya, ia sudah ada di pita."
       }
     }
   },
@@ -4410,6 +5019,27 @@
           "平手不會改變任何計數。一種出拳打敗另一種是依照一個小表格，例如 `{rock: scissors, scissors: paper, paper: rock}`。沒有勝也沒有敗的玩家輸出 `-`。"
         ],
         "explanation": "對每場比賽，如果兩人出的一樣，什麼都不變。否則用「每種出拳打敗什麼」的表格，給贏家加一勝、給輸家加一敗。然後對每位玩家輸出到小數點後 3 位的 `w / (w + l)`，或在 `w + l` 為 0 時輸出 `-`。測資之間輸出一行空行。"
+      },
+      "vi": {
+        "hints": [
+          "Số ván được cho bởi công thức trong đề bài: `k·n·(n - 1)/2`. Đọc đúng chừng ấy dòng ván đấu.",
+          "Ván hòa không làm thay đổi số đếm nào. Một nước ra thắng nước khác theo một bảng nhỏ, như `{rock: scissors, scissors: paper, paper: rock}`. Người chơi không thắng cũng không thua thì in `-`."
+        ],
+        "explanation": "Với mỗi ván, nếu hai nước ra giống nhau thì không có gì thay đổi. Nếu không, dùng bảng nước nào thắng nước nào để cộng một ván thắng cho người thắng và một ván thua cho người thua. Sau đó in `w / (w + l)` với 3 chữ số thập phân cho mỗi người chơi, hoặc `-` khi `w + l` bằng 0. In một dòng trống giữa các trường hợp."
+      },
+      "ru": {
+        "hints": [
+          "Количество игр даёт формула из условия: `k·n·(n - 1)/2`. Прочитайте ровно столько строк с играми.",
+          "Ничья не меняет ни один счётчик. Кто кого побеждает, задаёт маленькая таблица, например `{rock: scissors, scissors: paper, paper: rock}`. Для игрока без побед и поражений выводится `-`."
+        ],
+        "explanation": "Если в игре ходы одинаковые, ничего не меняется. Иначе по таблице, что побеждает каждый ход, прибавьте победу победителю и поражение проигравшему. Затем для каждого игрока выведите `w / (w + l)` с 3 знаками после запятой или `-`, если `w + l` равно 0. Между случаями выводите пустую строку."
+      },
+      "id": {
+        "hints": [
+          "Jumlah permainan diberikan oleh rumus di soal: `k·n·(n - 1)/2`. Baca tepat sebanyak itu baris permainan.",
+          "Seri tidak mengubah hitungan mana pun. Sebuah langkah mengalahkan yang lain menurut tabel kecil, seperti `{rock: scissors, scissors: paper, paper: rock}`. Pemain tanpa menang dan tanpa kalah mencetak `-`."
+        ],
+        "explanation": "Untuk setiap permainan, jika langkahnya sama, tidak ada yang berubah. Jika tidak, pakai tabel tentang apa yang dikalahkan setiap langkah untuk menambah satu kemenangan bagi pemenang dan satu kekalahan bagi yang kalah. Lalu cetak `w / (w + l)` dengan 3 angka desimal untuk setiap pemain, atau `-` jika `w + l` bernilai 0. Cetak baris kosong di antara kasus."
       }
     }
   },
@@ -4432,6 +5062,27 @@
           "一旦下一圈超出方格，或含有不同的字元，就停止長大。"
         ],
         "explanation": "對每個查詢，從單一個中心格子開始。嘗試加上距離 `k + 1` 的下一圈：它必須留在方格內，而且四條邊上的每個格子都必須等於中心的字元。只要可以就繼續長大；答案是 `2k + 1`。方格最多 100 乘 100，查詢也很少，所以這種直接檢查很快。記得在每筆測資的答案之前輸出 `M N Q`。"
+      },
+      "vi": {
+        "hints": [
+          "Hình vuông có tâm tại một ô lớn dần từng vòng một: cạnh 1, rồi 3, rồi 5.",
+          "Ngừng mở rộng ngay khi vòng tiếp theo ra khỏi lưới hoặc chứa ký tự khác."
+        ],
+        "explanation": "Với mỗi truy vấn, bắt đầu từ một ô tâm. Thử thêm vòng tiếp theo ở khoảng cách `k + 1`: nó phải nằm trong lưới, và mọi ô trên bốn cạnh của nó phải bằng ký tự ở tâm. Tiếp tục mở rộng khi còn được; đáp án là `2k + 1`. Lưới nhiều nhất 100 nhân 100 và có ít truy vấn, nên kiểm tra trực tiếp như vậy là nhanh. Nhớ in `M N Q` trước các đáp án của mỗi bộ test."
+      },
+      "ru": {
+        "hints": [
+          "Квадрат с центром в клетке растёт по одному кольцу: сторона 1, затем 3, затем 5.",
+          "Прекратите рост, как только следующее кольцо выходит за таблицу или содержит другой символ."
+        ],
+        "explanation": "Для каждого запроса начните с одной центральной клетки. Пробуйте добавить следующее кольцо на расстоянии `k + 1`: оно должно помещаться в таблицу, и все клетки на четырёх его сторонах должны совпадать с центральным символом. Увеличивайте, пока получается; ответ — `2k + 1`. Таблица не больше 100 на 100, запросов мало, поэтому прямая проверка быстрая. Не забудьте вывести `M N Q` перед ответами каждого теста."
+      },
+      "id": {
+        "hints": [
+          "Persegi yang berpusat di sebuah sel tumbuh satu cincin demi satu cincin: sisi 1, lalu 3, lalu 5.",
+          "Berhenti tumbuh begitu cincin berikutnya keluar dari petak atau memuat karakter lain."
+        ],
+        "explanation": "Untuk setiap pertanyaan, mulai dari satu sel pusat. Coba tambahkan cincin berikutnya pada jarak `k + 1`: cincin itu harus tetap di dalam petak, dan setiap sel di keempat sisinya harus sama dengan karakter pusat. Terus perbesar selama bisa; jawabannya `2k + 1`. Petaknya paling besar 100 kali 100 dan pertanyaannya sedikit, jadi pemeriksaan langsung ini cepat. Ingat untuk mencetak `M N Q` sebelum jawaban setiap kasus uji."
       }
     }
   },
@@ -4448,6 +5099,18 @@
       "zh": {
         "hints": [],
         "explanation": "把每個大寫字母對應到它的鍵盤數字（用像 `\"22233344455566677778889999\"` 這樣的查表字串，以 `letter - 'A'` 為索引即可），連字號和數字保持不變。轉換時計算字母和連字號的數量，然後輸出號碼和這兩個數量。"
+      },
+      "vi": {
+        "hints": [],
+        "explanation": "Ánh xạ mỗi chữ cái in hoa sang chữ số trên bàn phím (một xâu tra cứu như `\"22233344455566677778889999\"` với chỉ số `letter - 'A'` là được) và giữ nguyên dấu gạch nối cùng các chữ số. Trong khi chuyển đổi, đếm số chữ cái và số dấu gạch nối, rồi in số điện thoại và cả hai số đếm."
+      },
+      "ru": {
+        "hints": [],
+        "explanation": "Сопоставьте каждой заглавной букве цифру на клавиатуре телефона (хватит строки вроде `\"22233344455566677778889999\"` с индексом `letter - 'A'`), дефисы и цифры оставьте без изменений. По ходу дела считайте буквы и дефисы, затем выведите номер и оба количества."
+      },
+      "id": {
+        "hints": [],
+        "explanation": "Petakan setiap huruf kapital ke digit papan tombolnya (string pencarian seperti `\"22233344455566677778889999\"` dengan indeks `letter - 'A'` bisa dipakai) dan biarkan tanda hubung serta digit tidak berubah. Sambil mengubah, hitung huruf dan tanda hubungnya, lalu cetak nomornya dan kedua hitungan."
       }
     }
   },
@@ -4470,6 +5133,27 @@
           "第一次的數字和是第 1 步。在值大於 9 時一直取數字和，並計算步數；只有最後剛好得到 9 時，這個數才是 9 的倍數。"
         ],
         "explanation": "把這個數當成字串讀入，並把它的各位數字加起來；這是第 1 步。當和多於一位數時，再取一次數字和並加一步。如果最後的個位數是 9，這個數就是 9 的倍數，步數就是它的 9-degree；否則它不是 9 的倍數。照讀入時的原樣輸出這個數。"
+      },
+      "vi": {
+        "hints": [
+          "Số có tới 1000 chữ số, nên hãy giữ nó dưới dạng xâu và cộng các chữ số lại.",
+          "Tổng chữ số đầu tiên là bước 1. Tiếp tục lấy tổng chữ số khi giá trị còn lớn hơn 9 và đếm số bước; số đó là bội của 9 chỉ khi bạn kết thúc đúng ở 9."
+        ],
+        "explanation": "Đọc số dưới dạng xâu và cộng các chữ số; đó là bước 1. Khi tổng còn nhiều hơn một chữ số, lại lấy tổng chữ số của nó và thêm một bước. Nếu chữ số cuối cùng là 9 thì số đó là bội của 9 và số bước là bậc-9 của nó; nếu không thì nó không phải bội của 9. In số đúng như khi đọc vào."
+      },
+      "ru": {
+        "hints": [
+          "В числе до 1000 цифр, поэтому храните его как строку и складывайте цифры.",
+          "Первая сумма цифр — шаг 1. Продолжайте брать суммы цифр, пока значение больше 9, и считайте шаги; число кратно 9, только если в конце получилось ровно 9."
+        ],
+        "explanation": "Прочитайте число как строку и сложите цифры — это шаг 1. Пока в сумме больше одной цифры, снова берите сумму её цифр и прибавляйте шаг. Если последняя цифра 9, число кратно 9, а количество шагов — его 9-степень; иначе оно не кратно 9. Выводите число ровно в том виде, в каком прочитали."
+      },
+      "id": {
+        "hints": [
+          "Bilangannya memiliki hingga 1000 digit, jadi simpan sebagai string dan jumlahkan digitnya.",
+          "Jumlah digit pertama adalah langkah 1. Terus ambil jumlah digit selama nilainya lebih besar dari 9 dan hitung langkahnya; bilangan itu kelipatan 9 hanya jika kamu berakhir tepat di 9."
+        ],
+        "explanation": "Baca bilangan sebagai string dan jumlahkan digitnya; itu langkah 1. Selama jumlahnya memiliki lebih dari satu digit, ambil jumlah digitnya lagi dan tambah satu langkah. Jika digit terakhirnya 9, bilangan itu kelipatan 9 dan jumlah langkahnya adalah derajat-9-nya; jika tidak, bukan kelipatan 9. Cetak bilangan persis seperti yang dibaca."
       }
     }
   },
@@ -4492,6 +5176,27 @@
           "從左到右走過各位數字，保留 (remainder * 10 + digit) % 11。"
         ],
         "explanation": "把每個數當成字串讀入，遇到 `0` 這一行就停止。逐位計算除以 11 的餘數：`rest = (rest * 10 + digit) % 11`。照讀入時的原樣輸出這個數，餘數為 0 時後面接 ` is a multiple of 11.`，否則接 ` is not a multiple of 11.`。"
+      },
+      "vi": {
+        "hints": [
+          "Một số 1000 chữ số không vừa trong kiểu số nguyên nào, nhưng bạn chỉ cần số dư của nó.",
+          "Duyệt các chữ số từ trái sang phải và giữ (số dư * 10 + chữ số) % 11."
+        ],
+        "explanation": "Đọc mỗi số dưới dạng xâu và dừng ở dòng `0`. Tính số dư theo modulo 11 từng chữ số: `rest = (rest * 10 + digit) % 11`. In số đúng như khi đọc vào, theo sau là ` is a multiple of 11.` khi số dư bằng 0 và ` is not a multiple of 11.` trong trường hợp còn lại."
+      },
+      "ru": {
+        "hints": [
+          "Число из 1000 цифр не помещается ни в один целый тип, но нужен только остаток.",
+          "Идите по цифрам слева направо и храните (остаток * 10 + цифра) % 11."
+        ],
+        "explanation": "Читайте каждое число как строку и остановитесь на строке `0`. Считайте остаток по модулю 11 по цифрам: `rest = (rest * 10 + digit) % 11`. Выведите число ровно в том виде, в каком прочитали, а за ним ` is a multiple of 11.`, если остаток 0, и ` is not a multiple of 11.` иначе."
+      },
+      "id": {
+        "hints": [
+          "Bilangan 1000 digit tidak muat dalam tipe bilangan bulat mana pun, tetapi kamu hanya memerlukan sisanya.",
+          "Telusuri digit dari kiri ke kanan dan simpan (sisa * 10 + digit) % 11."
+        ],
+        "explanation": "Baca setiap bilangan sebagai string dan berhenti di baris `0`. Hitung sisa modulo 11 digit demi digit: `rest = (rest * 10 + digit) % 11`. Cetak bilangan persis seperti yang dibaca, diikuti ` is a multiple of 11.` jika sisanya 0 dan ` is not a multiple of 11.` jika tidak."
       }
     }
   },
@@ -4508,6 +5213,18 @@
       "zh": {
         "hints": [],
         "explanation": "把這個數轉成二進位（重複取 `n mod 2` 並除以 2，再把數字反轉，或使用內建的轉換），並計算 1 的個數。輸出 `The parity of B is P (mod 2).`"
+      },
+      "vi": {
+        "hints": [],
+        "explanation": "Đổi số sang nhị phân (lặp lại việc lấy `n mod 2` và chia cho 2, rồi đảo ngược các chữ số, hoặc dùng hàm chuyển đổi có sẵn) và đếm các chữ số 1. In `The parity of B is P (mod 2).`"
+      },
+      "ru": {
+        "hints": [],
+        "explanation": "Переведите число в двоичную систему (снова и снова берите `n mod 2` и делите на 2, затем переверните цифры, или используйте встроенное преобразование) и посчитайте единицы. Выведите `The parity of B is P (mod 2).`"
+      },
+      "id": {
+        "hints": [],
+        "explanation": "Ubah bilangan ke biner (berulang kali ambil `n mod 2` dan bagi 2, lalu balikkan digitnya, atau pakai konversi bawaan) dan hitung angka 1-nya. Cetak `The parity of B is P (mod 2).`"
       }
     }
   },
@@ -4530,6 +5247,27 @@
           "注意 `n = 1` 時的輸出：沒有牌被丟掉，而且這一行不能以空白結尾。"
         ],
         "explanation": "把 1 到 `n` 號牌放進佇列。當剩下不只一張牌時，把最前面的牌彈出放進丟棄列表，然後再彈出下一張最前面的牌並推到最後面。輸出以 `, ` 連接的丟棄列表。當 `n` 是 1 時列表是空的，所以第一行只有 `Discarded cards:`，結尾沒有空白。"
+      },
+      "vi": {
+        "hints": [
+          "Mô phỏng bộ bài bằng một hàng đợi: lấy ra ở đầu, đưa vào ở cuối.",
+          "Chú ý đầu ra khi `n = 1`: không lá nào bị bỏ, và dòng không được kết thúc bằng khoảng trắng."
+        ],
+        "explanation": "Đưa các lá 1 đến `n` vào một hàng đợi. Khi còn hơn một lá, lấy lá ở đầu cho vào danh sách bị bỏ, rồi lấy lá đầu tiếp theo và đưa nó xuống cuối. In danh sách bị bỏ nối bằng `, `. Khi `n` bằng 1 danh sách rỗng, nên dòng đầu chỉ là `Discarded cards:` không có khoảng trắng ở cuối."
+      },
+      "ru": {
+        "hints": [
+          "Моделируйте колоду очередью: берите спереди, кладите назад.",
+          "Следите за выводом при `n = 1`: ничего не выбрасывается, и строка не должна заканчиваться пробелом."
+        ],
+        "explanation": "Положите карты от 1 до `n` в очередь. Пока карт больше одной, достаньте переднюю в список выброшенных, затем достаньте следующую переднюю и положите в конец. Выведите список выброшенных через `, `. При `n`, равном 1, список пуст, поэтому первая строка — просто `Discarded cards:` без пробела в конце."
+      },
+      "id": {
+        "hints": [
+          "Simulasikan tumpukan kartu dengan antrean: ambil dari depan, taruh di belakang.",
+          "Perhatikan keluaran untuk `n = 1`: tidak ada yang dibuang, dan barisnya tidak boleh berakhir dengan spasi."
+        ],
+        "explanation": "Masukkan kartu 1 sampai `n` ke antrean. Selama tersisa lebih dari satu kartu, ambil kartu terdepan ke daftar buangan, lalu ambil kartu terdepan berikutnya dan taruh di belakang. Cetak daftar buangan yang digabung dengan `, `. Jika `n` bernilai 1 daftarnya kosong, jadi baris pertamanya hanya `Discarded cards:` tanpa spasi di akhir."
       }
     }
   },
@@ -4552,6 +5290,27 @@
           "明年的雄蜂 = 今年的雌蜂 + 今年的雄蜂（每隻蜂都有一個兒子）。明年的雌蜂 = 今年的雄蜂（只有雄蜂有女兒）+ 1 隻不死的雌蜂。"
         ],
         "explanation": "從第 0 年開始：一隻雌蜂，沒有雄蜂。每年每隻雌蜂和每隻雄蜂都有一個兒子，所以 `males = females + males`；每隻雄蜂有一個女兒，而不死的雌蜂一直都在，所以 `females = old males + 1`。重複 `N` 次並輸出 `males` 和 `males + females`。這些數像費氏數一樣成長，所以請使用 64 位元整數。"
+      },
+      "vi": {
+        "hints": [
+          "Giữ hai số cho mỗi năm: có bao nhiêu con cái và bao nhiêu con đực còn sống. Viết ra mỗi loại được tạo thành thế nào từ các số của năm trước.",
+          "Số con đực năm sau = số con cái năm nay + số con đực năm nay (mỗi con ong có một con trai). Số con cái năm sau = số con đực năm nay (chỉ con đực có con gái) + 1 cho con cái bất tử."
+        ],
+        "explanation": "Bắt đầu ở năm 0: một con cái, không có con đực. Mỗi năm, mọi con cái và mọi con đực đều có một con trai, nên `males = females + males`; mọi con đực có một con gái và con cái bất tử vẫn còn, nên `females = old males + 1`. Lặp lại `N` lần rồi in `males` và `males + females`. Các số tăng như số Fibonacci, nên hãy dùng số nguyên 64 bit."
+      },
+      "ru": {
+        "hints": [
+          "Храните для каждого года два числа: сколько живых самок и сколько самцов. Запишите, как каждое получается из прошлогодних.",
+          "Самцы в следующем году = самки в этом + самцы в этом (у каждой пчелы один сын). Самки в следующем году = самцы в этом (дочери только у самцов) + 1 бессмертная самка."
+        ],
+        "explanation": "Начните с года 0: одна самка, самцов нет. Каждый год у каждой самки и каждого самца по сыну, поэтому `males = females + males`; у каждого самца дочь, и бессмертная самка остаётся, поэтому `females = old males + 1`. Повторите `N` раз и выведите `males` и `males + females`. Числа растут как числа Фибоначчи, поэтому используйте 64-битные целые."
+      },
+      "id": {
+        "hints": [
+          "Simpan dua angka per tahun: berapa betina dan berapa jantan yang hidup. Tuliskan bagaimana masing-masing dihasilkan dari angka tahun lalu.",
+          "Jantan tahun depan = betina tahun ini + jantan tahun ini (setiap lebah punya satu anak jantan). Betina tahun depan = jantan tahun ini (hanya jantan yang punya anak betina) + 1 untuk betina abadi."
+        ],
+        "explanation": "Mulai dari tahun 0: satu betina, tanpa jantan. Setiap tahun, setiap betina dan setiap jantan punya satu anak jantan, jadi `males = females + males`; setiap jantan punya satu anak betina dan betina abadi tetap ada, jadi `females = old males + 1`. Ulangi `N` kali dan cetak `males` dan `males + females`. Angkanya tumbuh seperti bilangan Fibonacci, jadi pakai bilangan bulat 64 bit."
       }
     }
   },
@@ -4574,6 +5333,27 @@
           "別忘了 0，它在每種進位制下都是單一個數字 0，也別忘了測資之間的空行。"
         ],
         "explanation": "對每個查詢，在 2 到 36 的每種進位制下計算它的成本：重複取 `number % base` 作為下一位數字，並加上那個數字的成本。數字 0 的成本是 `cost[0]`。找出最小成本，並由小到大輸出所有達到它的進位制。在每筆測資之前輸出 `Case X:`，測資之間輸出一行空行，但最後一筆之後不要。"
+      },
+      "vi": {
+        "hints": [
+          "Chỉ có 35 cơ số. Cứ tính chi phí trong từng cơ số.",
+          "Đừng quên số 0, là một chữ số 0 trong mọi cơ số, và dòng trống giữa các trường hợp."
+        ],
+        "explanation": "Với mỗi truy vấn, tính chi phí của nó trong mọi cơ số từ 2 đến 36 bằng cách lặp lại việc lấy `number % base` làm chữ số tiếp theo và cộng chi phí của chữ số đó. Số 0 tốn `cost[0]`. Tìm chi phí nhỏ nhất và in mọi cơ số đạt được nó, theo thứ tự tăng dần. In `Case X:` trước mỗi trường hợp và một dòng trống giữa các trường hợp, nhưng không in sau trường hợp cuối."
+      },
+      "ru": {
+        "hints": [
+          "Оснований всего 35. Просто посчитайте стоимость в каждом.",
+          "Не забудьте про 0 — в любой системе это одна цифра 0 — и про пустую строку между случаями."
+        ],
+        "explanation": "Для каждого запроса посчитайте стоимость при всех основаниях от 2 до 36: снова и снова берите `number % base` как очередную цифру и прибавляйте её стоимость. Число 0 стоит `cost[0]`. Найдите наименьшую стоимость и выведите все основания, где она достигается, по возрастанию. Перед каждым случаем выводите `Case X:`, а между случаями, но не после последнего, пустую строку."
+      },
+      "id": {
+        "hints": [
+          "Hanya ada 35 basis. Hitung saja biayanya di setiap basis.",
+          "Jangan lupa 0, yang berupa satu digit 0 di setiap basis, dan baris kosong di antara kasus."
+        ],
+        "explanation": "Untuk setiap pertanyaan, hitung biayanya di setiap basis dari 2 sampai 36 dengan berulang kali mengambil `number % base` sebagai digit berikutnya dan menambahkan biaya digit itu. Bilangan 0 berbiaya `cost[0]`. Cari biaya terkecil dan cetak setiap basis yang mencapainya, dengan urutan menaik. Cetak `Case X:` sebelum setiap kasus dan baris kosong di antara kasus, tetapi tidak setelah yang terakhir."
       }
     }
   },
@@ -4596,6 +5376,27 @@
           "走過排序後的列表，保留每個顏色和上一個保留的樓層不同的樓層。早一點拿某一層永遠不會吃虧，因為之後的樓層反正都比較小。"
         ],
         "explanation": "依絕對值由大到小排序。從最大的樓層開始往下走過列表，每當一個樓層的正負號和上一個加入的樓層不同時就加入它。結果是 1 加上排序後列表中顏色改變的次數。這是最佳的，因為在每次顏色改變時，沒有比取新顏色的第一個樓層更好的做法。"
+      },
+      "vi": {
+        "hints": [
+          "Các tầng phải nhỏ dần khi lên cao, nên hãy sắp chúng theo kích thước từ lớn đến nhỏ. Khi đó một tòa nhà là một dãy con của danh sách này.",
+          "Duyệt danh sách đã sắp xếp và giữ mọi tầng có màu khác với tầng cuối cùng đã giữ. Lấy một tầng sớm không bao giờ có hại, vì mọi tầng sau đều nhỏ hơn."
+        ],
+        "explanation": "Sắp xếp theo giá trị tuyệt đối giảm dần. Bắt đầu từ tầng lớn nhất và đi dọc danh sách, thêm một tầng mỗi khi dấu của nó khác với tầng vừa thêm. Kết quả là 1 cộng với số lần đổi màu trong danh sách đã sắp xếp. Cách này tối ưu vì ở mỗi lần đổi màu, không thể làm tốt hơn việc lấy tầng đầu tiên của màu mới."
+      },
+      "ru": {
+        "hints": [
+          "Этажи кверху должны уменьшаться, поэтому отсортируйте их по размеру от большего к меньшему. Тогда здание — подпоследовательность этого списка.",
+          "Идите по отсортированному списку и берите каждый этаж, цвет которого отличается от последнего взятого. Взять этаж раньше никогда не вредно: все следующие всё равно меньше."
+        ],
+        "explanation": "Отсортируйте по модулю по убыванию. Начните с самого большого этажа и идите по списку, добавляя этаж каждый раз, когда его знак отличается от последнего добавленного. Результат — 1 плюс количество смен цвета в отсортированном списке. Это оптимально, потому что при каждой смене цвета нельзя сделать лучше, чем взять первый этаж нового цвета."
+      },
+      "id": {
+        "hints": [
+          "Lantai harus mengecil ke atas, jadi urutkan menurut ukuran dari terbesar ke terkecil. Sebuah gedung lalu merupakan subsekuens dari daftar ini.",
+          "Telusuri daftar terurut dan simpan setiap lantai yang warnanya berbeda dari lantai terakhir yang disimpan. Mengambil lantai lebih awal tidak pernah merugikan, karena semua lantai berikutnya memang lebih kecil."
+        ],
+        "explanation": "Urutkan menurut nilai mutlak secara menurun. Mulai dari lantai terbesar dan telusuri daftarnya, tambahkan lantai setiap kali tandanya berbeda dari lantai terakhir yang ditambahkan. Hasilnya adalah 1 ditambah jumlah pergantian warna dalam daftar terurut. Ini optimal karena pada setiap pergantian warna tidak ada yang lebih baik daripada mengambil lantai pertama dari warna baru."
       }
     }
   },
@@ -4618,6 +5419,27 @@
           "在這個公式中，`a` 和 `c` 是已知的，`b` 是它們之間缺少的底層磚，所以 `b = (top - a - c) / 2`。一旦底層填滿了，其他每一列都只是加法。"
         ],
         "explanation": "第 7 列的一塊磚放在第 8 列的兩塊磚上，而它們又放在第 9 列的三塊磚上，所以對三塊相鄰的底層磚，它等於 `a + 2b + c`。第 7 列給定的磚和已知的磚 `a`、`c` 對齊，因此可以得到每塊缺少的底層磚 `b = (top - a - c) / 2`。有了完整的底層後，把上面每一列算成相鄰兩塊的和，並輸出全部九列。"
+      },
+      "vi": {
+        "hints": [
+          "Viết một viên gạch của hàng 7 theo hàng dưới cùng: nó bằng `a + 2b + c`, trong đó `a`, `b`, `c` là ba viên kề nhau của hàng 9.",
+          "Trong công thức đó `a` và `c` đã biết và `b` là viên còn thiếu ở hàng dưới cùng giữa chúng, nên `b = (top - a - c) / 2`. Khi hàng dưới cùng đã đủ, mọi hàng khác chỉ là các tổng."
+        ],
+        "explanation": "Một viên của hàng 7 nằm trên hai viên của hàng 8, và hai viên này nằm trên ba viên của hàng 9, nên nó bằng `a + 2b + c` với ba viên kề nhau ở hàng dưới cùng. Các viên đã cho của hàng 7 khớp với các viên đã biết `a` và `c`, từ đó mỗi viên còn thiếu ở hàng dưới cùng là `b = (top - a - c) / 2`. Khi có đủ hàng dưới cùng, tính mỗi hàng phía trên bằng tổng các cặp kề nhau và in cả chín hàng."
+      },
+      "ru": {
+        "hints": [
+          "Выразите кирпич ряда 7 через нижний ряд: он равен `a + 2b + c`, где `a`, `b`, `c` — три соседних кирпича ряда 9.",
+          "В этой формуле `a` и `c` известны, а `b` — недостающий нижний кирпич между ними, поэтому `b = (top - a - c) / 2`. Когда нижний ряд заполнен, остальные ряды — просто суммы."
+        ],
+        "explanation": "Кирпич ряда 7 стоит на двух кирпичах ряда 8, а те — на трёх кирпичах ряда 9, поэтому он равен `a + 2b + c` для трёх соседних нижних кирпичей. Данные кирпичи ряда 7 стоят как раз над известными `a` и `c`, и каждый недостающий нижний кирпич — это `b = (top - a - c) / 2`. По полному нижнему ряду вычислите каждый ряд выше как суммы соседних пар и выведите все девять рядов."
+      },
+      "id": {
+        "hints": [
+          "Tulis sebuah bata baris 7 dalam bentuk baris terbawah: nilainya `a + 2b + c`, dengan `a`, `b`, `c` tiga bata bersebelahan di baris 9.",
+          "Dalam rumus itu `a` dan `c` diketahui dan `b` adalah bata bawah yang hilang di antaranya, jadi `b = (top - a - c) / 2`. Setelah baris terbawah penuh, semua baris lain hanyalah penjumlahan."
+        ],
+        "explanation": "Sebuah bata baris 7 berada di atas dua bata baris 8, yang berada di atas tiga bata baris 9, jadi nilainya `a + 2b + c` untuk tiga bata bawah yang bersebelahan. Bata baris 7 yang diberikan sejajar dengan bata `a` dan `c` yang diketahui, sehingga setiap bata bawah yang hilang adalah `b = (top - a - c) / 2`. Dengan baris terbawah yang lengkap, hitung setiap baris di atasnya sebagai jumlah pasangan bersebelahan dan cetak kesembilan baris."
       }
     }
   },
@@ -4640,6 +5462,27 @@
           "左邊的房子淨需要總共 `a1 + ... + ai`。正好那麼多瓶必須越過邊界，往其中一個方向，而每越過一次成本是 1。"
         ],
         "explanation": "前 `i` 個值的和，就是左邊部分仍然需要或多出來的量，而在房子 `i` 之後的邊界上，恰好有它的絕對值那麼多瓶必須越過。搬得比這更多只會增加工作量。所以保留一個累計和，並在每間房子把它的絕對值加到答案中。請使用 64 位元整數。"
+      },
+      "vi": {
+        "hints": [
+          "Xét ranh giới giữa nhà `i` và nhà `i + 1`. Có bao nhiêu chai phải đi qua đó, dù bạn tổ chức việc mua bán thế nào?",
+          "Các nhà bên trái cần tổng ròng là `a1 + ... + ai`. Đúng chừng ấy chai phải đi qua ranh giới, theo chiều này hoặc chiều kia, và mỗi lần đi qua tốn 1."
+        ],
+        "explanation": "Tổng của `i` giá trị đầu là lượng mà phần bên trái còn thiếu hoặc còn thừa, và số chai phải đi qua ranh giới sau nhà `i` đúng bằng giá trị tuyệt đối của nó. Chuyển nhiều hơn chỉ tốn thêm công. Vậy hãy giữ một tổng chạy và cộng giá trị tuyệt đối của nó vào đáp án tại mỗi nhà. Dùng số nguyên 64 bit."
+      },
+      "ru": {
+        "hints": [
+          "Посмотрите на границу между домом `i` и домом `i + 1`. Сколько бутылок обязательно пересечёт её, как бы вы ни устроили торговлю?",
+          "Домам слева в сумме нужно `a1 + ... + ai`. Столько бутылок должно пересечь границу в ту или другую сторону, и каждое пересечение стоит 1."
+        ],
+        "explanation": "Сумма первых `i` значений — это то, чего левой части ещё не хватает или что у неё лишнее, и через границу после дома `i` должно пройти ровно столько бутылок, каков её модуль. Переносить больше — только лишняя работа. Поэтому ведите текущую сумму и у каждого дома прибавляйте её модуль к ответу. Используйте 64-битное целое."
+      },
+      "id": {
+        "hints": [
+          "Lihat batas antara rumah `i` dan rumah `i + 1`. Berapa botol yang harus melewatinya, bagaimanapun kamu mengatur perdagangannya?",
+          "Rumah-rumah di kiri memerlukan total bersih `a1 + ... + ai`. Sebanyak itulah botol yang harus melewati batas, ke satu arah atau arah lain, dan setiap lintasan berbiaya 1."
+        ],
+        "explanation": "Jumlah `i` nilai pertama adalah yang masih dibutuhkan atau berlebih di bagian kiri, dan botol yang harus melewati batas setelah rumah `i` tepat sebanyak nilai mutlaknya. Memindahkan lebih dari itu hanya menambah kerja. Jadi simpan jumlah berjalan dan tambahkan nilai mutlaknya ke jawaban di setiap rumah. Pakai bilangan bulat 64 bit."
       }
     }
   },
@@ -4660,6 +5503,24 @@
           "N = 100 時只有大約 5000 對 (i ≤ j)。把每個和放進集合，注意有沒有重複。但首先，要檢查 Notes 中的條件。"
         ],
         "explanation": "首先檢查第一個數至少是 1，而且數列嚴格遞增；如果不是，它就不是 B2-Sequence。然後計算每個滿足 `i ≤ j` 的和 `b[i] + b[j]`（包括一個元素和它自己），並用集合或大小為 20001 的布林陣列檢查沒有任何和出現兩次。每個答案之後輸出一行空行。"
+      },
+      "vi": {
+        "hints": [
+          "Với N = 100 chỉ có khoảng 5000 cặp (i ≤ j). Đưa mọi tổng vào một tập và xem có tổng nào lặp lại không. Nhưng trước hết, hãy kiểm tra các điều kiện trong phần Ghi chú."
+        ],
+        "explanation": "Trước hết kiểm tra số đầu tiên ít nhất là 1 và dãy tăng nghiêm ngặt; nếu không thì đó không phải dãy B2. Sau đó tính mọi tổng `b[i] + b[j]` với `i ≤ j` (kể cả một phần tử với chính nó) và kiểm tra không tổng nào xuất hiện hai lần, dùng một tập hoặc mảng boolean kích thước 20001. In một dòng trống sau mỗi đáp án."
+      },
+      "ru": {
+        "hints": [
+          "При N = 100 пар (i ≤ j) всего около 5000. Кладите каждую сумму в множество и следите за повторами. Но сначала проверьте условия из примечаний."
+        ],
+        "explanation": "Сначала проверьте, что первое число не меньше 1 и что последовательность строго возрастает; если нет, это не B2-последовательность. Затем вычислите все суммы `b[i] + b[j]` при `i ≤ j` (включая элемент с самим собой) и убедитесь, что ни одна не встретилась дважды, — с помощью множества или логического массива размера 20001. После каждого ответа выводите пустую строку."
+      },
+      "id": {
+        "hints": [
+          "Hanya ada sekitar 5000 pasangan (i ≤ j) untuk N = 100. Masukkan setiap jumlah ke himpunan dan perhatikan apakah ada yang berulang. Tetapi pertama, periksa syarat-syarat di bagian Catatan."
+        ],
+        "explanation": "Pertama periksa bahwa bilangan pertama sedikitnya 1 dan barisannya benar-benar menaik; jika tidak, itu bukan barisan B2. Lalu hitung setiap jumlah `b[i] + b[j]` dengan `i ≤ j` (termasuk elemen dengan dirinya sendiri) dan periksa bahwa tidak ada jumlah yang muncul dua kali, dengan himpunan atau larik boolean berukuran 20001. Cetak baris kosong setelah setiap jawaban."
       }
     }
   },
@@ -4682,6 +5543,27 @@
           "對一位學弟妹來說，最好的學長姐就是到目前為止看過的最高分。掃描時保留這個最大值，並用第一對來初始化答案，因為答案可能是負的。"
         ],
         "explanation": "掃描列表一次，記住到目前為止的最高分。對第一位之後的每位學生，用 `highest - score` 更新答案，再更新最高分。用第一對來初始化答案，或用一個非常小的數，這樣全部為負的情況也能正確處理。"
+      },
+      "vi": {
+        "hints": [
+          "Kiểm tra mọi cặp là `O(n²)`, quá chậm với 100000 sinh viên. Thay vào đó hãy cố định sinh viên khóa dưới: sinh viên khóa trên nào cho hiệu tốt nhất?",
+          "Sinh viên khóa trên tốt nhất cho một sinh viên khóa dưới là điểm cao nhất đã thấy đến lúc này. Giữ giá trị lớn nhất đó trong khi duyệt, và khởi tạo đáp án bằng cặp đầu tiên, vì nó có thể âm."
+        ],
+        "explanation": "Duyệt danh sách một lần, ghi nhớ điểm cao nhất đến lúc này. Với mỗi sinh viên sau người đầu tiên, cập nhật đáp án bằng `highest - score`, rồi cập nhật điểm cao nhất. Khởi tạo đáp án từ cặp đầu tiên, hoặc bằng một số rất nhỏ, để các trường hợp toàn hiệu âm vẫn đúng."
+      },
+      "ru": {
+        "hints": [
+          "Проверка всех пар — `O(n²)`, слишком медленно для 100000 студентов. Лучше зафиксируйте младшего: какой старший даёт лучшую разность?",
+          "Лучший старший для данного младшего — это наибольший балл из уже встреченных. Храните этот максимум по ходу просмотра, а ответ начните с первой пары, ведь он может быть отрицательным."
+        ],
+        "explanation": "Пройдите по списку один раз, запоминая наибольший балл. Для каждого студента после первого обновите ответ значением `highest - score`, затем обновите максимум. Начальное значение ответа возьмите из первой пары или очень маленькое, чтобы случаи, где все разности отрицательные, тоже работали."
+      },
+      "id": {
+        "hints": [
+          "Memeriksa semua pasangan adalah `O(n²)`, terlalu lambat untuk 100000 mahasiswa. Sebagai gantinya tetapkan juniornya: senior mana yang memberikan selisih terbaik?",
+          "Senior terbaik untuk seorang junior adalah nilai tertinggi yang terlihat sejauh ini. Simpan maksimum itu sambil menelusuri, dan mulai jawabannya dari pasangan pertama, karena bisa negatif."
+        ],
+        "explanation": "Telusuri daftar satu kali sambil mengingat nilai tertinggi sejauh ini. Untuk setiap mahasiswa setelah yang pertama, perbarui jawaban dengan `highest - score`, lalu perbarui nilai tertinggi. Isi awal jawaban dari pasangan pertama, atau dengan bilangan yang sangat kecil, agar kasus yang semuanya negatif tetap benar."
       }
     }
   },
@@ -4704,6 +5586,27 @@
           "每喝 2 瓶就能再換到一瓶。"
         ],
         "explanation": "不借瓶的話，只要可以就用 3 個空瓶換 1 瓶滿的。當你最後剩下 2 個空瓶時，借瓶就有幫助：借 1 個，換 3 個，喝掉，再把最後一個空瓶還回去。兩者合起來是 `N + N / 2`（整數除法）。你也可以模擬：只要至少有 3 個空瓶就換；如果剩下 2 個，再多加一瓶。"
+      },
+      "vi": {
+        "hints": [
+          "Thử bằng tay với N nhỏ: 1, 2, 3, 4. Mượn một vỏ chai giúp được bao nhiêu?",
+          "Cứ 2 chai bạn uống có thể biến thành thêm một chai."
+        ],
+        "explanation": "Nếu không mượn, đổi 3 vỏ lấy 1 chai đầy khi còn có thể. Mượn có ích khi cuối cùng bạn còn 2 vỏ: mượn 1, đổi 3, uống, rồi trả lại vỏ cuối. Gộp lại cả hai cho `N + N / 2` (chia nguyên). Bạn cũng có thể mô phỏng: khi còn ít nhất 3 vỏ thì đổi; nếu còn lại 2 thì cộng thêm một chai."
+      },
+      "ru": {
+        "hints": [
+          "Посчитайте вручную для небольших N: 1, 2, 3, 4. Насколько помогает одолжить одну бутылку?",
+          "Каждые 2 выпитые бутылки можно превратить в ещё одну."
+        ],
+        "explanation": "Не одалживая, меняйте 3 пустые на 1 полную, пока можете. Одалживать полезно, когда в конце осталось 2 пустые: возьмите 1, обменяйте 3, выпейте и верните последнюю пустую. Всё вместе даёт `N + N / 2` (целочисленное деление). Можно и промоделировать: пока пустых не меньше 3, обменивайте; если осталось 2, прибавьте ещё одну бутылку."
+      },
+      "id": {
+        "hints": [
+          "Coba N kecil secara manual: 1, 2, 3, 4. Seberapa membantu meminjam satu botol?",
+          "Setiap 2 botol yang kamu minum bisa diubah menjadi satu botol lagi."
+        ],
+        "explanation": "Tanpa meminjam, tukar 3 botol kosong dengan 1 botol penuh selama bisa. Meminjam membantu jika kamu berakhir dengan 2 botol kosong: pinjam 1, tukar 3, minum, dan kembalikan botol kosong terakhir. Keduanya bersama-sama memberikan `N + N / 2` (pembagian bulat). Kamu juga bisa menyimulasikannya: selama punya sedikitnya 3 botol kosong, tukarkan; jika tersisa 2, tambahkan satu botol lagi."
       }
     }
   },
@@ -4720,6 +5623,18 @@
       "zh": {
         "hints": [],
         "explanation": "每組長度是 `len(s) / G`。把字串切成連續的、長度為此的片段，把每個片段反轉，再接回去。"
+      },
+      "vi": {
+        "hints": [],
+        "explanation": "Mỗi nhóm có độ dài `len(s) / G`. Cắt xâu thành các đoạn liên tiếp có độ dài đó, đảo ngược từng đoạn rồi nối chúng lại."
+      },
+      "ru": {
+        "hints": [],
+        "explanation": "Длина каждой группы — `len(s) / G`. Разрежьте строку на последовательные части такой длины, переверните каждую и соедините обратно."
+      },
+      "id": {
+        "hints": [],
+        "explanation": "Setiap kelompok panjangnya `len(s) / G`. Potong string menjadi bagian-bagian berurutan sepanjang itu, balikkan setiap bagian, lalu sambungkan kembali."
       }
     }
   },
