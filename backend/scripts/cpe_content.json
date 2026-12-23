@@ -3128,7 +3128,10 @@
     "sample_input": "10\n100\n500\n0\n",
     "sample_output": "67\n13015\n442011\n",
     "translations": {
-      "zh": "計算 `G`，也就是所有數對 `1 ≤ i < j ≤ N` 的 `gcd(i, j)` 總和。\n\n## 輸入\n\n最多 100 行，每行一個 `N`（`1 < N < 501`）。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對每個 `N`，輸出 `G`。"
+      "zh": "計算 `G`，也就是所有數對 `1 ≤ i < j ≤ N` 的 `gcd(i, j)` 總和。\n\n## 輸入\n\n最多 100 行，每行一個 `N`（`1 < N < 501`）。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對每個 `N`，輸出 `G`。",
+      "vi": "Tính `G`, tổng của `gcd(i, j)` trên mọi cặp `1 ≤ i < j ≤ N`.\n\n## Đầu vào\n\nNhiều nhất 100 dòng, mỗi dòng một số `N` (`1 < N < 501`). Dòng chứa `0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi `N`, in `G`.",
+      "ru": "Вычислите `G` — сумму `gcd(i, j)` по всем парам `1 ≤ i < j ≤ N`.\n\n## Ввод\n\nНе больше 100 строк, в каждой `N` (`1 < N < 501`). Строка с `0` завершает ввод.\n\n## Вывод\n\nДля каждого `N` выведите `G`.",
+      "id": "Hitunglah `G`, yaitu jumlah `gcd(i, j)` untuk semua pasangan `1 ≤ i < j ≤ N`.\n\n## Masukan\n\nPaling banyak 100 baris, masing-masing berisi `N` (`1 < N < 501`). Baris berisi `0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap `N`, cetak `G`."
     }
   },
   "11455": {
@@ -3140,7 +3143,10 @@
     "sample_input": "4\n10 8 7 6\n9 1 9 1\n29 29 29 29\n5 12 30 7\n",
     "sample_output": "quadrangle\nrectangle\nsquare\nbanana\n",
     "translations": {
-      "zh": "給定四個邊長，判斷它們能否組成正方形；如果不能，能否組成長方形；如果還是不能，能否組成四邊形。\n\n## 輸入\n\n第一行是測資筆數。接下來每行四個小於 2³⁰ 的正整數。\n\n## 輸出\n\n對每筆測資，輸出 `square`、`rectangle`、`quadrangle` 或 `banana`（以上皆非）。\n\n## 備註\n\n四邊形的面積必須為正。邊長的和超出 32 位元整數的範圍。"
+      "zh": "給定四個邊長，判斷它們能否組成正方形；如果不能，能否組成長方形；如果還是不能，能否組成四邊形。\n\n## 輸入\n\n第一行是測資筆數。接下來每行四個小於 2³⁰ 的正整數。\n\n## 輸出\n\n對每筆測資，輸出 `square`、`rectangle`、`quadrangle` 或 `banana`（以上皆非）。\n\n## 備註\n\n四邊形的面積必須為正。邊長的和超出 32 位元整數的範圍。",
+      "vi": "Cho độ dài bốn cạnh, xác định chúng có thể tạo thành hình vuông hay không; nếu không thì hình chữ nhật; nếu không nữa thì tứ giác.\n\n## Đầu vào\n\nDòng đầu là số bộ test. Mỗi dòng tiếp theo có bốn số nguyên dương nhỏ hơn 2³⁰.\n\n## Đầu ra\n\nVới mỗi trường hợp, in `square`, `rectangle`, `quadrangle` hoặc `banana` (không phải hình nào ở trên).\n\n## Ghi chú\n\nTứ giác phải có diện tích dương. Tổng các cạnh không vừa trong số nguyên 32 bit.",
+      "ru": "Даны длины четырёх сторон. Определите, можно ли сложить из них квадрат; если нет — прямоугольник; если нет — четырёхугольник.\n\n## Ввод\n\nВ первой строке количество тестов. В каждой следующей строке четыре положительных целых числа меньше 2³⁰.\n\n## Вывод\n\nДля каждого случая выведите `square`, `rectangle`, `quadrangle` или `banana` (ничего из перечисленного).\n\n## Примечания\n\nПлощадь четырёхугольника должна быть положительной. Суммы сторон не помещаются в 32-битное целое число.",
+      "id": "Diberikan empat panjang sisi, tentukan apakah sisi-sisi itu bisa membentuk persegi; jika tidak, persegi panjang; jika tidak, segi empat.\n\n## Masukan\n\nBaris pertama adalah jumlah kasus uji. Setiap baris berikutnya berisi empat bilangan bulat positif di bawah 2³⁰.\n\n## Keluaran\n\nUntuk setiap kasus, cetak `square`, `rectangle`, `quadrangle`, atau `banana` (bukan semuanya).\n\n## Catatan\n\nSegi empat harus memiliki luas positif. Jumlah sisi-sisinya tidak muat dalam bilangan bulat 32 bit."
     }
   },
   "11456": {
@@ -3151,7 +3157,10 @@
     "sample_input": "1\n3\n1\n2\n3\n",
     "sample_output": "3\n",
     "translations": {
-      "zh": "火車車廂一節一節地抵達。每節抵達的車廂可以接到火車的最前面、接到最後面，或是拒收。完成的火車必須依重量排列，最重的在最前面。求火車最長能有幾節。\n\n## 輸入\n\n第一行是測資筆數。每筆測資給出 `n`（`0 ≤ n ≤ 2000`），接著依抵達順序給出 `n` 個重量，每行一個。所有重量都是不同的非負整數。\n\n## 輸出\n\n對每筆測資，輸出最長火車的長度。"
+      "zh": "火車車廂一節一節地抵達。每節抵達的車廂可以接到火車的最前面、接到最後面，或是拒收。完成的火車必須依重量排列，最重的在最前面。求火車最長能有幾節。\n\n## 輸入\n\n第一行是測資筆數。每筆測資給出 `n`（`0 ≤ n ≤ 2000`），接著依抵達順序給出 `n` 個重量，每行一個。所有重量都是不同的非負整數。\n\n## 輸出\n\n對每筆測資，輸出最長火車的長度。",
+      "vi": "Các toa tàu đến lần lượt từng toa. Mỗi toa đến có thể được nối vào đầu tàu, nối vào cuối tàu, hoặc bị từ chối. Đoàn tàu hoàn chỉnh phải được sắp theo khối lượng, toa nặng nhất ở đầu. Tìm đoàn tàu dài nhất có thể.\n\n## Đầu vào\n\nDòng đầu là số bộ test. Mỗi trường hợp cho `n` (`0 ≤ n ≤ 2000`), rồi `n` khối lượng theo thứ tự đến, mỗi số một dòng. Mọi khối lượng là các số nguyên không âm khác nhau.\n\n## Đầu ra\n\nVới mỗi trường hợp, in độ dài của đoàn tàu dài nhất.",
+      "ru": "Вагоны прибывают по одному. Каждый прибывший вагон можно прицепить в начало поезда, в конец или не брать. Готовый поезд должен быть упорядочен по весу, самый тяжёлый вагон впереди. Найдите самый длинный возможный поезд.\n\n## Ввод\n\nВ первой строке количество тестов. В каждом случае `n` (`0 ≤ n ≤ 2000`), затем `n` весов в порядке прибытия, по одному в строке. Все веса — различные неотрицательные целые числа.\n\n## Вывод\n\nДля каждого случая выведите длину самого длинного поезда.",
+      "id": "Gerbong kereta tiba satu per satu. Setiap gerbong yang tiba bisa disambungkan di depan kereta, di belakang, atau ditolak. Kereta yang jadi harus terurut menurut berat, yang terberat di depan. Carilah kereta terpanjang yang mungkin.\n\n## Masukan\n\nBaris pertama adalah jumlah kasus uji. Setiap kasus memberikan `n` (`0 ≤ n ≤ 2000`), lalu `n` berat menurut urutan kedatangan, satu per baris. Semua berat adalah bilangan bulat tak negatif yang berbeda.\n\n## Keluaran\n\nUntuk setiap kasus, cetak panjang kereta terpanjang."
     }
   },
   "11461": {
@@ -3162,7 +3171,10 @@
     "sample_input": "1 4\n1 10\n0 0\n",
     "sample_output": "2\n3\n",
     "translations": {
-      "zh": "計算介於 `a` 與 `b` 之間（包含兩端）的完全平方數個數。\n\n## 輸入\n\n最多 201 行，每行為 `a b`（`0 < a ≤ b ≤ 100000`）。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每一行，輸出個數。"
+      "zh": "計算介於 `a` 與 `b` 之間（包含兩端）的完全平方數個數。\n\n## 輸入\n\n最多 201 行，每行為 `a b`（`0 < a ≤ b ≤ 100000`）。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每一行，輸出個數。",
+      "vi": "Đếm các số chính phương từ `a` đến `b`, tính cả hai đầu.\n\n## Đầu vào\n\nNhiều nhất 201 dòng, mỗi dòng có `a b` (`0 < a ≤ b ≤ 100000`). `0 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi dòng, in số lượng.",
+      "ru": "Посчитайте точные квадраты от `a` до `b` включительно.\n\n## Ввод\n\nНе больше 201 строки, в каждой `a b` (`0 < a ≤ b ≤ 100000`). `0 0` завершает ввод.\n\n## Вывод\n\nДля каждой строки выведите количество.",
+      "id": "Hitunglah bilangan kuadrat sempurna dari `a` sampai `b`, termasuk kedua ujungnya.\n\n## Masukan\n\nPaling banyak 201 baris, masing-masing berisi `a b` (`0 < a ≤ b ≤ 100000`). `0 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap baris, cetak banyaknya."
     }
   },
   "11472": {
@@ -3173,7 +3185,10 @@
     "sample_input": "3\n2 4\n3 7\n10 10\n",
     "sample_output": "3\n31\n1\n",
     "translations": {
-      "zh": "一個 `N` 進位的數，如果它用到了 0 到 `N - 1` 的每個數字至少一次，而且任兩個相鄰的數字都恰好相差 1，就是美麗的。不允許前導零。例如 9876543210 是一個美麗的 10 進位數。請計算最多 `M` 位數的美麗 `N` 進位數的個數。\n\n## 輸入\n\n第一行是 `T`（`T < 100`）。接下來每行為 `N M`（`2 ≤ N ≤ 10`，`0 ≤ M ≤ 100`）。\n\n## 輸出\n\n對每筆測資，輸出個數除以 `1000000007` 的餘數。"
+      "zh": "一個 `N` 進位的數，如果它用到了 0 到 `N - 1` 的每個數字至少一次，而且任兩個相鄰的數字都恰好相差 1，就是美麗的。不允許前導零。例如 9876543210 是一個美麗的 10 進位數。請計算最多 `M` 位數的美麗 `N` 進位數的個數。\n\n## 輸入\n\n第一行是 `T`（`T < 100`）。接下來每行為 `N M`（`2 ≤ N ≤ 10`，`0 ≤ M ≤ 100`）。\n\n## 輸出\n\n對每筆測資，輸出個數除以 `1000000007` 的餘數。",
+      "vi": "Một số trong hệ cơ số `N` là đẹp nếu nó dùng mọi chữ số từ 0 đến `N - 1` ít nhất một lần và hai chữ số kề nhau bất kỳ chênh nhau đúng 1. Không được có số không ở đầu. Ví dụ 9876543210 là một số đẹp trong hệ cơ số 10. Đếm các số đẹp trong hệ cơ số `N` có nhiều nhất `M` chữ số.\n\n## Đầu vào\n\nDòng đầu là `T` (`T < 100`). Mỗi dòng tiếp theo có `N M` (`2 ≤ N ≤ 10`, `0 ≤ M ≤ 100`).\n\n## Đầu ra\n\nVới mỗi trường hợp, in số lượng theo modulo `1000000007`.",
+      "ru": "Число в системе счисления с основанием `N` красивое, если в нём хотя бы по разу встречаются все цифры от 0 до `N - 1`, а любые две соседние цифры отличаются ровно на 1. Ведущие нули запрещены. Например, 9876543210 — красивое число по основанию 10. Посчитайте красивые числа по основанию `N`, в которых не больше `M` цифр.\n\n## Ввод\n\nВ первой строке `T` (`T < 100`). В каждой следующей строке `N M` (`2 ≤ N ≤ 10`, `0 ≤ M ≤ 100`).\n\n## Вывод\n\nДля каждого случая выведите количество по модулю `1000000007`.",
+      "id": "Sebuah bilangan dalam basis `N` disebut indah jika memakai setiap digit dari 0 sampai `N - 1` sedikitnya sekali dan dua digit yang bersebelahan selalu berselisih tepat 1. Nol di depan tidak diperbolehkan. Misalnya 9876543210 adalah bilangan indah dalam basis 10. Hitunglah bilangan indah dalam basis `N` yang memiliki paling banyak `M` digit.\n\n## Masukan\n\nBaris pertama adalah `T` (`T < 100`). Setiap baris berikutnya berisi `N M` (`2 ≤ N ≤ 10`, `0 ≤ M ≤ 100`).\n\n## Keluaran\n\nUntuk setiap kasus, cetak banyaknya modulo `1000000007`."
     }
   },
   "11481": {
@@ -3186,7 +3201,10 @@
     "sample_input": "1\n5 3 2\n",
     "sample_output": "Case 1: 12\n",
     "translations": {
-      "zh": "計算 `1, 2, ..., N` 的排列中，前 `M` 個位置裡恰好有 `K` 個位置放著自己編號的排列數。例如 `N = 5, M = 3, K = 2` 時，排列 `1 4 3 2 5` 符合，但 `1 2 3 4 5` 不符合。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 1000`）。接下來每行為 `N M K`，`1 ≤ N ≤ 1000`、`M ≤ N` 且 `K ≤ M`。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: `，後面接著排列數除以 `1000000007` 的餘數。\n\n## 備註\n\n前 `M` 個位置之後的位置，可以放也可以不放自己的編號。"
+      "zh": "計算 `1, 2, ..., N` 的排列中，前 `M` 個位置裡恰好有 `K` 個位置放著自己編號的排列數。例如 `N = 5, M = 3, K = 2` 時，排列 `1 4 3 2 5` 符合，但 `1 2 3 4 5` 不符合。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 1000`）。接下來每行為 `N M K`，`1 ≤ N ≤ 1000`、`M ≤ N` 且 `K ≤ M`。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: `，後面接著排列數除以 `1000000007` 的餘數。\n\n## 備註\n\n前 `M` 個位置之後的位置，可以放也可以不放自己的編號。",
+      "vi": "Đếm các hoán vị của `1, 2, ..., N` trong đó, ở `M` vị trí đầu tiên, có đúng `K` vị trí chứa chính số của vị trí đó. Ví dụ với `N = 5, M = 3, K = 2`, hoán vị `1 4 3 2 5` được tính, còn `1 2 3 4 5` thì không.\n\n## Đầu vào\n\nDòng đầu là `T` (`T ≤ 1000`). Mỗi dòng tiếp theo có `N M K` với `1 ≤ N ≤ 1000`, `M ≤ N` và `K ≤ M`.\n\n## Đầu ra\n\nVới trường hợp `k`, in `Case k: ` theo sau là số lượng theo modulo `1000000007`.\n\n## Ghi chú\n\nCác vị trí sau `M` vị trí đầu có thể chứa số của chính nó hoặc không.",
+      "ru": "Посчитайте перестановки чисел `1, 2, ..., N`, в которых среди первых `M` позиций ровно `K` содержат свой собственный номер. Например, при `N = 5, M = 3, K = 2` перестановка `1 4 3 2 5` подходит, а `1 2 3 4 5` — нет.\n\n## Ввод\n\nВ первой строке `T` (`T ≤ 1000`). В каждой следующей строке `N M K`, где `1 ≤ N ≤ 1000`, `M ≤ N` и `K ≤ M`.\n\n## Вывод\n\nДля случая `k` выведите `Case k: ` и количество по модулю `1000000007`.\n\n## Примечания\n\nПозиции после первых `M` могут содержать свой номер, а могут и не содержать.",
+      "id": "Hitunglah permutasi dari `1, 2, ..., N` yang di antara `M` posisi pertamanya tepat `K` posisi berisi nomornya sendiri. Misalnya dengan `N = 5, M = 3, K = 2`, permutasi `1 4 3 2 5` dihitung, tetapi `1 2 3 4 5` tidak.\n\n## Masukan\n\nBaris pertama adalah `T` (`T ≤ 1000`). Setiap baris berikutnya berisi `N M K` dengan `1 ≤ N ≤ 1000`, `M ≤ N`, dan `K ≤ M`.\n\n## Keluaran\n\nUntuk kasus `k`, cetak `Case k: ` diikuti banyaknya modulo `1000000007`.\n\n## Catatan\n\nPosisi setelah `M` posisi pertama boleh berisi nomornya sendiri atau tidak."
     }
   },
   "11489": {
@@ -3197,7 +3215,10 @@
     "sample_input": "3\n4\n33\n771\n",
     "sample_output": "Case 1: S\nCase 2: T\nCase 3: T\n",
     "translations": {
-      "zh": "玩家 S 和 T 從一個整數 `N` 開始輪流行動，S 先手。一次行動是拿掉一個數字，只有在剩下的數字和是 3 的倍數，或已經沒有剩下任何數字時才允許。無法行動的玩家就輸了。在雙方都完美應對的情況下，誰會贏？\n\n## 輸入\n\n第一行是 `T`（`T < 60`）。接下來每行一個 `N`，最多 1000 位數且不含 0。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: S` 或 `Case k: T`。"
+      "zh": "玩家 S 和 T 從一個整數 `N` 開始輪流行動，S 先手。一次行動是拿掉一個數字，只有在剩下的數字和是 3 的倍數，或已經沒有剩下任何數字時才允許。無法行動的玩家就輸了。在雙方都完美應對的情況下，誰會贏？\n\n## 輸入\n\n第一行是 `T`（`T < 60`）。接下來每行一個 `N`，最多 1000 位數且不含 0。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: S` 或 `Case k: T`。",
+      "vi": "Hai người chơi S và T luân phiên đi, S đi trước, bắt đầu từ số nguyên `N`. Mỗi nước đi xóa một chữ số, và chỉ hợp lệ nếu tổng các chữ số còn lại là bội của 3, hoặc không còn chữ số nào. Người không đi được thì thua. Nếu cả hai chơi tối ưu, ai thắng?\n\n## Đầu vào\n\nDòng đầu là `T` (`T < 60`). Mỗi dòng tiếp theo có `N`, tối đa 1000 chữ số và không có số 0.\n\n## Đầu ra\n\nVới trường hợp `k`, in `Case k: S` hoặc `Case k: T`.",
+      "ru": "Игроки S и T ходят по очереди, первым S, начиная с целого числа `N`. За ход удаляется одна цифра, и ход разрешён, только если сумма оставшихся цифр кратна 3 или цифр не осталось. Кто не может сделать ход, проигрывает. Кто победит при идеальной игре?\n\n## Ввод\n\nВ первой строке `T` (`T < 60`). В каждой следующей строке `N`, до 1000 цифр, без нулей.\n\n## Вывод\n\nДля случая `k` выведите `Case k: S` или `Case k: T`.",
+      "id": "Pemain S dan T bergiliran, S lebih dulu, mulai dari bilangan bulat `N`. Satu langkah menghapus satu digit, dan hanya diperbolehkan jika jumlah digit yang tersisa merupakan kelipatan 3, atau tidak ada digit yang tersisa. Pemain yang tidak bisa melangkah kalah. Jika keduanya bermain sempurna, siapa yang menang?\n\n## Masukan\n\nBaris pertama adalah `T` (`T < 60`). Setiap baris berikutnya berisi `N`, hingga 1000 digit tanpa nol.\n\n## Keluaran\n\nUntuk kasus `k`, cetak `Case k: S` atau `Case k: T`."
     }
   },
   "11495": {
@@ -3209,7 +3230,10 @@
     "sample_input": "5 1 5 3 4 2\n5 5 1 3 4 2\n5 1 2 3 4 5\n6 3 5 2 1 4 6\n5 5 4 3 2 1\n6 6 5 4 3 2 1\n0\n",
     "sample_output": "Marcelo 5\nCarlos 6\nCarlos 0\nCarlos 6\nCarlos 10\nMarcelo 15\n",
     "translations": {
-      "zh": "Marcelo 和 Carlos 在一個 `1` 到 `N` 的排列上玩遊戲，Marcelo 先手。一次行動是交換兩個順序錯誤的相鄰元素。因為數列已經排好而無法行動的玩家就輸了。求贏家以及遊戲中總共進行了幾步。這是修改過的版本，還要求步數。\n\n## 輸入\n\n有多組測資，每行一組：`N`（`2 ≤ N ≤ 10⁵`），後面接著排列。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對每組測資，輸出 `Carlos` 或 `Marcelo`、一個空白，以及步數。\n\n## 備註\n\n步數超出 32 位元整數的範圍。"
+      "zh": "Marcelo 和 Carlos 在一個 `1` 到 `N` 的排列上玩遊戲，Marcelo 先手。一次行動是交換兩個順序錯誤的相鄰元素。因為數列已經排好而無法行動的玩家就輸了。求贏家以及遊戲中總共進行了幾步。這是修改過的版本，還要求步數。\n\n## 輸入\n\n有多組測資，每行一組：`N`（`2 ≤ N ≤ 10⁵`），後面接著排列。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對每組測資，輸出 `Carlos` 或 `Marcelo`、一個空白，以及步數。\n\n## 備註\n\n步數超出 32 位元整數的範圍。",
+      "vi": "Marcelo và Carlos chơi trên một hoán vị của `1` đến `N`, Marcelo đi trước. Mỗi nước đi đổi chỗ hai phần tử kề nhau đang sai thứ tự. Người không đi được, vì dãy đã được sắp xếp, sẽ thua. Tìm người thắng và tổng số nước đi trong ván. Đây là phiên bản sửa đổi, còn hỏi thêm số nước đi.\n\n## Đầu vào\n\nNhiều bộ test, mỗi bộ một dòng: `N` (`2 ≤ N ≤ 10⁵`) theo sau là hoán vị. Dòng chứa `0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi bộ test, in `Carlos` hoặc `Marcelo`, một khoảng trắng, rồi số nước đi.\n\n## Ghi chú\n\nSố nước đi không vừa trong số nguyên 32 bit.",
+      "ru": "Марсело и Карлос играют на перестановке чисел от `1` до `N`, первым ходит Марсело. За ход меняют местами два соседних элемента, стоящих в неправильном порядке. Кто не может сделать ход, потому что последовательность отсортирована, проигрывает. Найдите победителя и общее число ходов в игре. Это изменённая версия, в которой спрашивают ещё и число ходов.\n\n## Ввод\n\nНесколько тестов, по одному в строке: `N` (`2 ≤ N ≤ 10⁵`), затем перестановка. Строка с `0` завершает ввод.\n\n## Вывод\n\nДля каждого теста выведите `Carlos` или `Marcelo`, пробел и число ходов.\n\n## Примечания\n\nЧисло ходов не помещается в 32-битное целое число.",
+      "id": "Marcelo dan Carlos bermain pada permutasi dari `1` sampai `N`, Marcelo lebih dulu. Satu langkah menukar dua elemen bersebelahan yang urutannya salah. Pemain yang tidak bisa melangkah, karena barisannya sudah terurut, kalah. Carilah pemenangnya dan jumlah seluruh langkah dalam permainan. Ini adalah versi yang diubah, yang juga menanyakan jumlah langkah.\n\n## Masukan\n\nBeberapa kasus uji, satu per baris: `N` (`2 ≤ N ≤ 10⁵`) diikuti permutasinya. Baris berisi `0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap kasus uji, cetak `Carlos` atau `Marcelo`, satu spasi, dan jumlah langkahnya.\n\n## Catatan\n\nJumlah langkah tidak muat dalam bilangan bulat 32 bit."
     }
   },
   "11498": {
@@ -3221,7 +3245,10 @@
     "sample_input": "3\n2 1\n10 10\n-10 1\n0 33\n4\n-1000 -1000\n-1000 -1000\n0 0\n-2000 -10000\n-999 -1001\n0\n",
     "sample_output": "NE\ndivisa\nNO\ndivisa\nNE\nSO\nSE\n",
     "translations": {
-      "zh": "一個分界點 `(N, M)` 用通過它的一條南北向直線和一條東西向直線，把土地分成四個國家。對每棟房子，說出它在哪個國家，或是它位在邊界線上。\n\n## 輸入\n\n有多組測資。每組開頭是 `K`（`0 < K ≤ 1000`），接著一行 `N M`（`-10⁴ < N, M < 10⁴`），然後 `K` 行 `X Y`（`-10⁴ ≤ X, Y ≤ 10⁴`）。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對每棟房子，如果它在邊界線上，輸出 `divisa`；否則輸出 `NO`（西北）、`NE`（東北）、`SE`（東南）或 `SO`（西南）。北方表示 `Y` 較大，東方表示 `X` 較大。"
+      "zh": "一個分界點 `(N, M)` 用通過它的一條南北向直線和一條東西向直線，把土地分成四個國家。對每棟房子，說出它在哪個國家，或是它位在邊界線上。\n\n## 輸入\n\n有多組測資。每組開頭是 `K`（`0 < K ≤ 1000`），接著一行 `N M`（`-10⁴ < N, M < 10⁴`），然後 `K` 行 `X Y`（`-10⁴ ≤ X, Y ≤ 10⁴`）。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對每棟房子，如果它在邊界線上，輸出 `divisa`；否則輸出 `NO`（西北）、`NE`（東北）、`SE`（東南）或 `SO`（西南）。北方表示 `Y` 較大，東方表示 `X` 較大。",
+      "vi": "Điểm phân chia `(N, M)` chia vùng đất thành bốn quốc gia bằng một đường bắc–nam và một đường đông–tây đi qua nó. Với mỗi ngôi nhà, cho biết nó thuộc quốc gia nào, hay nằm trên đường biên giới.\n\n## Đầu vào\n\nNhiều bộ test. Mỗi bộ bắt đầu bằng `K` (`0 < K ≤ 1000`), rồi dòng `N M` (`-10⁴ < N, M < 10⁴`), rồi `K` dòng `X Y` (`-10⁴ ≤ X, Y ≤ 10⁴`). Dòng chứa `0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi ngôi nhà, in `divisa` nếu nó nằm trên đường biên giới, nếu không thì in `NO` (tây bắc), `NE` (đông bắc), `SE` (đông nam) hoặc `SO` (tây nam). Phía bắc nghĩa là `Y` lớn hơn và phía đông nghĩa là `X` lớn hơn.",
+      "ru": "Точка раздела `(N, M)` делит землю на четыре страны проходящими через неё линиями север–юг и запад–восток. Для каждого дома определите, в какой он стране или что он стоит на границе.\n\n## Ввод\n\nНесколько тестов. Каждый начинается с `K` (`0 < K ≤ 1000`), затем строка `N M` (`-10⁴ < N, M < 10⁴`), затем `K` строк `X Y` (`-10⁴ ≤ X, Y ≤ 10⁴`). Строка с `0` завершает ввод.\n\n## Вывод\n\nДля каждого дома выведите `divisa`, если он на границе, иначе `NO` (северо-запад), `NE` (северо-восток), `SE` (юго-восток) или `SO` (юго-запад). Чем севернее, тем больше `Y`, чем восточнее, тем больше `X`.",
+      "id": "Titik pembagi `(N, M)` membagi wilayah menjadi empat negara dengan garis utara–selatan dan garis timur–barat yang melaluinya. Untuk setiap rumah, tentukan di negara mana rumah itu berada, atau apakah rumah itu terletak di garis perbatasan.\n\n## Masukan\n\nBeberapa kasus uji. Masing-masing diawali `K` (`0 < K ≤ 1000`), lalu baris `N M` (`-10⁴ < N, M < 10⁴`), lalu `K` baris `X Y` (`-10⁴ ≤ X, Y ≤ 10⁴`). Baris berisi `0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap rumah cetak `divisa` jika berada di garis perbatasan, selain itu `NO` (barat laut), `NE` (timur laut), `SE` (tenggara), atau `SO` (barat daya). Utara berarti `Y` lebih besar dan timur berarti `X` lebih besar."
     }
   },
   "11526": {
@@ -3233,7 +3260,10 @@
     "sample_input": "2\n5\n10\n",
     "sample_output": "10\n27\n",
     "translations": {
-      "zh": "計算 `H(n) = n/1 + n/2 + ... + n/n`，其中每個除法都是整數除法。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 1000`）。接下來每行一個 32 位元有號整數 `n`。\n\n## 輸出\n\n對每個 `n`，輸出 `H(n)`。\n\n## 備註\n\n`n` 可能是零或負數，這時總和是空的，`H(n) = 0`。答案超出 32 位元整數的範圍，而 `n` 最大可以到 2³¹ - 1。"
+      "zh": "計算 `H(n) = n/1 + n/2 + ... + n/n`，其中每個除法都是整數除法。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 1000`）。接下來每行一個 32 位元有號整數 `n`。\n\n## 輸出\n\n對每個 `n`，輸出 `H(n)`。\n\n## 備註\n\n`n` 可能是零或負數，這時總和是空的，`H(n) = 0`。答案超出 32 位元整數的範圍，而 `n` 最大可以到 2³¹ - 1。",
+      "vi": "Tính `H(n) = n/1 + n/2 + ... + n/n`, trong đó mọi phép chia đều là chia nguyên.\n\n## Đầu vào\n\nDòng đầu là `T` (`T ≤ 1000`). Mỗi dòng tiếp theo có một số nguyên có dấu 32 bit `n`.\n\n## Đầu ra\n\nVới mỗi `n`, in `H(n)`.\n\n## Ghi chú\n\n`n` có thể bằng 0 hoặc âm, khi đó tổng rỗng và `H(n) = 0`. Đáp án không vừa trong số nguyên 32 bit, và `n` có thể lên tới 2³¹ - 1.",
+      "ru": "Вычислите `H(n) = n/1 + n/2 + ... + n/n`, где все деления целочисленные.\n\n## Ввод\n\nВ первой строке `T` (`T ≤ 1000`). В каждой следующей строке 32-битное целое число со знаком `n`.\n\n## Вывод\n\nДля каждого `n` выведите `H(n)`.\n\n## Примечания\n\n`n` может быть нулём или отрицательным, тогда сумма пуста и `H(n) = 0`. Ответ не помещается в 32-битное целое число, а `n` бывает до 2³¹ - 1.",
+      "id": "Hitunglah `H(n) = n/1 + n/2 + ... + n/n`, dengan setiap pembagian berupa pembagian bulat.\n\n## Masukan\n\nBaris pertama adalah `T` (`T ≤ 1000`). Setiap baris berikutnya berisi bilangan bulat bertanda 32 bit `n`.\n\n## Keluaran\n\nUntuk setiap `n`, cetak `H(n)`.\n\n## Catatan\n\n`n` bisa nol atau negatif, dan dalam hal itu jumlahnya kosong sehingga `H(n) = 0`. Jawabannya tidak muat dalam bilangan bulat 32 bit, dan `n` bisa mencapai 2³¹ - 1."
     }
   },
   "11536": {
@@ -3244,7 +3274,10 @@
     "sample_input": "2\n20 12 4\n20 12 8\n",
     "sample_output": "Case 1: 13\nCase 2: sequence nai\n",
     "translations": {
-      "zh": "一個數列的建法是 `X1 = 1`、`X2 = 2`、`X3 = 3`，並對 `i = 4` 到 `N` 定義 `Xi = (Xi-1 + Xi-2 + Xi-3) % M + 1`。找出這個數列中包含 1 到 `K` 每個整數的最短連續片段。\n\n## 輸入\n\n第一行是 `T`（`T < 100`）。接下來每行為 `N M K`，`2 < N < 1000001`、`0 < M < 1001` 且 `1 < K < 101`。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: L`（最短長度）；如果不存在這樣的片段，輸出 `Case k: sequence nai`。"
+      "zh": "一個數列的建法是 `X1 = 1`、`X2 = 2`、`X3 = 3`，並對 `i = 4` 到 `N` 定義 `Xi = (Xi-1 + Xi-2 + Xi-3) % M + 1`。找出這個數列中包含 1 到 `K` 每個整數的最短連續片段。\n\n## 輸入\n\n第一行是 `T`（`T < 100`）。接下來每行為 `N M K`，`2 < N < 1000001`、`0 < M < 1001` 且 `1 < K < 101`。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: L`（最短長度）；如果不存在這樣的片段，輸出 `Case k: sequence nai`。",
+      "vi": "Một dãy được tạo bởi `X1 = 1`, `X2 = 2`, `X3 = 3` và `Xi = (Xi-1 + Xi-2 + Xi-3) % M + 1` với `i = 4` đến `N`. Tìm đoạn liên tiếp ngắn nhất của dãy chứa mọi số nguyên từ 1 đến `K`.\n\n## Đầu vào\n\nDòng đầu là `T` (`T < 100`). Mỗi dòng tiếp theo có `N M K` với `2 < N < 1000001`, `0 < M < 1001` và `1 < K < 101`.\n\n## Đầu ra\n\nVới trường hợp `k`, in `Case k: L` với độ dài ngắn nhất, hoặc `Case k: sequence nai` nếu không có đoạn nào như vậy.",
+      "ru": "Последовательность строится так: `X1 = 1`, `X2 = 2`, `X3 = 3` и `Xi = (Xi-1 + Xi-2 + Xi-3) % M + 1` для `i = 4` до `N`. Найдите самый короткий непрерывный отрезок последовательности, в котором есть все целые числа от 1 до `K`.\n\n## Ввод\n\nВ первой строке `T` (`T < 100`). В каждой следующей строке `N M K`, где `2 < N < 1000001`, `0 < M < 1001` и `1 < K < 101`.\n\n## Вывод\n\nДля случая `k` выведите `Case k: L` с наименьшей длиной или `Case k: sequence nai`, если такого отрезка нет.",
+      "id": "Sebuah barisan dibentuk dengan `X1 = 1`, `X2 = 2`, `X3 = 3`, dan `Xi = (Xi-1 + Xi-2 + Xi-3) % M + 1` untuk `i = 4` sampai `N`. Carilah bagian berurutan terpendek dari barisan itu yang memuat semua bilangan bulat dari 1 sampai `K`.\n\n## Masukan\n\nBaris pertama adalah `T` (`T < 100`). Setiap baris berikutnya berisi `N M K` dengan `2 < N < 1000001`, `0 < M < 1001`, dan `1 < K < 101`.\n\n## Keluaran\n\nUntuk kasus `k`, cetak `Case k: L` dengan panjang terpendek, atau `Case k: sequence nai` jika tidak ada bagian seperti itu."
     }
   },
   "11538": {
@@ -3255,7 +3288,10 @@
     "sample_input": "2 2\n100 223\n2300 1000\n0 0\n",
     "sample_output": "12\n10907100\n11514134000\n",
     "translations": {
-      "zh": "一黑一白兩個皇后放在 `M × N` 棋盤上的不同格子。請計算兩者互相攻擊的放法數，也就是在同一列、同一行或同一條斜線上。在 2 × 2 的棋盤上共有 12 種這樣的放法。\n\n## 輸入\n\n最多 5000 行，每行為 `M N`（`0 < M, N ≤ 10⁶`）。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每一行，輸出放法數。\n\n## 備註\n\n答案在 64 位元有號整數的範圍內，但超出 32 位元。"
+      "zh": "一黑一白兩個皇后放在 `M × N` 棋盤上的不同格子。請計算兩者互相攻擊的放法數，也就是在同一列、同一行或同一條斜線上。在 2 × 2 的棋盤上共有 12 種這樣的放法。\n\n## 輸入\n\n最多 5000 行，每行為 `M N`（`0 < M, N ≤ 10⁶`）。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每一行，輸出放法數。\n\n## 備註\n\n答案在 64 位元有號整數的範圍內，但超出 32 位元。",
+      "vi": "Hai quân hậu, một đen và một trắng, được đặt lên hai ô khác nhau của bàn cờ `M × N`. Đếm số cách đặt để chúng tấn công nhau, tức là cùng hàng, cùng cột hoặc cùng đường chéo. Trên bàn cờ 2 × 2 có 12 cách đặt như vậy.\n\n## Đầu vào\n\nTối đa 5000 dòng, mỗi dòng có `M N` (`0 < M, N ≤ 10⁶`). `0 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi dòng, in số lượng.\n\n## Ghi chú\n\nĐáp án vừa trong số nguyên có dấu 64 bit nhưng không vừa trong 32 bit.",
+      "ru": "Два ферзя, чёрный и белый, ставятся на разные клетки доски `M × N`. Посчитайте расстановки, в которых они бьют друг друга, то есть стоят на одной строке, в одном столбце или на одной диагонали. На доске 2 × 2 таких расстановок 12.\n\n## Ввод\n\nДо 5000 строк, в каждой `M N` (`0 < M, N ≤ 10⁶`). `0 0` завершает ввод.\n\n## Вывод\n\nДля каждой строки выведите количество.\n\n## Примечания\n\nОтвет помещается в 64-битное целое число со знаком, но не в 32-битное.",
+      "id": "Dua ratu, satu hitam dan satu putih, diletakkan di petak berbeda pada papan `M × N`. Hitunglah penempatan yang membuat keduanya saling menyerang, yaitu berada pada baris, kolom, atau diagonal yang sama. Pada papan 2 × 2 ada 12 penempatan seperti itu.\n\n## Masukan\n\nHingga 5000 baris, masing-masing berisi `M N` (`0 < M, N ≤ 10⁶`). `0 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap baris, cetak banyaknya.\n\n## Catatan\n\nJawabannya muat dalam bilangan bulat bertanda 64 bit tetapi tidak dalam 32 bit."
     }
   },
   "11541": {
@@ -3266,7 +3302,10 @@
     "sample_input": "3\nA2B4D1A2\nA12\nA1B1C1D1\n",
     "sample_output": "Case 1: AABBBBDAA\nCase 2: AAAAAAAAAAAA\nCase 3: ABCD\n",
     "translations": {
-      "zh": "在連續長度編碼（run length encoding）中，每一段連續相同的字元寫成該字元後面接著這段的長度，所以 `AABBBBDAA` 會變成 `A2B4D1A2`。請解碼這種字串。\n\n## 輸入\n\n第一行是 `T`（`T < 50`）。接下來每行一個由大寫字母和數字組成的合法編碼字串；每個字母後面都接著一個或多個數字。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: `，後面接著解碼後的字串，最多 200 個字母。\n\n## 備註\n\n次數可能不只一位數，例如 `A12`。"
+      "zh": "在連續長度編碼（run length encoding）中，每一段連續相同的字元寫成該字元後面接著這段的長度，所以 `AABBBBDAA` 會變成 `A2B4D1A2`。請解碼這種字串。\n\n## 輸入\n\n第一行是 `T`（`T < 50`）。接下來每行一個由大寫字母和數字組成的合法編碼字串；每個字母後面都接著一個或多個數字。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: `，後面接著解碼後的字串，最多 200 個字母。\n\n## 備註\n\n次數可能不只一位數，例如 `A12`。",
+      "vi": "Trong mã hóa độ dài loạt, mỗi loạt ký tự giống nhau được viết thành ký tự đó theo sau là độ dài của loạt, nên `AABBBBDAA` trở thành `A2B4D1A2`. Hãy giải mã các xâu như vậy.\n\n## Đầu vào\n\nDòng đầu là `T` (`T < 50`). Mỗi dòng tiếp theo có một xâu mã hóa hợp lệ gồm chữ cái in hoa và chữ số; sau mỗi chữ cái có một hoặc nhiều chữ số.\n\n## Đầu ra\n\nVới trường hợp `k`, in `Case k: ` theo sau là xâu đã giải mã, dài nhiều nhất 200 chữ cái.\n\n## Ghi chú\n\nSố đếm có thể có nhiều hơn một chữ số, như trong `A12`.",
+      "ru": "При кодировании длин серий каждая серия одинаковых символов записывается как символ и длина серии, поэтому `AABBBBDAA` превращается в `A2B4D1A2`. Раскодируйте такие строки.\n\n## Ввод\n\nВ первой строке `T` (`T < 50`). В каждой следующей строке корректная закодированная строка из заглавных букв и цифр; за каждой буквой идёт одна или несколько цифр.\n\n## Вывод\n\nДля случая `k` выведите `Case k: ` и раскодированную строку, в ней не больше 200 букв.\n\n## Примечания\n\nВ количестве может быть больше одной цифры, как в `A12`.",
+      "id": "Dalam penyandian panjang deret, setiap deret karakter yang sama ditulis sebagai karakter itu diikuti panjang deretnya, sehingga `AABBBBDAA` menjadi `A2B4D1A2`. Uraikan kembali string seperti itu.\n\n## Masukan\n\nBaris pertama adalah `T` (`T < 50`). Setiap baris berikutnya berisi string tersandi yang sah dari huruf kapital dan digit; setiap huruf diikuti satu digit atau lebih.\n\n## Keluaran\n\nUntuk kasus `k`, cetak `Case k: ` diikuti string hasil penguraian, yang paling panjang 200 huruf.\n\n## Catatan\n\nSebuah hitungan bisa memiliki lebih dari satu digit, seperti pada `A12`."
     }
   },
   "11584": {
@@ -3278,7 +3317,10 @@
     "sample_input": "3\nracecar\nfastcar\naaadbccb\n",
     "sample_output": "1\n7\n3\n",
     "translations": {
-      "zh": "把一個字串切成最少的連續片段，使每一段都是迴文。\n\n## 輸入\n\n第一行是 `n`。接下來每行一個由 1 到 1000 個小寫字母組成的字串。\n\n## 輸出\n\n對每個字串，輸出最少的片段數。"
+      "zh": "把一個字串切成最少的連續片段，使每一段都是迴文。\n\n## 輸入\n\n第一行是 `n`。接下來每行一個由 1 到 1000 個小寫字母組成的字串。\n\n## 輸出\n\n對每個字串，輸出最少的片段數。",
+      "vi": "Chia một xâu thành ít đoạn liên tiếp nhất sao cho mỗi đoạn đều là xâu đối xứng (palindrome).\n\n## Đầu vào\n\nDòng đầu là `n`. Mỗi dòng tiếp theo có một xâu gồm 1 đến 1000 chữ cái thường.\n\n## Đầu ra\n\nVới mỗi xâu, in số đoạn ít nhất.",
+      "ru": "Разбейте строку на наименьшее число последовательных частей так, чтобы каждая часть была палиндромом.\n\n## Ввод\n\nВ первой строке `n`. В каждой следующей строке слово из 1–1000 строчных букв.\n\n## Вывод\n\nДля каждой строки выведите наименьшее число частей.",
+      "id": "Bagilah sebuah string menjadi sesedikit mungkin bagian berurutan sehingga setiap bagian adalah palindrom.\n\n## Masukan\n\nBaris pertama adalah `n`. Setiap baris berikutnya berisi string 1 sampai 1000 huruf kecil.\n\n## Keluaran\n\nUntuk setiap string, cetak jumlah bagian minimumnya."
     }
   },
   "11624": {
@@ -3289,7 +3331,10 @@
     "sample_input": "2\n4 4\n####\n#JF#\n#..#\n#..#\n3 3\n###\n#J.\n#.F\n",
     "sample_output": "3\nIMPOSSIBLE\n",
     "translations": {
-      "zh": "Joe 被困在一個著火的迷宮裡。每分鐘 Joe 會往上、下、左或右移動一格，同時火會從每個燃燒的格子蔓延到它的四個相鄰格子。兩者都不能進入牆壁，Joe 也不能踏上正在燃燒的格子。Joe 可以從迷宮邊緣的任何一格走出迷宮而逃脫。求他最早能逃脫的時間。\n\n## 輸入\n\n第一行是測資筆數。每筆測資有 `R C`（`1 ≤ R, C ≤ 1000`），接著 `R` 行，每行 `C` 個字元：`#` 是牆，`.` 是空地，`J` 是 Joe 的起點（恰好一個），`F` 是著火的格子。\n\n## 輸出\n\n對每筆測資，輸出以分鐘為單位的最早逃脫時間，或輸出 `IMPOSSIBLE`。\n\n## 備註\n\n著火的格子可能有好幾個，也可能一個都沒有。"
+      "zh": "Joe 被困在一個著火的迷宮裡。每分鐘 Joe 會往上、下、左或右移動一格，同時火會從每個燃燒的格子蔓延到它的四個相鄰格子。兩者都不能進入牆壁，Joe 也不能踏上正在燃燒的格子。Joe 可以從迷宮邊緣的任何一格走出迷宮而逃脫。求他最早能逃脫的時間。\n\n## 輸入\n\n第一行是測資筆數。每筆測資有 `R C`（`1 ≤ R, C ≤ 1000`），接著 `R` 行，每行 `C` 個字元：`#` 是牆，`.` 是空地，`J` 是 Joe 的起點（恰好一個），`F` 是著火的格子。\n\n## 輸出\n\n對每筆測資，輸出以分鐘為單位的最早逃脫時間，或輸出 `IMPOSSIBLE`。\n\n## 備註\n\n著火的格子可能有好幾個，也可能一個都沒有。",
+      "vi": "Joe đang ở trong một mê cung có lửa. Mỗi phút Joe đi một ô lên, xuống, trái hoặc phải, đồng thời lửa lan từ mọi ô đang cháy sang bốn ô kề. Cả hai đều không vào được tường, và Joe không thể bước vào ô đang cháy. Joe thoát ra bằng cách đi ra khỏi mê cung từ một ô bất kỳ ở rìa. Tìm thời điểm sớm nhất anh có thể thoát.\n\n## Đầu vào\n\nDòng đầu là số bộ test. Mỗi trường hợp có `R C` (`1 ≤ R, C ≤ 1000`), theo sau là `R` dòng, mỗi dòng `C` ký tự: `#` là tường, `.` là ô trống, `J` là vị trí ban đầu của Joe (đúng một ô), `F` là ô đang cháy.\n\n## Đầu ra\n\nVới mỗi trường hợp, in thời điểm thoát sớm nhất tính bằng phút, hoặc `IMPOSSIBLE`.\n\n## Ghi chú\n\nCó thể có nhiều ô cháy, hoặc không có ô nào.",
+      "ru": "Джо в лабиринте, где начался пожар. Каждую минуту Джо переходит на одну клетку вверх, вниз, влево или вправо, и одновременно огонь распространяется с каждой горящей клетки на четыре соседние. Ни Джо, ни огонь не проходят сквозь стены, и Джо не может встать на горящую клетку. Чтобы спастись, нужно выйти из лабиринта с любой клетки на его краю. Найдите самое раннее время, когда Джо может выбраться.\n\n## Ввод\n\nВ первой строке количество тестов. В каждом случае `R C` (`1 ≤ R, C ≤ 1000`), затем `R` строк по `C` символов: `#` — стена, `.` — свободная клетка, `J` — начальное место Джо (ровно одно), `F` — горящая клетка.\n\n## Вывод\n\nДля каждого случая выведите самое раннее время выхода в минутах или `IMPOSSIBLE`.\n\n## Примечания\n\nГорящих клеток может быть несколько, а может не быть совсем.",
+      "id": "Joe berada di labirin yang terbakar. Setiap menit Joe bergerak satu petak ke atas, bawah, kiri, atau kanan, dan pada saat yang sama api menyebar dari setiap petak yang terbakar ke empat tetangganya. Keduanya tidak bisa menembus dinding, dan Joe tidak bisa menginjak petak yang terbakar. Joe lolos dengan keluar dari labirin lewat petak mana pun di tepinya. Carilah waktu tercepat ia bisa lolos.\n\n## Masukan\n\nBaris pertama adalah jumlah kasus uji. Setiap kasus memiliki `R C` (`1 ≤ R, C ≤ 1000`), diikuti `R` baris berisi `C` karakter: `#` dinding, `.` petak kosong, `J` posisi awal Joe (tepat satu), `F` petak yang terbakar.\n\n## Keluaran\n\nUntuk setiap kasus, cetak waktu lolos tercepat dalam menit, atau `IMPOSSIBLE`.\n\n## Catatan\n\nPetak yang terbakar bisa ada beberapa, atau tidak ada sama sekali."
     }
   },
   "11633": {
@@ -3301,7 +3346,10 @@
     "sample_input": "5\n1 1\n3 7 1 9 12\n3\n10 1\n11 13 17\n2\n2 3\n6 3\n0\n",
     "sample_output": "35 / 2\n154 / 3\n9\n",
     "translations": {
-      "zh": "一間學生餐廳以固定大小 `S` 的份量供餐，份量大小可以是任意正實數。要吃 `yi` 單位的學生會一直拿取份量直到吃飽，並把最後一份剩下的部分丟掉。令 `x` 為所有學生浪費的總量，`y` 為所有學生拿取的總份數。請選擇 `S` 使 `a·x + b·y` 最小，並另外規定任何學生都不能拿超過 3 份。\n\n## 輸入\n\n有多組測資。每組有一行 `n`（`1 ≤ n ≤ 1000`）、一行 `a b`（`1 ≤ a, b ≤ 10`），以及一行 `y1 ... yn`（`1 ≤ yi ≤ 100`）。`n = 0` 表示輸入結束。\n\n## 輸出\n\n對每組測資，以最簡分數 `p / q`（斜線前後各有一個空白）輸出最小成本；如果它是整數，只輸出 `p`。"
+      "zh": "一間學生餐廳以固定大小 `S` 的份量供餐，份量大小可以是任意正實數。要吃 `yi` 單位的學生會一直拿取份量直到吃飽，並把最後一份剩下的部分丟掉。令 `x` 為所有學生浪費的總量，`y` 為所有學生拿取的總份數。請選擇 `S` 使 `a·x + b·y` 最小，並另外規定任何學生都不能拿超過 3 份。\n\n## 輸入\n\n有多組測資。每組有一行 `n`（`1 ≤ n ≤ 1000`）、一行 `a b`（`1 ≤ a, b ≤ 10`），以及一行 `y1 ... yn`（`1 ≤ yi ≤ 100`）。`n = 0` 表示輸入結束。\n\n## 輸出\n\n對每組測資，以最簡分數 `p / q`（斜線前後各有一個空白）輸出最小成本；如果它是整數，只輸出 `p`。",
+      "vi": "Một căng tin phục vụ thức ăn theo các suất có kích thước cố định `S`, có thể là số thực dương bất kỳ. Sinh viên ăn `yi` đơn vị sẽ lấy hết suất này đến suất khác cho đến khi no và vứt bỏ phần còn lại của suất cuối. Gọi `x` là tổng lượng bị bỏ phí và `y` là tổng số suất mà tất cả sinh viên đã lấy. Chọn `S` để `a·x + b·y` nhỏ nhất, với quy tắc thêm là không sinh viên nào được lấy quá 3 suất.\n\n## Đầu vào\n\nNhiều bộ test. Mỗi bộ có một dòng chứa `n` (`1 ≤ n ≤ 1000`), một dòng `a b` (`1 ≤ a, b ≤ 10`) và một dòng chứa `y1 ... yn` (`1 ≤ yi ≤ 100`). `n = 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi bộ test, in chi phí nhỏ nhất dưới dạng phân số tối giản `p / q` (có khoảng trắng quanh dấu gạch chéo), hoặc chỉ `p` nếu đó là số nguyên.",
+      "ru": "Столовая выдаёт еду порциями одного размера `S`, который может быть любым положительным вещественным числом. Студент, которому нужно `yi` единиц еды, берёт порции, пока не наестся, и выбрасывает остаток последней. Пусть `x` — общее количество выброшенного, а `y` — общее число порций, взятых всеми студентами. Выберите `S` так, чтобы `a·x + b·y` было наименьшим, при дополнительном условии: ни один студент не может взять больше 3 порций.\n\n## Ввод\n\nНесколько тестов. В каждом строка с `n` (`1 ≤ n ≤ 1000`), строка `a b` (`1 ≤ a, b ≤ 10`) и строка с `y1 ... yn` (`1 ≤ yi ≤ 100`). `n = 0` завершает ввод.\n\n## Вывод\n\nДля каждого теста выведите наименьшую стоимость в виде несократимой дроби `p / q` (с пробелами вокруг косой черты) или просто `p`, если это целое число.",
+      "id": "Sebuah kantin menyajikan makanan dalam porsi berukuran tetap `S`, yang boleh berupa bilangan real positif apa pun. Mahasiswa yang makan `yi` satuan terus mengambil porsi sampai kenyang dan membuang sisa porsi terakhirnya. Misalkan `x` jumlah seluruh makanan yang terbuang dan `y` jumlah seluruh porsi yang diambil semua mahasiswa. Pilih `S` agar `a·x + b·y` sekecil mungkin, dengan aturan tambahan bahwa tidak ada mahasiswa yang boleh mengambil lebih dari 3 porsi.\n\n## Masukan\n\nBeberapa kasus uji. Masing-masing memiliki baris berisi `n` (`1 ≤ n ≤ 1000`), baris `a b` (`1 ≤ a, b ≤ 10`), dan baris berisi `y1 ... yn` (`1 ≤ yi ≤ 100`). `n = 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap kasus uji, cetak biaya minimum sebagai pecahan paling sederhana `p / q` (dengan spasi di kedua sisi garis miring), atau cukup `p` jika bilangan bulat."
     }
   },
   "11636": {
@@ -3313,7 +3361,10 @@
     "sample_input": "2\n10\n-1\n",
     "sample_output": "Case 1: 1\nCase 2: 4\n",
     "translations": {
-      "zh": "一個程式一開始只有一行，會印出 `Hello World!`。一次貼上可以複製現有的任意多行並貼上，所以行數最多變成兩倍。行永遠不會被刪除。求得到恰好 `N` 行的程式所需的最少貼上次數。\n\n## 輸入\n\n最多 2000 行，每行一個 `N`（`0 < N < 10001`）。負數表示輸入結束。\n\n## 輸出\n\n對第 `X` 筆測資，輸出 `Case X: Y`。"
+      "zh": "一個程式一開始只有一行，會印出 `Hello World!`。一次貼上可以複製現有的任意多行並貼上，所以行數最多變成兩倍。行永遠不會被刪除。求得到恰好 `N` 行的程式所需的最少貼上次數。\n\n## 輸入\n\n最多 2000 行，每行一個 `N`（`0 < N < 10001`）。負數表示輸入結束。\n\n## 輸出\n\n對第 `X` 筆測資，輸出 `Case X: Y`。",
+      "vi": "Một chương trình bắt đầu với một dòng in ra `Hello World!`. Trong một lần dán, bạn có thể sao chép bao nhiêu dòng hiện có tùy ý rồi dán chúng, nên số dòng nhiều nhất là tăng gấp đôi. Các dòng không bao giờ bị xóa. Tìm số lần dán ít nhất để có chương trình đúng `N` dòng.\n\n## Đầu vào\n\nTối đa 2000 dòng, mỗi dòng có `N` (`0 < N < 10001`). Số âm kết thúc đầu vào.\n\n## Đầu ra\n\nVới trường hợp `X`, in `Case X: Y`.",
+      "ru": "Сначала в программе одна строка, которая печатает `Hello World!`. За одну вставку можно скопировать любое количество имеющихся строк и вставить их, поэтому число строк увеличивается не больше чем вдвое. Строки никогда не удаляют. Найдите наименьшее число вставок, чтобы получить программу ровно из `N` строк.\n\n## Ввод\n\nДо 2000 строк, в каждой `N` (`0 < N < 10001`). Отрицательное число завершает ввод.\n\n## Вывод\n\nДля случая `X` выведите `Case X: Y`.",
+      "id": "Sebuah program dimulai dengan satu baris yang mencetak `Hello World!`. Dalam sekali tempel kamu bisa menyalin berapa pun baris yang ada lalu menempelkannya, jadi jumlah baris paling banyak menjadi dua kali lipat. Baris tidak pernah dihapus. Carilah jumlah tempel paling sedikit untuk mendapatkan program dengan tepat `N` baris.\n\n## Masukan\n\nHingga 2000 baris, masing-masing berisi `N` (`0 < N < 10001`). Bilangan negatif mengakhiri masukan.\n\n## Keluaran\n\nUntuk kasus `X`, cetak `Case X: Y`."
     }
   },
   "11639": {
@@ -3324,7 +3375,10 @@
     "sample_input": "2\n10 10 20 20\n15 15 25 25\n10 10 20 20\n20 20 30 30\n",
     "sample_output": "Night 1: 25 150 9825\nNight 2: 0 200 9800\n",
     "translations": {
-      "zh": "一塊 100 × 100 的場地，角落是 `(0, 0)` 和 `(100, 100)`。兩名守衛各自看守一個與座標軸平行的矩形，以左下角和右上角給出。求兩名守衛都看守的面積（強力防護）、恰好一名守衛看守的面積（弱防護），以及沒有人看守的面積（無防護）。\n\n## 輸入\n\n第一行是 `N`（`N ≤ 100`）。每一夜有兩行，每名守衛一行，各為 `x1 y1 x2 y2`，`0 ≤ x1 < x2 ≤ 100` 且 `0 ≤ y1 < y2 ≤ 100`。\n\n## 輸出\n\n對第 `k` 夜，輸出 `Night k: s w u`，即這三個面積。"
+      "zh": "一塊 100 × 100 的場地，角落是 `(0, 0)` 和 `(100, 100)`。兩名守衛各自看守一個與座標軸平行的矩形，以左下角和右上角給出。求兩名守衛都看守的面積（強力防護）、恰好一名守衛看守的面積（弱防護），以及沒有人看守的面積（無防護）。\n\n## 輸入\n\n第一行是 `N`（`N ≤ 100`）。每一夜有兩行，每名守衛一行，各為 `x1 y1 x2 y2`，`0 ≤ x1 < x2 ≤ 100` 且 `0 ≤ y1 < y2 ≤ 100`。\n\n## 輸出\n\n對第 `k` 夜，輸出 `Night k: s w u`，即這三個面積。",
+      "vi": "Một cánh đồng 100 × 100 có các góc `(0, 0)` và `(100, 100)`. Hai lính canh, mỗi người canh một hình chữ nhật có cạnh song song với các trục, cho bởi góc dưới bên trái và góc trên bên phải. Tìm diện tích được cả hai canh (an ninh mạnh), được đúng một người canh (an ninh yếu) và không được ai canh (không an ninh).\n\n## Đầu vào\n\nDòng đầu là `N` (`N ≤ 100`). Mỗi đêm có hai dòng, mỗi lính canh một dòng, dạng `x1 y1 x2 y2` với `0 ≤ x1 < x2 ≤ 100` và `0 ≤ y1 < y2 ≤ 100`.\n\n## Đầu ra\n\nVới đêm `k`, in `Night k: s w u` với ba diện tích.",
+      "ru": "Углы поля 100 × 100 находятся в точках `(0, 0)` и `(100, 100)`. Каждый из двух охранников следит за прямоугольником со сторонами, параллельными осям; он задан левым нижним и правым верхним углами. Найдите площадь под охраной обоих (сильная защита), ровно одного (слабая защита) и никого (без защиты).\n\n## Ввод\n\nВ первой строке `N` (`N ≤ 100`). Для каждой ночи две строки, по одной на охранника: `x1 y1 x2 y2`, где `0 ≤ x1 < x2 ≤ 100` и `0 ≤ y1 < y2 ≤ 100`.\n\n## Вывод\n\nДля ночи `k` выведите `Night k: s w u` с тремя площадями.",
+      "id": "Sebuah ladang 100 × 100 memiliki sudut `(0, 0)` dan `(100, 100)`. Dua penjaga masing-masing mengawasi persegi panjang sejajar sumbu yang diberikan lewat sudut kiri bawah dan kanan atasnya. Carilah luas yang diawasi keduanya (sangat aman), tepat satu penjaga (kurang aman), dan tidak diawasi siapa pun (tidak aman).\n\n## Masukan\n\nBaris pertama adalah `N` (`N ≤ 100`). Setiap malam memiliki dua baris, satu per penjaga, masing-masing `x1 y1 x2 y2` dengan `0 ≤ x1 < x2 ≤ 100` dan `0 ≤ y1 < y2 ≤ 100`.\n\n## Keluaran\n\nUntuk malam `k`, cetak `Night k: s w u` dengan ketiga luas itu."
     }
   },
   "11659": {
@@ -3335,7 +3389,10 @@
     "sample_input": "4 5\n1 2\n1 -4\n2 -3\n3 1\n3 4\n1 1\n1 -1\n3 3\n1 2\n2 3\n3 -1\n0 0\n",
     "sample_output": "2\n0\n2\n",
     "translations": {
-      "zh": "線人會提出「X 說 Y 可靠」或「X 說 Y 不可靠」這類陳述。可靠的線人所說的一切都是真的；不可靠的線人可能說任何話。求最多有幾位線人可以同時都是可靠的。\n\n## 輸入\n\n有多筆測資。每筆開頭是 `i a`（`0 < i ≤ 20` 位線人，`0 ≤ a ≤ 800` 條陳述），接著 `a` 行 `x y`。`y` 為正數表示線人 `x` 說 `y` 可靠；`y` 為負數表示 `x` 說 `-y` 不可靠。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每筆測資，輸出可靠線人的最大數量。\n\n## 備註\n\n線人可能談論自己。"
+      "zh": "線人會提出「X 說 Y 可靠」或「X 說 Y 不可靠」這類陳述。可靠的線人所說的一切都是真的；不可靠的線人可能說任何話。求最多有幾位線人可以同時都是可靠的。\n\n## 輸入\n\n有多筆測資。每筆開頭是 `i a`（`0 < i ≤ 20` 位線人，`0 ≤ a ≤ 800` 條陳述），接著 `a` 行 `x y`。`y` 為正數表示線人 `x` 說 `y` 可靠；`y` 為負數表示 `x` 說 `-y` 不可靠。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每筆測資，輸出可靠線人的最大數量。\n\n## 備註\n\n線人可能談論自己。",
+      "vi": "Những người cung cấp tin đưa ra các phát biểu dạng \"X nói Y đáng tin\" hoặc \"X nói Y không đáng tin\". Mọi điều người đáng tin nói đều đúng; người không đáng tin có thể nói bất cứ điều gì. Tìm số người nhiều nhất có thể cùng lúc đều đáng tin.\n\n## Đầu vào\n\nNhiều trường hợp. Mỗi trường hợp bắt đầu bằng `i a` (`0 < i ≤ 20` người, `0 ≤ a ≤ 800` phát biểu), theo sau là `a` dòng `x y`. `y` dương nghĩa là người `x` nói `y` đáng tin; `y` âm nghĩa là `x` nói `-y` không đáng tin. `0 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi trường hợp, in số người đáng tin nhiều nhất.\n\n## Ghi chú\n\nMột người có thể nói về chính mình.",
+      "ru": "Информаторы делают заявления вида «X говорит, что Y надёжен» или «X говорит, что Y ненадёжен». Всё, что говорит надёжный информатор, — правда; ненадёжный может говорить что угодно. Найдите наибольшее число информаторов, которые могут быть надёжными одновременно.\n\n## Ввод\n\nНесколько случаев. Каждый начинается с `i a` (`0 < i ≤ 20` информаторов, `0 ≤ a ≤ 800` заявлений), затем идут `a` строк `x y`. Положительное `y` означает, что информатор `x` считает `y` надёжным; отрицательное `y` — что `x` считает `-y` ненадёжным. `0 0` завершает ввод.\n\n## Вывод\n\nДля каждого случая выведите наибольшее число надёжных информаторов.\n\n## Примечания\n\nИнформатор может говорить и о себе.",
+      "id": "Para informan membuat pernyataan berbentuk \"X mengatakan Y bisa dipercaya\" atau \"X mengatakan Y tidak bisa dipercaya\". Semua yang dikatakan informan tepercaya benar; informan yang tidak tepercaya boleh mengatakan apa saja. Carilah jumlah informan terbanyak yang bisa sekaligus tepercaya.\n\n## Masukan\n\nBeberapa kasus. Masing-masing diawali `i a` (`0 < i ≤ 20` informan, `0 ≤ a ≤ 800` pernyataan), diikuti `a` baris `x y`. `y` positif berarti informan `x` mengatakan `y` bisa dipercaya; `y` negatif berarti `x` mengatakan `-y` tidak bisa dipercaya. `0 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap kasus, cetak jumlah maksimum informan tepercaya.\n\n## Catatan\n\nSeorang informan bisa berbicara tentang dirinya sendiri."
     }
   },
   "11677": {
@@ -3347,7 +3404,10 @@
     "sample_input": "1 5 3 5\n23 59 0 34\n21 33 21 10\n0 0 0 0\n",
     "sample_output": "120\n35\n1417\n",
     "translations": {
-      "zh": "給定目前時間和鬧鐘響起的時間，求 Daniela 能睡幾分鐘。如果鬧鐘時間在一天中比目前時間早，它會在隔天響。\n\n## 輸入\n\n每行一筆測資：`H1 M1 H2 M2`，即目前時間和鬧鐘時間，小時為 0 到 23，分鐘為 0 到 59。`0 0 0 0` 表示輸入結束。\n\n## 輸出\n\n對每筆測資，輸出分鐘數。"
+      "zh": "給定目前時間和鬧鐘響起的時間，求 Daniela 能睡幾分鐘。如果鬧鐘時間在一天中比目前時間早，它會在隔天響。\n\n## 輸入\n\n每行一筆測資：`H1 M1 H2 M2`，即目前時間和鬧鐘時間，小時為 0 到 23，分鐘為 0 到 59。`0 0 0 0` 表示輸入結束。\n\n## 輸出\n\n對每筆測資，輸出分鐘數。",
+      "vi": "Cho giờ hiện tại và giờ chuông báo thức reo, tìm xem Daniela có thể ngủ bao nhiêu phút. Nếu giờ báo thức sớm hơn giờ hiện tại trong ngày, chuông sẽ reo vào ngày hôm sau.\n\n## Đầu vào\n\nMỗi dòng một trường hợp: `H1 M1 H2 M2`, giờ hiện tại và giờ báo thức, với giờ từ 0 đến 23 và phút từ 0 đến 59. `0 0 0 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi trường hợp, in số phút.",
+      "ru": "Даны текущее время и время, когда прозвонит будильник. Найдите, сколько минут Даниэла может поспать. Если время будильника раньше текущего, он прозвонит на следующий день.\n\n## Ввод\n\nПо одному случаю в строке: `H1 M1 H2 M2` — текущее время и время будильника, часы от 0 до 23, минуты от 0 до 59. `0 0 0 0` завершает ввод.\n\n## Вывод\n\nДля каждого случая выведите количество минут.",
+      "id": "Diberikan waktu sekarang dan waktu alarm berbunyi, carilah berapa menit Daniela bisa tidur. Jika waktu alarm lebih awal daripada waktu sekarang, alarm berbunyi keesokan harinya.\n\n## Masukan\n\nSatu kasus per baris: `H1 M1 H2 M2`, waktu sekarang dan waktu alarm, dengan jam 0 sampai 23 dan menit 0 sampai 59. `0 0 0 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap kasus, cetak jumlah menitnya."
     }
   },
   "11678": {
@@ -3359,7 +3419,10 @@
     "sample_input": "1 1\n1000\n1000\n3 4\n1 3 5\n2 4 6 8\n10 9\n1 1 2 3 5 7 8 8 9 15\n2 2 2 3 4 6 10 11 11\n0 0\n",
     "sample_output": "0\n3\n4\n",
     "translations": {
-      "zh": "Alice 和 Betty 在一次交換中交換卡片：Alice 給 Betty `N` 張不同的卡片，Betty 也給 Alice `N` 張不同的卡片。沒有人想要自己已經擁有的卡片，所以每個女孩只會給出對方沒有的卡片。求最大可能的 `N`。\n\n## 輸入\n\n有多組測資。每組有一行 `A B`（`1 ≤ A, B ≤ 10⁴`）、一行 Alice 的 `A` 張卡片，以及一行 Betty 的 `B` 張卡片。卡片是 1 到 10⁵ 的整數，依非遞減順序列出，一個女孩可能擁有同一張卡片的多個複本。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每組測資，輸出她們最多能交換幾張卡片。"
+      "zh": "Alice 和 Betty 在一次交換中交換卡片：Alice 給 Betty `N` 張不同的卡片，Betty 也給 Alice `N` 張不同的卡片。沒有人想要自己已經擁有的卡片，所以每個女孩只會給出對方沒有的卡片。求最大可能的 `N`。\n\n## 輸入\n\n有多組測資。每組有一行 `A B`（`1 ≤ A, B ≤ 10⁴`）、一行 Alice 的 `A` 張卡片，以及一行 Betty 的 `B` 張卡片。卡片是 1 到 10⁵ 的整數，依非遞減順序列出，一個女孩可能擁有同一張卡片的多個複本。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每組測資，輸出她們最多能交換幾張卡片。",
+      "vi": "Alice và Betty trao đổi thẻ trong một lần: Alice đưa Betty `N` thẻ khác nhau và Betty đưa Alice `N` thẻ khác nhau. Không ai muốn thẻ mình đã có, nên mỗi người chỉ đưa những thẻ mà người kia chưa có. Tìm `N` lớn nhất có thể.\n\n## Đầu vào\n\nNhiều bộ test. Mỗi bộ có một dòng `A B` (`1 ≤ A, B ≤ 10⁴`), một dòng chứa `A` thẻ của Alice và một dòng chứa `B` thẻ của Betty. Thẻ là các số nguyên từ 1 đến 10⁵ liệt kê theo thứ tự không giảm, và một người có thể có nhiều bản của cùng một thẻ. `0 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi bộ test, in số thẻ nhiều nhất họ có thể trao đổi.",
+      "ru": "Алиса и Бетти один раз обмениваются карточками: Алиса даёт Бетти `N` различных карточек, и Бетти даёт Алисе `N` различных карточек. Никому не нужна карточка, которая уже есть, поэтому каждая отдаёт только то, чего нет у другой. Найдите наибольшее возможное `N`.\n\n## Ввод\n\nНесколько тестов. В каждом строка `A B` (`1 ≤ A, B ≤ 10⁴`), строка с `A` карточками Алисы и строка с `B` карточками Бетти. Карточки — целые числа от 1 до 10⁵ в порядке неубывания, одинаковых карточек может быть несколько. `0 0` завершает ввод.\n\n## Вывод\n\nДля каждого теста выведите наибольшее число карточек, которыми можно обменяться.",
+      "id": "Alice dan Betty bertukar kartu satu kali: Alice memberi Betty `N` kartu berbeda dan Betty memberi Alice `N` kartu berbeda. Tidak ada yang mau kartu yang sudah dimilikinya, jadi masing-masing hanya memberikan kartu yang belum dimiliki yang lain. Carilah `N` terbesar yang mungkin.\n\n## Masukan\n\nBeberapa kasus uji. Masing-masing memiliki baris `A B` (`1 ≤ A, B ≤ 10⁴`), baris berisi `A` kartu Alice, dan baris berisi `B` kartu Betty. Kartu adalah bilangan bulat dari 1 sampai 10⁵ yang ditulis dengan urutan tidak menurun, dan seseorang bisa memiliki beberapa salinan kartu yang sama. `0 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap kasus uji, cetak jumlah kartu terbanyak yang bisa mereka tukar."
     }
   },
   "11689": {
@@ -3371,7 +3434,10 @@
     "sample_input": "2\n9 0 3\n5 5 2\n",
     "sample_output": "4\n9\n",
     "translations": {
-      "zh": "Tim 一天開始時有 `e` 個空瓶，又撿到 `f` 個。每 `c` 個空瓶可以換一瓶新汽水，他喝完後又會多一個空瓶。他一直這樣做，直到再也換不起汽水為止。他總共喝了幾瓶汽水？\n\n## 輸入\n\n第一行是 `N`（`N < 15`）。接下來每行為 `e f c`，`e < 1000`、`f < 1000` 且 `1 < c < 2000`。\n\n## 輸出\n\n對每筆測資，輸出汽水的瓶數。"
+      "zh": "Tim 一天開始時有 `e` 個空瓶，又撿到 `f` 個。每 `c` 個空瓶可以換一瓶新汽水，他喝完後又會多一個空瓶。他一直這樣做，直到再也換不起汽水為止。他總共喝了幾瓶汽水？\n\n## 輸入\n\n第一行是 `N`（`N < 15`）。接下來每行為 `e f c`，`e < 1000`、`f < 1000` 且 `1 < c < 2000`。\n\n## 輸出\n\n對每筆測資，輸出汽水的瓶數。",
+      "vi": "Tim bắt đầu ngày với `e` vỏ chai rỗng và nhặt được thêm `f` vỏ. Cứ `c` vỏ chai rỗng đổi được một chai nước ngọt mới; anh uống nó và lại có thêm một vỏ chai rỗng. Anh tiếp tục như vậy cho đến khi không đổi được chai nào nữa. Anh uống được bao nhiêu chai?\n\n## Đầu vào\n\nDòng đầu là `N` (`N < 15`). Mỗi dòng tiếp theo có `e f c` với `e < 1000`, `f < 1000` và `1 < c < 2000`.\n\n## Đầu ra\n\nVới mỗi trường hợp, in số chai nước ngọt.",
+      "ru": "Утром у Тима `e` пустых бутылок, и он находит ещё `f`. Каждые `c` пустых бутылок можно обменять на новую газировку; выпив её, Тим получает ещё одну пустую бутылку. Так он продолжает, пока хватает бутылок на обмен. Сколько газировок он выпьет?\n\n## Ввод\n\nВ первой строке `N` (`N < 15`). В каждой следующей строке `e f c`, где `e < 1000`, `f < 1000` и `1 < c < 2000`.\n\n## Вывод\n\nДля каждого случая выведите количество выпитых газировок.",
+      "id": "Tim memulai hari dengan `e` botol kosong dan menemukan `f` lagi. Setiap `c` botol kosong bisa ditukar dengan satu soda baru, yang diminumnya sehingga ia mendapat satu botol kosong lagi. Ia terus melakukannya sampai tidak mampu menukar soda lagi. Berapa soda yang diminumnya?\n\n## Masukan\n\nBaris pertama adalah `N` (`N < 15`). Setiap baris berikutnya berisi `e f c` dengan `e < 1000`, `f < 1000`, dan `1 < c < 2000`.\n\n## Keluaran\n\nUntuk setiap kasus, cetak jumlah sodanya."
     }
   },
   "11728": {
@@ -3383,7 +3449,10 @@
     "sample_input": "1\n102\n1000\n0\n",
     "sample_output": "Case 1: 1\nCase 2: 101\nCase 3: -1\n",
     "translations": {
-      "zh": "一個數的因數和是它所有正因數的和，包括 1 和它本身。給定 `S`，找出因數和為 `S` 的數；如果有多個，選最大的那個。\n\n## 輸入\n\n每行一個正整數 `S`，`S ≤ 1000`。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: n`；如果不存在這樣的數，輸出 `Case k: -1`。"
+      "zh": "一個數的因數和是它所有正因數的和，包括 1 和它本身。給定 `S`，找出因數和為 `S` 的數；如果有多個，選最大的那個。\n\n## 輸入\n\n每行一個正整數 `S`，`S ≤ 1000`。一行 `0` 表示輸入結束。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: n`；如果不存在這樣的數，輸出 `Case k: -1`。",
+      "vi": "Tổng ước của một số là tổng mọi ước dương của nó, kể cả 1 và chính số đó. Cho `S`, tìm một số có tổng ước bằng `S`; nếu có nhiều số, chọn số lớn nhất.\n\n## Đầu vào\n\nMỗi dòng một số nguyên dương `S`, `S ≤ 1000`. Dòng chứa `0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới trường hợp `k`, in `Case k: n`, hoặc `Case k: -1` nếu không có số nào như vậy.",
+      "ru": "Сумма делителей числа — это сумма всех его положительных делителей, включая 1 и само число. По данному `S` найдите число, сумма делителей которого равна `S`; если таких несколько, возьмите наибольшее.\n\n## Ввод\n\nВ каждой строке одно положительное целое `S`, `S ≤ 1000`. Строка с `0` завершает ввод.\n\n## Вывод\n\nДля случая `k` выведите `Case k: n` или `Case k: -1`, если такого числа нет.",
+      "id": "Jumlah faktor sebuah bilangan adalah jumlah semua pembagi positifnya, termasuk 1 dan bilangan itu sendiri. Diberikan `S`, carilah bilangan yang jumlah faktornya `S`; jika ada beberapa, pilih yang terbesar.\n\n## Masukan\n\nSatu bilangan bulat positif `S` per baris, `S ≤ 1000`. Baris berisi `0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk kasus `k`, cetak `Case k: n`, atau `Case k: -1` jika tidak ada bilangan seperti itu."
     }
   },
   "11730": {
@@ -3395,7 +3464,10 @@
     "sample_input": "6 12\n6 13\n0 0\n",
     "sample_output": "Case 1: 2\nCase 2: -1\n",
     "translations": {
-      "zh": "一個數 `A` 可以變成 `A + x`，其中 `x` 是 `A` 的一個質因數，且不等於 `A` 本身。求把 `S` 變成 `T` 所需的最少變換次數。\n\n## 輸入\n\n每行一筆測資：`S T`（`1 ≤ S ≤ 100`，`1 ≤ T ≤ 1000`）。`0 0` 表示輸入結束。\n\n## 輸出\n\n對第 `X` 筆測資，輸出 `Case X: Y`（最少變換次數）；如果不可能，其中的 Y 改為 `-1`。\n\n## 備註\n\n質數無法變換，因為它唯一的質因數就是它自己。`S` 可能等於 `T`。"
+      "zh": "一個數 `A` 可以變成 `A + x`，其中 `x` 是 `A` 的一個質因數，且不等於 `A` 本身。求把 `S` 變成 `T` 所需的最少變換次數。\n\n## 輸入\n\n每行一筆測資：`S T`（`1 ≤ S ≤ 100`，`1 ≤ T ≤ 1000`）。`0 0` 表示輸入結束。\n\n## 輸出\n\n對第 `X` 筆測資，輸出 `Case X: Y`（最少變換次數）；如果不可能，其中的 Y 改為 `-1`。\n\n## 備註\n\n質數無法變換，因為它唯一的質因數就是它自己。`S` 可能等於 `T`。",
+      "vi": "Số `A` có thể đổi thành `A + x`, trong đó `x` là một ước nguyên tố của `A` khác chính `A`. Tìm số lần đổi ít nhất để biến `S` thành `T`.\n\n## Đầu vào\n\nMỗi dòng một trường hợp: `S T` (`1 ≤ S ≤ 100`, `1 ≤ T ≤ 1000`). `0 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới trường hợp `X`, in `Case X: Y` với số lần đổi ít nhất, hoặc `-1` nếu không thể.\n\n## Ghi chú\n\nSố nguyên tố không đổi được, vì ước nguyên tố duy nhất của nó là chính nó. `S` có thể bằng `T`.",
+      "ru": "Число `A` можно заменить на `A + x`, где `x` — простой делитель `A`, не равный самому `A`. Найдите наименьшее число замен, превращающих `S` в `T`.\n\n## Ввод\n\nПо одному случаю в строке: `S T` (`1 ≤ S ≤ 100`, `1 ≤ T ≤ 1000`). `0 0` завершает ввод.\n\n## Вывод\n\nДля случая `X` выведите `Case X: Y` с наименьшим числом замен или `-1`, если это невозможно.\n\n## Примечания\n\nПростое число изменить нельзя: его единственный простой делитель — оно само. `S` может быть равно `T`.",
+      "id": "Bilangan `A` bisa diubah menjadi `A + x`, dengan `x` faktor prima dari `A` selain `A` itu sendiri. Carilah jumlah perubahan paling sedikit yang mengubah `S` menjadi `T`.\n\n## Masukan\n\nSatu kasus per baris: `S T` (`1 ≤ S ≤ 100`, `1 ≤ T ≤ 1000`). `0 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk kasus `X`, cetak `Case X: Y` dengan jumlah perubahan minimum, atau `-1` jika tidak mungkin.\n\n## Catatan\n\nBilangan prima tidak bisa diubah, karena satu-satunya faktor primanya adalah dirinya sendiri. `S` bisa sama dengan `T`."
     }
   },
   "11743": {
@@ -3406,7 +3478,10 @@
     "sample_input": "2\n5181 2710 9900 0012\n5181 2710 9900 0017\n",
     "sample_output": "Invalid\nValid\n",
     "translations": {
-      "zh": "用 Luhn 演算法檢查信用卡號碼：\n\n1. 從倒數第二位開始往左，每隔一位把該位數字乘以二。\n2. 把這些加倍後數值的各位數字加起來，再加上所有沒有加倍的數字。\n3. 如果總和的個位數是 0，這個號碼就是有效的。\n\n例如 `5181 2710 9900 0012` 的總和是 45，所以它是無效的。\n\n## 輸入\n\n第一行是 `N`。接下來每行一個 16 位數的號碼，寫成四組、每組四位數，以空白隔開。\n\n## 輸出\n\n對每個號碼，輸出 `Valid` 或 `Invalid`。"
+      "zh": "用 Luhn 演算法檢查信用卡號碼：\n\n1. 從倒數第二位開始往左，每隔一位把該位數字乘以二。\n2. 把這些加倍後數值的各位數字加起來，再加上所有沒有加倍的數字。\n3. 如果總和的個位數是 0，這個號碼就是有效的。\n\n例如 `5181 2710 9900 0012` 的總和是 45，所以它是無效的。\n\n## 輸入\n\n第一行是 `N`。接下來每行一個 16 位數的號碼，寫成四組、每組四位數，以空白隔開。\n\n## 輸出\n\n對每個號碼，輸出 `Valid` 或 `Invalid`。",
+      "vi": "Kiểm tra số thẻ tín dụng bằng thuật toán Luhn:\n\n1. Bắt đầu từ chữ số áp chót và đi sang trái, nhân đôi cách một chữ số.\n2. Cộng các chữ số của những giá trị đã nhân đôi này, cùng với mọi chữ số không được nhân đôi.\n3. Số thẻ hợp lệ nếu tổng kết thúc bằng 0.\n\nVí dụ với `5181 2710 9900 0012`, tổng là 45 nên số này không hợp lệ.\n\n## Đầu vào\n\nDòng đầu là `N`. Mỗi dòng tiếp theo có một số 16 chữ số viết thành bốn nhóm bốn chữ số cách nhau bằng khoảng trắng.\n\n## Đầu ra\n\nVới mỗi số, in `Valid` hoặc `Invalid`.",
+      "ru": "Проверьте номера банковских карт алгоритмом Луна:\n\n1. Начиная с предпоследней цифры и двигаясь влево, удваивайте каждую вторую цифру.\n2. Сложите цифры полученных удвоенных значений и все цифры, которые не удваивались.\n3. Номер верен, если сумма оканчивается на 0.\n\nНапример, для `5181 2710 9900 0012` сумма равна 45, поэтому номер неверен.\n\n## Ввод\n\nВ первой строке `N`. В каждой следующей строке номер из 16 цифр, записанный четырьмя группами по четыре цифры через пробел.\n\n## Вывод\n\nДля каждого номера выведите `Valid` или `Invalid`.",
+      "id": "Periksa nomor kartu kredit dengan algoritma Luhn:\n\n1. Mulai dari digit kedua dari belakang dan bergerak ke kiri, gandakan setiap digit berselang satu.\n2. Jumlahkan digit-digit dari nilai yang digandakan itu, ditambah semua digit yang tidak digandakan.\n3. Nomor itu sah jika totalnya berakhir dengan 0.\n\nMisalnya, untuk `5181 2710 9900 0012` totalnya 45, jadi nomor itu tidak sah.\n\n## Masukan\n\nBaris pertama adalah `N`. Setiap baris berikutnya berisi nomor 16 digit yang ditulis dalam empat kelompok empat digit dipisahkan spasi.\n\n## Keluaran\n\nUntuk setiap nomor, cetak `Valid` atau `Invalid`."
     }
   },
   "11747": {
@@ -3418,7 +3493,10 @@
     "sample_input": "3 3\n0 1 1\n1 2 2\n2 0 3\n4 5\n0 1 1\n1 2 2\n2 3 3\n3 1 4\n0 2 0\n3 1\n0 1 1\n0 0\n",
     "sample_output": "3\n2 4\nforest\n",
     "translations": {
-      "zh": "在一個無向加權圖中，列出所有是某個環中最重的邊的邊。\n\n## 輸入\n\n有多筆測資。每筆開頭是 `n m`（`1 ≤ n ≤ 1000` 個節點，從 0 開始編號，`0 ≤ m ≤ 25000` 條邊），接著 `m` 行 `u v w`，`0 ≤ w < 2³¹`。所有權重都不相同，任兩個節點之間最多只有一條邊。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每筆測資，在一行中由小到大輸出這些邊的權重，以空白隔開；如果沒有這樣的邊，輸出 `forest`。"
+      "zh": "在一個無向加權圖中，列出所有是某個環中最重的邊的邊。\n\n## 輸入\n\n有多筆測資。每筆開頭是 `n m`（`1 ≤ n ≤ 1000` 個節點，從 0 開始編號，`0 ≤ m ≤ 25000` 條邊），接著 `m` 行 `u v w`，`0 ≤ w < 2³¹`。所有權重都不相同，任兩個節點之間最多只有一條邊。`0 0` 表示輸入結束。\n\n## 輸出\n\n對每筆測資，在一行中由小到大輸出這些邊的權重，以空白隔開；如果沒有這樣的邊，輸出 `forest`。",
+      "vi": "Trong một đồ thị vô hướng có trọng số, liệt kê mọi cạnh là cạnh nặng nhất của một chu trình nào đó.\n\n## Đầu vào\n\nNhiều trường hợp. Mỗi trường hợp bắt đầu bằng `n m` (`1 ≤ n ≤ 1000` nút đánh số từ 0, `0 ≤ m ≤ 25000` cạnh), theo sau là `m` dòng `u v w` với `0 ≤ w < 2³¹`. Mọi trọng số đều khác nhau và không có hai nút nào chung quá một cạnh. `0 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi trường hợp, in trọng số của các cạnh này theo thứ tự tăng dần trên một dòng, cách nhau bằng khoảng trắng, hoặc `forest` nếu không có cạnh nào.",
+      "ru": "В неориентированном взвешенном графе перечислите все рёбра, которые являются самыми тяжёлыми в каком-нибудь цикле.\n\n## Ввод\n\nНесколько случаев. Каждый начинается с `n m` (`1 ≤ n ≤ 1000` вершин с нумерацией от 0, `0 ≤ m ≤ 25000` рёбер), затем идут `m` строк `u v w`, где `0 ≤ w < 2³¹`. Все веса различны, и между двумя вершинами не больше одного ребра. `0 0` завершает ввод.\n\n## Вывод\n\nДля каждого случая выведите веса этих рёбер по возрастанию в одной строке через пробел или `forest`, если таких рёбер нет.",
+      "id": "Dalam graf berbobot tak berarah, daftarkan setiap sisi yang merupakan sisi terberat dari suatu siklus.\n\n## Masukan\n\nBeberapa kasus. Masing-masing diawali `n m` (`1 ≤ n ≤ 1000` simpul bernomor mulai 0, `0 ≤ m ≤ 25000` sisi), diikuti `m` baris `u v w` dengan `0 ≤ w < 2³¹`. Semua bobot berbeda dan tidak ada dua simpul yang memiliki lebih dari satu sisi bersama. `0 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap kasus, cetak bobot sisi-sisi ini dengan urutan menaik pada satu baris, dipisahkan spasi, atau `forest` jika tidak ada."
     }
   },
   "11764": {
@@ -3430,7 +3508,10 @@
     "sample_input": "3\n8\n1 4 2 2 3 5 3 4\n1\n9\n5\n1 2 3 4 5\n",
     "sample_output": "Case 1: 4 2\nCase 2: 0 0\nCase 3: 4 0\n",
     "translations": {
-      "zh": "Mario 站在 `N` 道牆中的第一道上，從每道牆跳到下一道，直到抵達最後一道。跳到較高的牆是高跳，跳到較矮的牆是低跳。請計算兩者的次數。\n\n## 輸入\n\n第一行是 `T`（`T < 30`）。每筆測資有一行 `N`（`0 < N < 50`），以及一行 `N` 道牆的高度，每個從 1 到 10。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: h l`，即高跳和低跳的次數。"
+      "zh": "Mario 站在 `N` 道牆中的第一道上，從每道牆跳到下一道，直到抵達最後一道。跳到較高的牆是高跳，跳到較矮的牆是低跳。請計算兩者的次數。\n\n## 輸入\n\n第一行是 `T`（`T < 30`）。每筆測資有一行 `N`（`0 < N < 50`），以及一行 `N` 道牆的高度，每個從 1 到 10。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: h l`，即高跳和低跳的次數。",
+      "vi": "Mario đứng trên bức tường đầu tiên trong `N` bức tường và nhảy từ mỗi bức sang bức kế tiếp cho đến bức cuối cùng. Nhảy lên tường cao hơn là nhảy cao, nhảy xuống tường thấp hơn là nhảy thấp. Đếm cả hai loại.\n\n## Đầu vào\n\nDòng đầu là `T` (`T < 30`). Mỗi trường hợp có một dòng chứa `N` (`0 < N < 50`) và một dòng chứa chiều cao của `N` bức tường, mỗi số từ 1 đến 10.\n\n## Đầu ra\n\nVới trường hợp `k`, in `Case k: h l` với số lần nhảy cao và số lần nhảy thấp.",
+      "ru": "Марио стоит на первой из `N` стен и прыгает с каждой стены на следующую, пока не доберётся до последней. Прыжок на более высокую стену — высокий, на более низкую — низкий. Посчитайте и те и другие.\n\n## Ввод\n\nВ первой строке `T` (`T < 30`). В каждом случае строка с `N` (`0 < N < 50`) и строка с высотами `N` стен, каждая от 1 до 10.\n\n## Вывод\n\nДля случая `k` выведите `Case k: h l` — количество высоких и низких прыжков.",
+      "id": "Mario berdiri di atas dinding pertama dari `N` dinding dan melompat dari setiap dinding ke dinding berikutnya sampai dinding terakhir. Lompatan ke dinding yang lebih tinggi adalah lompatan tinggi, dan ke dinding yang lebih pendek adalah lompatan rendah. Hitunglah keduanya.\n\n## Masukan\n\nBaris pertama adalah `T` (`T < 30`). Setiap kasus memiliki baris berisi `N` (`0 < N < 50`) dan baris berisi tinggi `N` dinding, masing-masing dari 1 sampai 10.\n\n## Keluaran\n\nUntuk kasus `k`, cetak `Case k: h l` dengan jumlah lompatan tinggi dan lompatan rendah."
     }
   },
   "11792": {
@@ -3441,7 +3522,10 @@
     "sample_input": "4\n13 3\n1 2 3 4 5 6 7 0\n8 9 4 10 13 0\n11 2 12 9 6 7 0\n6 2\n2 5 3 6 1 4 0\n4 1 6 3 5 2 0\n5 2\n1 2 3 4 5 0\n3 5 1 4 2 0\n7 2\n3 5 1 2 4 7 6 0\n3 6 1 0\n",
     "sample_output": "Krochanska is in: 9\nKrochanska is in: 3\nKrochanska is in: 4\nKrochanska is in: 6\n",
     "translations": {
-      "zh": "鐵路線經過一串車站，雙向行駛，在同一條線上相鄰兩站之間的車程是 2 小時。換線不花時間。被不只一條線使用的車站是重要車站。請找出到其他所有重要車站的平均最短車程最小的重要車站。\n\n## 輸入\n\n第一行是測資筆數。每筆開頭是 `N S`（`N ≤ 10000` 個車站，從 1 開始編號，`S ≤ 100` 條線），接著 `S` 行，每行依序列出一條線的車站，並以 `0` 結尾。重要車站有 1 到 100 個，而且每個車站都能到達其他每個車站。\n\n## 輸出\n\n對每筆測資，輸出 `Krochanska is in: X`。如果有多個車站並列，輸出編號最小的那個。"
+      "zh": "鐵路線經過一串車站，雙向行駛，在同一條線上相鄰兩站之間的車程是 2 小時。換線不花時間。被不只一條線使用的車站是重要車站。請找出到其他所有重要車站的平均最短車程最小的重要車站。\n\n## 輸入\n\n第一行是測資筆數。每筆開頭是 `N S`（`N ≤ 10000` 個車站，從 1 開始編號，`S ≤ 100` 條線），接著 `S` 行，每行依序列出一條線的車站，並以 `0` 結尾。重要車站有 1 到 100 個，而且每個車站都能到達其他每個車站。\n\n## 輸出\n\n對每筆測資，輸出 `Krochanska is in: X`。如果有多個車站並列，輸出編號最小的那個。",
+      "vi": "Các tuyến tàu chạy qua những danh sách ga theo cả hai chiều, và đi giữa hai ga kề nhau trên một tuyến mất 2 giờ. Đổi tuyến không mất thời gian. Ga được nhiều hơn một tuyến sử dụng là ga quan trọng. Tìm ga quan trọng có thời gian đi ngắn nhất trung bình đến mọi ga quan trọng khác là nhỏ nhất.\n\n## Đầu vào\n\nDòng đầu là số bộ test. Mỗi bộ bắt đầu bằng `N S` (`N ≤ 10000` ga đánh số từ 1, `S ≤ 100` tuyến), theo sau là `S` dòng, mỗi dòng liệt kê các ga của một tuyến theo thứ tự và kết thúc bằng `0`. Có từ 1 đến 100 ga quan trọng, và từ mỗi ga đều đến được mọi ga khác.\n\n## Đầu ra\n\nVới mỗi bộ test, in `Krochanska is in: X`. Nếu nhiều ga bằng nhau, in số nhỏ nhất.",
+      "ru": "Линии поездов проходят через списки станций в обоих направлениях, и проезд между соседними станциями линии занимает 2 часа. Пересадка времени не требует. Станция, через которую проходит больше одной линии, называется важной. Найдите важную станцию, от которой среднее кратчайшее время в пути до всех остальных важных станций наименьшее.\n\n## Ввод\n\nВ первой строке количество тестов. Каждый начинается с `N S` (`N ≤ 10000` станций с нумерацией от 1, `S ≤ 100` линий), затем идут `S` строк, в каждой станции одной линии по порядку и `0` в конце. Важных станций от 1 до 100, и от каждой станции можно доехать до любой другой.\n\n## Вывод\n\nДля каждого теста выведите `Krochanska is in: X`. Если подходят несколько станций, выведите наименьший номер.",
+      "id": "Jalur kereta melewati daftar stasiun, dalam dua arah, dan perjalanan antara stasiun yang bersebelahan pada satu jalur memakan 2 jam. Pindah jalur tidak memakan waktu. Stasiun yang dipakai lebih dari satu jalur disebut penting. Carilah stasiun penting yang rata-rata waktu tempuh terpendeknya ke semua stasiun penting lain paling kecil.\n\n## Masukan\n\nBaris pertama adalah jumlah kasus uji. Masing-masing diawali `N S` (`N ≤ 10000` stasiun bernomor mulai 1, `S ≤ 100` jalur), diikuti `S` baris, masing-masing mendaftar stasiun sebuah jalur secara berurutan dan diakhiri `0`. Ada 1 sampai 100 stasiun penting, dan setiap stasiun bisa mencapai semua stasiun lain.\n\n## Keluaran\n\nUntuk setiap kasus uji, cetak `Krochanska is in: X`. Jika beberapa stasiun seri, cetak nomor terkecil."
     }
   },
   "11824": {
@@ -3453,7 +3537,10 @@
     "sample_input": "3\n7\n2\n10\n0\n20\n29\n31\n0\n42\n41\n40\n37\n20\n0\n",
     "sample_output": "134\n17744\nToo expensive\n",
     "translations": {
-      "zh": "每年只能買一塊土地。在第 `t` 年（第一次購買是第 1 年）買下成本為 `L` 的土地，要花 `2 × Lᵗ`。例如依序買下成本 7、2 和 10 的土地，總共要花 `2×7 + 2×2² + 2×10³ = 2022`。求買下所有土地最便宜的總花費。\n\n## 輸入\n\n第一行是 `T`（`1 ≤ T ≤ 10`）。每筆測資列出少於 40 塊土地的成本，每行一個，以 `0` 結尾。所有成本都不相同。\n\n## 輸出\n\n對每筆測資，輸出最小總花費；如果超過 5000000，輸出 `Too expensive`。\n\n## 備註\n\n次方成長得很快，會超出 64 位元整數的範圍。"
+      "zh": "每年只能買一塊土地。在第 `t` 年（第一次購買是第 1 年）買下成本為 `L` 的土地，要花 `2 × Lᵗ`。例如依序買下成本 7、2 和 10 的土地，總共要花 `2×7 + 2×2² + 2×10³ = 2022`。求買下所有土地最便宜的總花費。\n\n## 輸入\n\n第一行是 `T`（`1 ≤ T ≤ 10`）。每筆測資列出少於 40 塊土地的成本，每行一個，以 `0` 結尾。所有成本都不相同。\n\n## 輸出\n\n對每筆測資，輸出最小總花費；如果超過 5000000，輸出 `Too expensive`。\n\n## 備註\n\n次方成長得很快，會超出 64 位元整數的範圍。",
+      "vi": "Mỗi năm mua được một mảnh đất. Mảnh đất có giá `L` mua vào năm `t` (lần mua đầu tiên là năm 1) tốn `2 × Lᵗ`. Ví dụ mua các mảnh đất giá 7, 2 và 10 theo thứ tự đó tốn `2×7 + 2×2² + 2×10³ = 2022`. Tìm tổng chi phí rẻ nhất để mua hết các mảnh đất.\n\n## Đầu vào\n\nDòng đầu là `T` (`1 ≤ T ≤ 10`). Mỗi bộ test liệt kê ít hơn 40 giá đất, mỗi giá một dòng, kết thúc bằng `0`. Mọi giá đều khác nhau.\n\n## Đầu ra\n\nVới mỗi bộ test, in tổng nhỏ nhất, hoặc `Too expensive` nếu nó lớn hơn 5000000.\n\n## Ghi chú\n\nLũy thừa tăng rất nhanh và làm tràn số nguyên 64 bit.",
+      "ru": "В год можно купить один участок земли. Участок с ценой `L`, купленный в год `t` (первая покупка — год 1), стоит `2 × Lᵗ`. Например, покупка участков с ценами 7, 2 и 10 в таком порядке стоит `2×7 + 2×2² + 2×10³ = 2022`. Найдите наименьшую общую стоимость покупки всех участков.\n\n## Ввод\n\nВ первой строке `T` (`1 ≤ T ≤ 10`). В каждом тесте меньше 40 цен участков, по одной в строке, в конце `0`. Все цены различны.\n\n## Вывод\n\nДля каждого теста выведите наименьшую сумму или `Too expensive`, если она больше 5000000.\n\n## Примечания\n\nСтепени быстро растут и переполняют 64-битные целые числа.",
+      "id": "Satu bidang tanah bisa dibeli setiap tahun. Tanah berharga `L` yang dibeli pada tahun `t` (pembelian pertama adalah tahun 1) berbiaya `2 × Lᵗ`. Misalnya membeli tanah berharga 7, 2, dan 10 dengan urutan itu berbiaya `2×7 + 2×2² + 2×10³ = 2022`. Carilah total termurah untuk membeli semua tanah.\n\n## Masukan\n\nBaris pertama adalah `T` (`1 ≤ T ≤ 10`). Setiap kasus uji mendaftar kurang dari 40 harga tanah, satu per baris, diakhiri `0`. Semua harga berbeda.\n\n## Keluaran\n\nUntuk setiap kasus uji, cetak total minimumnya, atau `Too expensive` jika lebih dari 5000000.\n\n## Catatan\n\nPangkat tumbuh dengan cepat dan melampaui bilangan bulat 64 bit."
     }
   },
   "11908": {
@@ -3465,7 +3552,10 @@
     "sample_input": "1\n3\n1 5 1\n2 10 3\n7 12 1\n",
     "sample_output": "Case 1: 3\n",
     "translations": {
-      "zh": "要在一棟大樓的樓層上刊登廣告。每份訂單涵蓋從第 `A` 層開始的 `B` 層樓（第 `A` 到 `A + B - 1` 層），並支付 `C`。任何樓層都不能同時放兩個廣告，而且每份訂單要嘛完全依照要求刊登，要嘛就不刊登。請選擇訂單使總收入最大。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 50`）。每筆測資開頭是 `N`（`1 ≤ N ≤ 30000`），接著 `N` 行 `A B C`，`0 ≤ A ≤ 10⁵`、`1 ≤ B ≤ 10⁵` 且 `1 ≤ C ≤ 1000`。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: p`。"
+      "zh": "要在一棟大樓的樓層上刊登廣告。每份訂單涵蓋從第 `A` 層開始的 `B` 層樓（第 `A` 到 `A + B - 1` 層），並支付 `C`。任何樓層都不能同時放兩個廣告，而且每份訂單要嘛完全依照要求刊登，要嘛就不刊登。請選擇訂單使總收入最大。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 50`）。每筆測資開頭是 `N`（`1 ≤ N ≤ 30000`），接著 `N` 行 `A B C`，`0 ≤ A ≤ 10⁵`、`1 ≤ B ≤ 10⁵` 且 `1 ≤ C ≤ 1000`。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: p`。",
+      "vi": "Các quảng cáo sẽ được đặt trên các tầng của một tòa nhà. Mỗi đơn hàng chiếm `B` tầng bắt đầu từ tầng `A` (các tầng `A` đến `A + B - 1`) và trả `C`. Không tầng nào chứa được hai quảng cáo, và mỗi đơn hoặc được đặt đúng như yêu cầu hoặc không đặt. Chọn các đơn để tổng số tiền nhận được lớn nhất.\n\n## Đầu vào\n\nDòng đầu là `T` (`T ≤ 50`). Mỗi trường hợp bắt đầu bằng `N` (`1 ≤ N ≤ 30000`), theo sau là `N` dòng `A B C` với `0 ≤ A ≤ 10⁵`, `1 ≤ B ≤ 10⁵` và `1 ≤ C ≤ 1000`.\n\n## Đầu ra\n\nVới trường hợp `k`, in `Case k: p`.",
+      "ru": "На этажах здания нужно разместить рекламу. Каждый заказ занимает `B` этажей, начиная с этажа `A` (этажи от `A` до `A + B - 1`), и приносит `C`. На одном этаже не может быть двух реклам, а заказ либо выполняется точно как указано, либо не выполняется совсем. Выберите заказы так, чтобы общая оплата была наибольшей.\n\n## Ввод\n\nВ первой строке `T` (`T ≤ 50`). Каждый случай начинается с `N` (`1 ≤ N ≤ 30000`), затем идут `N` строк `A B C`, где `0 ≤ A ≤ 10⁵`, `1 ≤ B ≤ 10⁵` и `1 ≤ C ≤ 1000`.\n\n## Вывод\n\nДля случая `k` выведите `Case k: p`.",
+      "id": "Iklan akan dipasang di lantai-lantai sebuah gedung. Setiap pesanan menempati `B` lantai mulai dari lantai `A` (lantai `A` sampai `A + B - 1`) dan membayar `C`. Tidak ada lantai yang bisa memuat dua iklan, dan sebuah pesanan dipasang persis seperti yang diminta atau tidak sama sekali. Pilih pesanan agar total pembayaran paling besar.\n\n## Masukan\n\nBaris pertama adalah `T` (`T ≤ 50`). Setiap kasus diawali `N` (`1 ≤ N ≤ 30000`), diikuti `N` baris `A B C` dengan `0 ≤ A ≤ 10⁵`, `1 ≤ B ≤ 10⁵`, dan `1 ≤ C ≤ 1000`.\n\n## Keluaran\n\nUntuk kasus `k`, cetak `Case k: p`."
     }
   },
   "11917": {
@@ -3477,7 +3567,10 @@
     "sample_input": "3\n3\ncompiler 4\ncplusplus 1\njava 8\n5\ncompiler\n2\nalgorithm 3\nmath 9\n4\nmath\n2\njava 8\nai 3\n6\ncalculus\n",
     "sample_output": "Case 1: Yesss\nCase 2: Late\nCase 3: Do your own homework!\n",
     "translations": {
-      "zh": "Sparrow 會做某些科目的作業，每科需要已知的天數。有一份作業要在 `D` 天後繳交，遲交最多可以接受到 `D + 5` 天。判斷 Sparrow 能不能完成。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 100`）。每筆測資開頭是 `N`，接著 `N` 行 `subject days`，然後是 `D`，再來是要繳交的科目名稱。名稱是由 1 到 20 個字母組成、互不相同的小寫單字，所有數字都介於 1 到 100。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: `，後面接著：如果她最多需要 `D` 天，輸出 `Yesss`；如果最多需要 `D + 5` 天，輸出 `Late`；其他情況，或她不會這個科目時，輸出 `Do your own homework!`。"
+      "zh": "Sparrow 會做某些科目的作業，每科需要已知的天數。有一份作業要在 `D` 天後繳交，遲交最多可以接受到 `D + 5` 天。判斷 Sparrow 能不能完成。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 100`）。每筆測資開頭是 `N`，接著 `N` 行 `subject days`，然後是 `D`，再來是要繳交的科目名稱。名稱是由 1 到 20 個字母組成、互不相同的小寫單字，所有數字都介於 1 到 100。\n\n## 輸出\n\n對第 `k` 筆測資，輸出 `Case k: `，後面接著：如果她最多需要 `D` 天，輸出 `Yesss`；如果最多需要 `D + 5` 天，輸出 `Late`；其他情況，或她不會這個科目時，輸出 `Do your own homework!`。",
+      "vi": "Sparrow làm được bài tập của một số môn, mỗi môn mất một số ngày đã biết. Một bài tập phải nộp sau `D` ngày, và nộp muộn được chấp nhận đến `D + 5` ngày. Hãy xác định Sparrow có làm kịp không.\n\n## Đầu vào\n\nDòng đầu là `T` (`T ≤ 100`). Mỗi trường hợp bắt đầu bằng `N`, rồi `N` dòng `subject days`, rồi `D`, rồi tên môn có bài phải nộp. Các tên là những từ chữ thường khác nhau dài 1 đến 20 chữ cái, và mọi số đều từ 1 đến 100.\n\n## Đầu ra\n\nVới trường hợp `k`, in `Case k: ` theo sau là `Yesss` nếu cô cần nhiều nhất `D` ngày, `Late` nếu cô cần nhiều nhất `D + 5` ngày, và `Do your own homework!` trong các trường hợp còn lại hoặc nếu cô không biết môn đó.",
+      "ru": "Спэрроу умеет делать домашние задания по некоторым предметам, на каждый уходит известное число дней. Задание нужно сдать через `D` дней, а с опозданием его принимают до `D + 5` дней. Определите, успеет ли Спэрроу.\n\n## Ввод\n\nВ первой строке `T` (`T ≤ 100`). Каждый случай начинается с `N`, затем `N` строк `subject days`, затем `D`, затем название предмета, по которому задано задание. Названия — различные слова из 1–20 строчных букв, все числа от 1 до 100.\n\n## Вывод\n\nДля случая `k` выведите `Case k: `, а затем `Yesss`, если нужно не больше `D` дней, `Late`, если нужно не больше `D + 5`, и `Do your own homework!` в остальных случаях или если этот предмет Спэрроу не знает.",
+      "id": "Sparrow bisa mengerjakan PR beberapa mata pelajaran, masing-masing memerlukan jumlah hari yang diketahui. Sebuah tugas harus dikumpulkan dalam `D` hari, dan pengumpulan terlambat diterima hingga `D + 5` hari. Tentukan apakah Sparrow bisa mengerjakannya.\n\n## Masukan\n\nBaris pertama adalah `T` (`T ≤ 100`). Setiap kasus diawali `N`, lalu `N` baris `subject days`, lalu `D`, lalu nama mata pelajaran yang tugasnya harus dikumpulkan. Nama-namanya adalah kata berbeda berhuruf kecil sepanjang 1 sampai 20 huruf, dan semua bilangan dari 1 sampai 100.\n\n## Keluaran\n\nUntuk kasus `k`, cetak `Case k: ` diikuti `Yesss` jika ia memerlukan paling banyak `D` hari, `Late` jika memerlukan paling banyak `D + 5`, dan `Do your own homework!` untuk selain itu atau jika ia tidak menguasai mata pelajarannya."
     }
   },
   "11934": {
@@ -3489,7 +3582,10 @@
     "sample_input": "0 0 10 5 100\n0 0 10 6 100\n1 2 3 4 5\n1 2 3 3 5\n0 0 0 0 0\n",
     "sample_output": "101\n0\n0\n4\n",
     "translations": {
-      "zh": "對 `f(x) = ax² + bx + c`，計算 `f(0), f(1), ..., f(L)` 中有幾個能被 `d` 整除。\n\n## 輸入\n\n每行一筆測資：`a b c d L`，`-1000 ≤ a, b, c ≤ 1000`、`1 < d < 1000000` 且 `0 ≤ L < 1000`。`0 0 0 0 0` 表示輸入結束。\n\n## 輸出\n\n對每筆測資，輸出個數。\n\n## 備註\n\n`f(x)` 可能是負數，而且會超出 32 位元整數的範圍。"
+      "zh": "對 `f(x) = ax² + bx + c`，計算 `f(0), f(1), ..., f(L)` 中有幾個能被 `d` 整除。\n\n## 輸入\n\n每行一筆測資：`a b c d L`，`-1000 ≤ a, b, c ≤ 1000`、`1 < d < 1000000` 且 `0 ≤ L < 1000`。`0 0 0 0 0` 表示輸入結束。\n\n## 輸出\n\n對每筆測資，輸出個數。\n\n## 備註\n\n`f(x)` 可能是負數，而且會超出 32 位元整數的範圍。",
+      "vi": "Với `f(x) = ax² + bx + c`, đếm xem có bao nhiêu giá trị trong `f(0), f(1), ..., f(L)` chia hết cho `d`.\n\n## Đầu vào\n\nMỗi dòng một trường hợp: `a b c d L` với `-1000 ≤ a, b, c ≤ 1000`, `1 < d < 1000000` và `0 ≤ L < 1000`. `0 0 0 0 0` kết thúc đầu vào.\n\n## Đầu ra\n\nVới mỗi trường hợp, in số lượng.\n\n## Ghi chú\n\n`f(x)` có thể âm và không vừa trong số nguyên 32 bit.",
+      "ru": "Для `f(x) = ax² + bx + c` посчитайте, сколько из значений `f(0), f(1), ..., f(L)` делятся на `d`.\n\n## Ввод\n\nПо одному случаю в строке: `a b c d L`, где `-1000 ≤ a, b, c ≤ 1000`, `1 < d < 1000000` и `0 ≤ L < 1000`. `0 0 0 0 0` завершает ввод.\n\n## Вывод\n\nДля каждого случая выведите количество.\n\n## Примечания\n\n`f(x)` может быть отрицательным и не помещается в 32-битное целое число.",
+      "id": "Untuk `f(x) = ax² + bx + c`, hitunglah berapa banyak dari `f(0), f(1), ..., f(L)` yang habis dibagi `d`.\n\n## Masukan\n\nSatu kasus per baris: `a b c d L` dengan `-1000 ≤ a, b, c ≤ 1000`, `1 < d < 1000000`, dan `0 ≤ L < 1000`. `0 0 0 0 0` mengakhiri masukan.\n\n## Keluaran\n\nUntuk setiap kasus, cetak banyaknya.\n\n## Catatan\n\n`f(x)` bisa negatif dan tidak muat dalam bilangan bulat 32 bit."
     }
   },
   "11942": {
@@ -3500,7 +3596,10 @@
     "sample_input": "3\n13 25 39 40 55 62 68 77 88 95\n88 62 77 20 40 10 99 56 45 36\n91 78 61 59 54 49 43 33 26 18\n",
     "sample_output": "Lumberjacks:\nOrdered\nUnordered\nOrdered\n",
     "translations": {
-      "zh": "每組十位伐木工依鬍子長度排成一列。判斷這一組是否有排序，不論是由短到長還是由長到短。\n\n## 輸入\n\n第一行是 `N`（`0 < N < 20`）。接下來每行十個小於 100 的不同正整數。\n\n## 輸出\n\n先輸出 `Lumberjacks:`，接著每組一行：`Ordered` 或 `Unordered`。"
+      "zh": "每組十位伐木工依鬍子長度排成一列。判斷這一組是否有排序，不論是由短到長還是由長到短。\n\n## 輸入\n\n第一行是 `N`（`0 < N < 20`）。接下來每行十個小於 100 的不同正整數。\n\n## 輸出\n\n先輸出 `Lumberjacks:`，接著每組一行：`Ordered` 或 `Unordered`。",
+      "vi": "Mỗi nhóm mười người tiều phu xếp hàng theo độ dài râu. Hãy xác định nhóm có được sắp thứ tự hay không, từ ngắn nhất đến dài nhất hoặc từ dài nhất đến ngắn nhất.\n\n## Đầu vào\n\nDòng đầu là `N` (`0 < N < 20`). Mỗi dòng tiếp theo có mười số nguyên dương khác nhau nhỏ hơn 100.\n\n## Đầu ra\n\nTrước hết in `Lumberjacks:`, rồi mỗi nhóm một dòng: `Ordered` hoặc `Unordered`.",
+      "ru": "Каждая группа из десяти лесорубов выстроена по длине бороды. Определите, упорядочена ли группа: от самой короткой к самой длинной или от самой длинной к самой короткой.\n\n## Ввод\n\nВ первой строке `N` (`0 < N < 20`). В каждой следующей строке десять различных положительных целых чисел меньше 100.\n\n## Вывод\n\nСначала выведите `Lumberjacks:`, затем по строке на группу: `Ordered` или `Unordered`.",
+      "id": "Setiap kelompok sepuluh penebang kayu berbaris menurut panjang janggut. Tentukan apakah kelompok itu terurut, dari terpendek ke terpanjang atau dari terpanjang ke terpendek.\n\n## Masukan\n\nBaris pertama adalah `N` (`0 < N < 20`). Setiap baris berikutnya berisi sepuluh bilangan bulat positif berbeda di bawah 100.\n\n## Keluaran\n\nPertama cetak `Lumberjacks:`, lalu satu baris per kelompok: `Ordered` atau `Unordered`."
     }
   },
   "11956": {
@@ -3512,7 +3611,10 @@
     "sample_input": "1\n..++<><<+++>>++++++++++++++++++++++++++>>>+++<+...++<><<+++>>++++++++++++++++++++++++++>>>+++<+...++<><<+++>>++++++++++++++++++++++++++>>>+++<+.\n",
     "sample_output": "Case 1: 1F 00 20 03 1D 03 01 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00\n",
     "translations": {
-      "zh": "解譯一個以 Brainfuck 的小子集寫成的程式。記憶體有 100 個位元組，一開始全部為 0，指標從最左邊的位元組開始。記憶體是環狀的：從最後一個位元組往右移會回到第一個，反之亦然。位元組的值也是循環的：255 + 1 = 0，0 - 1 = 255。\n\n- `>` 把指標往右移；`<` 把指標往左移；\n- `+` 把目前的位元組加一；`-` 把它減一；\n- `.` 輸出目前的位元組，不會影響記憶體。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 100`）。接下來每行一個少於 100000 個字元的程式。\n\n## 輸出\n\n對第 `t` 筆測試，輸出 `Case t: `，後面在同一行接著程式結束後記憶體中全部 100 個位元組，每個寫成兩位大寫十六進位數字，以一個空白隔開。"
+      "zh": "解譯一個以 Brainfuck 的小子集寫成的程式。記憶體有 100 個位元組，一開始全部為 0，指標從最左邊的位元組開始。記憶體是環狀的：從最後一個位元組往右移會回到第一個，反之亦然。位元組的值也是循環的：255 + 1 = 0，0 - 1 = 255。\n\n- `>` 把指標往右移；`<` 把指標往左移；\n- `+` 把目前的位元組加一；`-` 把它減一；\n- `.` 輸出目前的位元組，不會影響記憶體。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 100`）。接下來每行一個少於 100000 個字元的程式。\n\n## 輸出\n\n對第 `t` 筆測試，輸出 `Case t: `，後面在同一行接著程式結束後記憶體中全部 100 個位元組，每個寫成兩位大寫十六進位數字，以一個空白隔開。",
+      "vi": "Thông dịch một chương trình viết bằng một tập con nhỏ của Brainfuck. Bộ nhớ gồm 100 byte, ban đầu đều bằng 0, và con trỏ bắt đầu ở byte ngoài cùng bên trái. Bộ nhớ là vòng tròn: đi sang phải từ byte cuối sẽ đến byte đầu và ngược lại. Các byte cũng vòng tròn: 255 + 1 = 0 và 0 - 1 = 255.\n\n- `>` chuyển con trỏ sang phải; `<` chuyển nó sang trái;\n- `+` tăng byte hiện tại; `-` giảm nó;\n- `.` xuất byte hiện tại, không ảnh hưởng đến bộ nhớ.\n\n## Đầu vào\n\nDòng đầu là `T` (`T ≤ 100`). Mỗi dòng tiếp theo có một chương trình ít hơn 100000 ký tự.\n\n## Đầu ra\n\nVới test `t`, in `Case t: ` theo sau là toàn bộ 100 byte của bộ nhớ sau khi chương trình kết thúc, mỗi byte viết bằng hai chữ số thập lục phân in hoa, cách nhau đúng một khoảng trắng, trên một dòng.",
+      "ru": "Выполните программу на небольшом подмножестве языка Brainfuck. Память — 100 байт, сначала все равны 0, указатель стоит на самом левом байте. Память закольцована: шаг вправо с последнего байта ведёт на первый, и наоборот. Байты тоже закольцованы: 255 + 1 = 0 и 0 - 1 = 255.\n\n- `>` сдвигает указатель вправо; `<` — влево;\n- `+` увеличивает текущий байт; `-` уменьшает его;\n- `.` выводит текущий байт, на память это не влияет.\n\n## Ввод\n\nВ первой строке `T` (`T ≤ 100`). В каждой следующей строке одна программа короче 100000 символов.\n\n## Вывод\n\nДля теста `t` выведите `Case t: `, а затем в той же строке все 100 байт памяти после завершения программы, каждый двумя шестнадцатеричными цифрами с заглавными буквами, через один пробел.",
+      "id": "Jalankan program dalam sebagian kecil bahasa Brainfuck. Memorinya 100 byte, semuanya mulai dari 0, dan penunjuk mulai di byte paling kiri. Memori bersifat melingkar: bergerak ke kanan dari byte terakhir menuju byte pertama dan sebaliknya. Byte juga melingkar: 255 + 1 = 0 dan 0 - 1 = 255.\n\n- `>` menggeser penunjuk ke kanan; `<` menggesernya ke kiri;\n- `+` menaikkan byte saat ini; `-` menurunkannya;\n- `.` mengeluarkan byte saat ini, yang tidak memengaruhi memori.\n\n## Masukan\n\nBaris pertama adalah `T` (`T ≤ 100`). Setiap baris berikutnya berisi satu program kurang dari 100000 karakter.\n\n## Keluaran\n\nUntuk tes `t`, cetak `Case t: ` diikuti seluruh 100 byte memori setelah program selesai, masing-masing sebagai dua digit heksadesimal huruf kapital, dipisahkan satu spasi, pada satu baris."
     }
   },
   "11957": {
@@ -3523,7 +3625,10 @@
     "sample_input": "2\n4\n....\n....\n....\n..W.\n8\n.B.B.B..\n........\n........\n..B.....\n........\n..B.....\n.W......\n........\n",
     "sample_output": "Case 1: 5\nCase 2: 1\n",
     "translations": {
-      "zh": "在一個 `N × N` 的棋盤上有一個白棋 `W` 和一些黑棋 `B`。白棋往棋盤上方移動：它可以斜向往左上或右上走一步到空格上；或者，如果那個斜向相鄰的格子上有黑棋，就跳過它，落到它正後方的空格上。黑棋永遠不動，也不會被移除。請計算讓白棋抵達最上面一列的不同路徑數。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 100`）。每筆測試有 `N`（`1 ≤ N ≤ 100`），接著 `N` 行，每行 `N` 個由 `W`、`B` 和 `.` 組成的字元。恰好有一個 `W`。\n\n## 輸出\n\n對第 `t` 筆測試，輸出 `Case t: S`，其中 `S` 是路徑數除以 `1000007` 的餘數。\n\n## 備註\n\n棋子一抵達最上面一列，路徑就結束。如果它一開始就在最上面一列，就有一條路徑，也就是空路徑。"
+      "zh": "在一個 `N × N` 的棋盤上有一個白棋 `W` 和一些黑棋 `B`。白棋往棋盤上方移動：它可以斜向往左上或右上走一步到空格上；或者，如果那個斜向相鄰的格子上有黑棋，就跳過它，落到它正後方的空格上。黑棋永遠不動，也不會被移除。請計算讓白棋抵達最上面一列的不同路徑數。\n\n## 輸入\n\n第一行是 `T`（`T ≤ 100`）。每筆測試有 `N`（`1 ≤ N ≤ 100`），接著 `N` 行，每行 `N` 個由 `W`、`B` 和 `.` 組成的字元。恰好有一個 `W`。\n\n## 輸出\n\n對第 `t` 筆測試，輸出 `Case t: S`，其中 `S` 是路徑數除以 `1000007` 的餘數。\n\n## 備註\n\n棋子一抵達最上面一列，路徑就結束。如果它一開始就在最上面一列，就有一條路徑，也就是空路徑。",
+      "vi": "Trên bàn cờ `N × N` có một quân trắng `W` và một số quân đen `B`. Quân trắng đi lên phía trên bàn cờ: nó có thể đi chéo lên trái hoặc lên phải vào ô trống, hoặc nếu ô chéo kề đó có quân đen thì nhảy qua quân đó vào ô trống ngay phía sau. Quân đen không bao giờ di chuyển và không bị lấy đi. Đếm số đường đi khác nhau đưa quân trắng đến hàng trên cùng.\n\n## Đầu vào\n\nDòng đầu là `T` (`T ≤ 100`). Mỗi test có `N` (`1 ≤ N ≤ 100`), theo sau là `N` dòng, mỗi dòng `N` ký tự trong số `W`, `B` và `.`. Có đúng một `W`.\n\n## Đầu ra\n\nVới test `t`, in `Case t: S`, trong đó `S` là số đường đi theo modulo `1000007`.\n\n## Ghi chú\n\nĐường đi kết thúc ngay khi quân trắng đến hàng trên cùng. Nếu nó bắt đầu ở hàng trên cùng thì có một đường đi, là đường rỗng.",
+      "ru": "На доске `N × N` стоит одна белая шашка `W` и несколько чёрных `B`. Белая шашка движется вверх по доске: она может пойти по диагонали вверх-влево или вверх-вправо на свободную клетку, а если на этой соседней клетке стоит чёрная шашка — перепрыгнуть через неё на свободную клетку сразу за ней. Чёрные шашки не двигаются и не снимаются. Посчитайте различные пути, приводящие белую шашку в верхний ряд.\n\n## Ввод\n\nВ первой строке `T` (`T ≤ 100`). В каждом тесте `N` (`1 ≤ N ≤ 100`), затем `N` строк по `N` символов из `W`, `B` и `.`. На доске ровно одна `W`.\n\n## Вывод\n\nДля теста `t` выведите `Case t: S`, где `S` — количество путей по модулю `1000007`.\n\n## Примечания\n\nПуть заканчивается, как только шашка попадает в верхний ряд. Если она стоит там с самого начала, путь один — пустой.",
+      "id": "Pada papan `N × N` ada satu bidak putih `W` dan beberapa bidak hitam `B`. Bidak putih bergerak ke atas papan: ia bisa melangkah diagonal ke kiri atas atau kanan atas menuju sel kosong, atau, jika tetangga diagonal itu berisi bidak hitam, melompatinya menuju sel kosong tepat di belakangnya. Bidak hitam tidak pernah bergerak dan tidak disingkirkan. Hitunglah jalur berbeda yang membawa bidak putih ke baris paling atas.\n\n## Masukan\n\nBaris pertama adalah `T` (`T ≤ 100`). Setiap tes memiliki `N` (`1 ≤ N ≤ 100`), diikuti `N` baris berisi `N` karakter dari `W`, `B`, dan `.`. Tepat ada satu `W`.\n\n## Keluaran\n\nUntuk tes `t`, cetak `Case t: S`, dengan `S` jumlah jalur modulo `1000007`.\n\n## Catatan\n\nJalur berakhir begitu bidak mencapai baris paling atas. Jika bidak mulai di baris paling atas, ada satu jalur, yaitu jalur kosong."
     }
   },
   "11960": {
