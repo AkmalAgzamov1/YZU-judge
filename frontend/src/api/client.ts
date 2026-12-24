@@ -17,6 +17,8 @@ type CurrentUser =
 
 type CodeSent = components["schemas"]["CodeSent"];
 
+type GoogleLoginRequest = components["schemas"]["GoogleLogin"];
+
 type ResetPasswordRequest = components["schemas"]["ResetPassword"];
 
 type Problem = components["schemas"]["ProblemOut"];
@@ -172,6 +174,14 @@ async function request<T>(
 export const authApi = {
   login(data: LoginRequest): Promise<LoginResponse> {
     return request<LoginResponse>("/users/login", {
+      method: "POST",
+      body: JSON.stringify(data),
+    });
+  },
+
+  // Signs in with the code Google sent back; creates the account the first time.
+  google(data: GoogleLoginRequest): Promise<LoginResponse> {
+    return request<LoginResponse>("/users/google", {
       method: "POST",
       body: JSON.stringify(data),
     });

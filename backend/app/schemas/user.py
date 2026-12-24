@@ -25,6 +25,12 @@ class UserLogin(BaseModel):
     username: Annotated[str, Field(max_length = 256)]
     password: Annotated[str, Field(max_length = 1024)]
 
+class GoogleLogin(BaseModel):
+    """What the browser brings back from Google."""
+    code: Annotated[str, Field(max_length = 2048)]
+    code_verifier: Annotated[str, Field(max_length = 128)]
+    redirect_uri: Annotated[str, Field(max_length = 256)]
+
 class Token(BaseModel):
     access_token: str
     token_type: str

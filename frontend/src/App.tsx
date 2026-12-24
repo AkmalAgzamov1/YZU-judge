@@ -6,6 +6,7 @@ import RequireAuth from "./auth/RequireAuth";
 import Account from "./pages/Account";
 import ForgotPassword from "./pages/ForgotPassword";
 import VerifyEmail from "./pages/VerifyEmail";
+import GoogleCallback from "./pages/GoogleCallback";
 import Landing from "./pages/Landing";
 import Learn from "./pages/Learn";
 import Legal from "./pages/Legal";
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/auth/google" element={<GoogleCallback />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/problems" element={<Problems />} />

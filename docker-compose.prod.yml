@@ -12,6 +12,9 @@ x-backend: &backend
     # Required: without it, sign up codes would only be printed to the log.
     RESEND_API_KEY: ${RESEND_API_KEY:?set RESEND_API_KEY in .env}
     EMAIL_FROM: ${EMAIL_FROM:-YZU Judge <codes@send.yzujudge.com>}
+    # Optional: "Continue with Google" is off without these.
+    GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     TEST_DATA_DIR: /data/test_data
     API_DOCS: "off"
     # Rate limits. Defaults match the app; set them in .env to fit the class size
@@ -77,6 +80,10 @@ services:
     build:
       context: .
       dockerfile: deploy/web.Dockerfile
+      args:
+        # The client id is public; the secret stays in the API. Built into the page,
+        # so changing it needs a rebuild (up -d --build).
+        GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
     restart: unless-stopped
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-localhost}

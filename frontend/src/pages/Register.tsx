@@ -4,6 +4,7 @@ import { ApiError } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import AuthLayout from "../components/AuthLayout";
 import Field from "../components/Field";
+import GoogleSignIn from "../components/GoogleSignIn";
 import { buttonPrimary, focusRing } from "../components/ui";
 import { useI18n, type Key } from "../i18n";
 
@@ -85,6 +86,8 @@ export default function Register() {
       title={t("Create your account")}
       subtitle={t("Free for every YZU student.")}
     >
+      <GoogleSignIn />
+
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         <Field
           id="username"

@@ -18,6 +18,16 @@ The server checks GitHub every minute, rebuilds when `main` has changed, and re-
 journalctl -u yzu-auto-deploy
 ```
 
+## Sign in with Google
+
+Optional. Without it the site only has usernames and passwords.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/auth/overview), create a project and set up its consent screen: audience External, the site's home page, `/privacy` and `/terms`. Publish the app, or only test users can sign in. The only scopes used are `openid` and `email`, which need no review by Google.
+2. Create an OAuth client of type "Web application" with the redirect URI `https://yzujudge.com/auth/google` (and `http://localhost:5173/auth/google` for development).
+3. Put its id and secret in `.env` as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then run `docker compose -f docker-compose.prod.yml up -d --build`. The id is built into the pages, so a restart alone is not enough.
+
+For local development, put both in `backend/.env` and the id in `frontend/.env.local` as `VITE_GOOGLE_CLIENT_ID`.
+
 ## Backups
 
 Add `deploy/backup.sh` to cron for daily backups. Fill in `BACKUP_S3_*` in `.env` to also copy each one to a Cloudflare R2 bucket, so the backups survive losing the server. The script's header explains how to restore.

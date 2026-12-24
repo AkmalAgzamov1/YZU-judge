@@ -33,6 +33,12 @@ ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 60 * 
 RESEND_API_KEY = os.getenv("RESEND_API_KEY", "").strip()
 EMAIL_FROM = os.getenv("EMAIL_FROM", "YZU Judge <codes@send.yzujudge.com>")
 
+# "Continue with Google". Both come from an OAuth client in the Google Cloud console.
+# Without them the endpoint answers 503; the frontend hides its button on its own when
+# it was built without VITE_GOOGLE_CLIENT_ID.
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "").strip()
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "").strip()
+
 # The interactive docs and the OpenAPI schema are a map of every endpoint. Development
 # keeps them (npm run gen:api reads the schema); docker-compose.prod.yml turns them off.
 API_DOCS = os.getenv("API_DOCS", "on").lower() != "off"
