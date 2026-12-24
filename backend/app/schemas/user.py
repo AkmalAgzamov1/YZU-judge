@@ -19,11 +19,20 @@ class UserOut(BaseModel):
     created_at: datetime
     is_admin: bool = False
 
+class UsernameChange(BaseModel):
+    username: Annotated[str, Field(max_length = 256)]
+
 # Only a cap against huge requests; the real rules are checked at sign up.
 class UserLogin(BaseModel):
     # A username or an email. The name stays, because pages opened before a deploy still send it.
     username: Annotated[str, Field(max_length = 256)]
     password: Annotated[str, Field(max_length = 1024)]
+
+class GoogleLogin(BaseModel):
+    """What the browser brings back from Google."""
+    code: Annotated[str, Field(max_length = 2048)]
+    code_verifier: Annotated[str, Field(max_length = 128)]
+    redirect_uri: Annotated[str, Field(max_length = 256)]
 
 class Token(BaseModel):
     access_token: str

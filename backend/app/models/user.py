@@ -24,3 +24,6 @@ class User(Base):
 
     # Goes up on every password reset. Tokens carry it, so older tokens stop working.
     token_version = Column(Integer, nullable = False, default = 0)
+
+    # Google's id for the linked Google account, None until the first Google sign in.
+    google_sub = Column(String(255), unique = True, nullable = True, index = True)

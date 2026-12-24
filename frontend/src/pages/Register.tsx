@@ -4,8 +4,10 @@ import { ApiError } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import AuthLayout from "../components/AuthLayout";
 import Field from "../components/Field";
+import GoogleSignIn from "../components/GoogleSignIn";
 import { buttonPrimary, focusRing } from "../components/ui";
 import { useI18n, type Key } from "../i18n";
+import { usernameError } from "../lib/username";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -25,10 +27,8 @@ function validate(
 ): Errors {
   const errors: Errors = {};
 
-  if (!username.trim()) errors.username = "Choose a username.";
-  else if (username.trim().length < 3) errors.username = "Use at least 3 characters.";
-  else if (username.trim().length > 32) errors.username = "Use at most 32 characters.";
-  else if (/\s/.test(username.trim())) errors.username = "Usernames cannot contain spaces.";
+  const nameError = usernameError(username);
+  if (nameError) errors.username = nameError;
 
   if (!email.trim()) errors.email = "Enter your email address.";
   else if (!EMAIL_PATTERN.test(email.trim())) errors.email = "That email address looks incomplete.";
@@ -85,6 +85,8 @@ export default function Register() {
       title={t("Create your account")}
       subtitle={t("Free for every YZU student.")}
     >
+      <GoogleSignIn />
+
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         <Field
           id="username"

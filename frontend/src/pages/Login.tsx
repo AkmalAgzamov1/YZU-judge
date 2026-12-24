@@ -4,6 +4,7 @@ import { ApiError, unverifiedEmail } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import AuthLayout from "../components/AuthLayout";
 import Field from "../components/Field";
+import GoogleSignIn from "../components/GoogleSignIn";
 import { buttonPrimary, focusRing } from "../components/ui";
 import { useI18n } from "../i18n";
 
@@ -62,6 +63,8 @@ export default function Login() {
           {t("Your session expired. Sign in again to continue where you left off.")}
         </p>
       )}
+
+      <GoogleSignIn from={from} />
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
         <Field

@@ -20,6 +20,7 @@ interface AuthContextValue {
   ) => Promise<string>;
   // Signs in with a token from email verification or a password reset.
   signInWithToken: (token: string) => Promise<void>;
+  changeUsername: (username: string) => Promise<void>;
   logout: () => void;
   // True after the server rejected a stored token, until the next sign in.
   sessionExpired: boolean;
@@ -135,6 +136,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const changeUsername = useCallback(async (username: string) => {
+    setUser(await authApi.changeUsername(username));
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);
     setUser(null);
@@ -142,7 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, isLoading, login, register, signInWithToken, logout, sessionExpired }}
+      value={{ user, isLoading, login, register, signInWithToken, changeUsername, logout, sessionExpired }}
     >
       {children}
     </AuthContext.Provider>

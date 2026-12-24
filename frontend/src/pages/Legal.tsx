@@ -16,11 +16,15 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   en: {
     privacy: {
       title: "Privacy policy",
-      updated: "December 5, 2026",
+      updated: "December 24, 2026",
       sections: [
         {
           heading: "What we store",
-          body: "Your username, your email address, a hashed version of your password, the code you submit, the verdicts it receives, and the messages you exchange with the YZU Judge team. Nothing else.",
+          body: "Your username, your email address, a hashed version of your password, your Google account ID if you sign in with Google, the code you submit, the verdicts it receives, and the messages you exchange with the YZU Judge team. Nothing else.",
+        },
+        {
+          heading: "Signing in with Google",
+          body: "Optional. If you choose it, Google tells us your email address and an ID for your Google account, and nothing more: not your password, your name or your contacts. We use them only to sign you in.",
         },
         {
           heading: "Why we store it",
@@ -62,11 +66,15 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   zh: {
     privacy: {
       title: "隱私權政策",
-      updated: "2026 年 12 月 5 日",
+      updated: "2026 年 12 月 24 日",
       sections: [
         {
           heading: "我們保存哪些資料",
-          body: "你的使用者名稱、電子郵件、經過雜湊處理的密碼、你提交的程式碼、評測結果，以及你和 YZU Judge 團隊往來的訊息。僅此而已。",
+          body: "你的使用者名稱、電子郵件、經過雜湊處理的密碼、你的 Google 帳號 ID（若你使用 Google 登入）、你提交的程式碼、評測結果，以及你和 YZU Judge 團隊往來的訊息。僅此而已。",
+        },
+        {
+          heading: "使用 Google 登入",
+          body: "這是選用功能。若你選擇使用，Google 只會告訴我們你的電子郵件和 Google 帳號 ID，不會提供你的密碼、姓名或聯絡人。我們僅用這些資料讓你登入。",
         },
         {
           heading: "為什麼保存",
@@ -108,11 +116,15 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   vi: {
     privacy: {
       title: "Chính sách bảo mật",
-      updated: "Ngày 5 tháng 12 năm 2026",
+      updated: "Ngày 24 tháng 12 năm 2026",
       sections: [
         {
           heading: "Chúng tôi lưu những gì",
-          body: "Tên đăng nhập, địa chỉ email, một bản băm của mật khẩu, code bạn nộp, các kết quả chấm nó nhận được, và các tin nhắn giữa bạn với đội YZU Judge. Không có gì khác.",
+          body: "Tên đăng nhập, địa chỉ email, một bản băm của mật khẩu, ID tài khoản Google nếu bạn đăng nhập bằng Google, code bạn nộp, các kết quả chấm nó nhận được, và các tin nhắn giữa bạn với đội YZU Judge. Không có gì khác.",
+        },
+        {
+          heading: "Đăng nhập bằng Google",
+          body: "Không bắt buộc. Nếu bạn chọn cách này, Google chỉ cho chúng tôi biết địa chỉ email và ID tài khoản Google của bạn, không có mật khẩu, tên hay danh bạ. Chúng tôi chỉ dùng chúng để đăng nhập cho bạn.",
         },
         {
           heading: "Vì sao chúng tôi lưu",
@@ -154,11 +166,15 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   ru: {
     privacy: {
       title: "Политика конфиденциальности",
-      updated: "5 декабря 2026",
+      updated: "24 декабря 2026",
       sections: [
         {
           heading: "Что мы храним",
-          body: "Твой логин, адрес email, хеш пароля, отправленный код, полученные вердикты и сообщения, которыми ты обмениваешься с командой YZU Judge. Ничего больше.",
+          body: "Твой логин, адрес email, хеш пароля, ID твоего аккаунта Google, если ты входишь через Google, отправленный код, полученные вердикты и сообщения, которыми ты обмениваешься с командой YZU Judge. Ничего больше.",
+        },
+        {
+          heading: "Вход через Google",
+          body: "Это по желанию. Если ты его выберешь, Google сообщит нам только твой email и ID аккаунта Google — без пароля, имени и контактов. Они нужны нам только для входа.",
         },
         {
           heading: "Зачем мы это храним",
@@ -200,11 +216,15 @@ const content: Record<Lang, Record<LegalProps["kind"], Page>> = {
   id: {
     privacy: {
       title: "Kebijakan privasi",
-      updated: "5 Desember 2026",
+      updated: "24 Desember 2026",
       sections: [
         {
           heading: "Apa yang kami simpan",
-          body: "Nama pengguna, alamat email, versi ter-hash kata sandimu, kode yang kamu kirim, verdict yang diperolehnya, dan pesan antara kamu dan tim YZU Judge. Tidak ada yang lain.",
+          body: "Nama pengguna, alamat email, versi ter-hash kata sandimu, ID akun Google-mu jika kamu masuk dengan Google, kode yang kamu kirim, verdict yang diperolehnya, dan pesan antara kamu dan tim YZU Judge. Tidak ada yang lain.",
+        },
+        {
+          heading: "Masuk dengan Google",
+          body: "Opsional. Jika kamu memilihnya, Google hanya memberi tahu kami alamat email dan ID akun Google-mu, bukan kata sandi, nama, atau kontakmu. Kami memakainya hanya untuk memasukkanmu.",
         },
         {
           heading: "Kenapa kami menyimpannya",

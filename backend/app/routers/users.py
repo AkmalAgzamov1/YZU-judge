@@ -1,4 +1,5 @@
 import logging
+import secrets
 import unicodedata
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -10,11 +11,13 @@ from ..models.user import User
 from ..schemas.user import (
     CodeSent,
     EmailOnly,
+    GoogleLogin,
     ResetPassword,
     Token,
     UserCreate,
     UserLogin,
     UserOut,
+    UsernameChange,
     VerifyEmail,
 )
 from ..security import hash_password, verify_password_or_dummy, create_access_token
@@ -29,6 +32,7 @@ from ..rate_limit import client_ip, hit
 from ..dependencies import get_current_user, get_token_payload
 from ..services import mailer
 from ..services.email_codes import RESET, VERIFY, CodeError, consume_code, issue_code
+from ..services.google_login import GoogleIdentity, GoogleLoginError, fetch_identity
 
 
 logger = logging.getLogger(__name__)
@@ -42,6 +46,9 @@ router = APIRouter(
 USERNAME_MIN, USERNAME_MAX = 3, 32
 PASSWORD_MIN, PASSWORD_MAX = 8, 128
 
+# Stops one account from trying name after name to learn who is registered.
+RENAMES_PER_MINUTE = 10
+
 # The numbers themselves live in config.py so a school can raise them in .env.
 # These are only the messages shown when a limit is reached.
 TOO_MANY = "Too many attempts. Wait a minute and try again."
@@ -51,15 +58,21 @@ EMAILS_DAY_FULL = (
     "Please try again tomorrow, or sign in if you already have an account."
 )
 
+TOO_MANY_ACCOUNTS = "Too many new accounts from this network. Try again later."
+
 EMAIL_FAILED = "We could not send the email right now. Try again in a minute."
 
 
-def check_new_account(username: str, password: str) -> None:
+def check_username(username: str) -> None:
     if not USERNAME_MIN <= len(username) <= USERNAME_MAX:
         raise HTTPException(status_code = 400, detail = f"Username must be {USERNAME_MIN} to {USERNAME_MAX} characters.")
     # Spaces and invisible characters make names that look like someone else's.
     if any(char.isspace() or unicodedata.category(char).startswith("C") for char in username):
         raise HTTPException(status_code = 400, detail = "Username cannot contain spaces or invisible characters.")
+
+
+def check_new_account(username: str, password: str) -> None:
+    check_username(username)
     if not PASSWORD_MIN <= len(password) <= PASSWORD_MAX:
         raise HTTPException(status_code = 400, detail = f"Password must be {PASSWORD_MIN} to {PASSWORD_MAX} characters.")
 
@@ -113,7 +126,7 @@ def _http_error(error: CodeError) -> HTTPException:
 @router.post("/register", response_model = CodeSent)
 def register(user: UserCreate, request: Request, db = Depends(get_db)):
     """Creates an unverified account and emails it a code. No token until it is verified."""
-    hit(f"register:{client_ip(request)}", REGISTER_LIMIT_PER_HOUR, 3600, "Too many new accounts from this network. Try again later.")
+    hit(f"register:{client_ip(request)}", REGISTER_LIMIT_PER_HOUR, 3600, TOO_MANY_ACCOUNTS)
 
     username = user.username.strip()
     email = user.email.strip().lower()
@@ -286,8 +299,104 @@ def login(user: UserLogin, request: Request, db = Depends(get_db)):
     return _token_response(existing_user)
 
 
+def _unusable_password() -> str:
+    """A hash nobody knows the password to. A password reset can replace it later."""
+    return hash_password(secrets.token_urlsafe(32))
+
+
+def _free_username(db, email: str) -> str:
+    """The part of the email before the @, with digits added when it is taken."""
+    base = "".join(char for char in email.split("@")[0] if char.isalnum() or char in "._-")
+    base = base[:USERNAME_MAX - 5]
+    if len(base) < USERNAME_MIN:
+        base = f"student{base}"
+
+    name = base
+    while db.query(User.id).filter(func.lower(User.username) == name.lower()).first() is not None:
+        name = f"{base}{secrets.randbelow(9000) + 1000}"
+    return name
+
+
+def _google_account(db, identity: GoogleIdentity, request: Request) -> User:
+    """The account of this Google user: already linked, linked now by email, or new."""
+    linked = db.query(User).filter(User.google_sub == identity.sub).first()
+    if linked is not None:
+        return linked
+
+    account = _find_by_email(db, identity.email)
+
+    if account is None:
+        hit(f"register:{client_ip(request)}", REGISTER_LIMIT_PER_HOUR, 3600, TOO_MANY_ACCOUNTS)
+        account = User(
+            email = identity.email,
+            username = _free_username(db, identity.email),
+            password_hash = _unusable_password(),
+        )
+        db.add(account)
+    elif not account.email_verified:
+        # Whoever signed up here never proved the email is theirs. Their password must
+        # not open the account now that its real owner has arrived.
+        account.password_hash = _unusable_password()
+    elif not identity.owns_mailbox or account.google_sub is not None:
+        # Either Google cannot vouch that they still own this address, or the account
+        # already belongs to another Google user. The password still works.
+        raise HTTPException(
+            status_code = 400,
+            detail = "An account with this email already exists. Sign in with your password."
+        )
+
+    account.google_sub = identity.sub
+    account.email_verified = True
+    return account
+
+
+@router.post("/google", response_model = Token)
+def google_login(data: GoogleLogin, request: Request, db = Depends(get_db)):
+    """Signs in with Google. The first time, it links or creates the account."""
+    hit(f"login-ip:{client_ip(request)}", LOGIN_LIMIT_PER_IP_PER_MINUTE, 60, TOO_MANY)
+
+    try:
+        identity = fetch_identity(data.code, data.code_verifier, data.redirect_uri)
+    except GoogleLoginError as error:
+        raise HTTPException(status_code = error.status_code, detail = error.message)
+
+    account = _google_account(db, identity, request)
+    try:
+        db.commit()
+    except IntegrityError:
+        # Two first sign ins at the same moment; the next try finds the account.
+        db.rollback()
+        raise HTTPException(status_code = 400, detail = "Google sign in did not work. Please try again.")
+
+    return _token_response(account)
+
+
 @router.get("/me", response_model = UserOut)
 def get_me(current_user: User = Depends(get_current_user)):
+    return current_user
+
+
+@router.patch("/me", response_model = UserOut)
+def change_username(data: UsernameChange, current_user: User = Depends(get_current_user), db = Depends(get_db)):
+    """Accounts made with Google get a username from the email, so people can pick their own."""
+    hit(f"rename:{current_user.id}", RENAMES_PER_MINUTE, 60, TOO_MANY)
+
+    username = data.username.strip()
+    check_username(username)
+
+    # Case insensitive like sign up, but "aki" may become "Aki".
+    owner = db.query(User).filter(func.lower(User.username) == username.lower(), User.id != current_user.id).first()
+    if owner is not None:
+        raise HTTPException(status_code = 400, detail = "That username is taken.")
+
+    current_user.username = username
+    try:
+        db.commit()
+    except IntegrityError:
+        # Someone else took it a moment ago.
+        db.rollback()
+        raise HTTPException(status_code = 400, detail = "That username is taken.")
+
     return current_user
 
 

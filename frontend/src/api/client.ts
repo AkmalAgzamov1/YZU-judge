@@ -17,6 +17,8 @@ type CurrentUser =
 
 type CodeSent = components["schemas"]["CodeSent"];
 
+type GoogleLoginRequest = components["schemas"]["GoogleLogin"];
+
 type ResetPasswordRequest = components["schemas"]["ResetPassword"];
 
 type Problem = components["schemas"]["ProblemOut"];
@@ -177,6 +179,14 @@ export const authApi = {
     });
   },
 
+  // Signs in with the code Google sent back; creates the account the first time.
+  google(data: GoogleLoginRequest): Promise<LoginResponse> {
+    return request<LoginResponse>("/users/google", {
+      method: "POST",
+      body: JSON.stringify(data),
+    });
+  },
+
   // Creates an unverified account and emails it a code; verifyEmail signs in.
   register(data: RegisterRequest): Promise<CodeSent> {
     return request<CodeSent>("/users/register", {
@@ -215,6 +225,13 @@ export const authApi = {
 
   me(): Promise<CurrentUser> {
     return request<CurrentUser>("/users/me");
+  },
+
+  changeUsername(username: string): Promise<CurrentUser> {
+    return request<CurrentUser>("/users/me", {
+      method: "PATCH",
+      body: JSON.stringify({ username }),
+    });
   },
 
   refresh(): Promise<LoginResponse> {
