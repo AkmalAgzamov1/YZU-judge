@@ -1,4 +1,4 @@
-import { ArrowRight, Fire } from "@phosphor-icons/react";
+import { ArrowRight, Fire, PencilSimple } from "@phosphor-icons/react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ApiError, problemsApi, submissionsApi, type Problem, type Submission } from "../api/client";
@@ -8,6 +8,7 @@ import Avatar from "../components/Avatar";
 import LanguageSwitch from "../components/LanguageSwitch";
 import { difficultyColor, difficultyLabel, type Difficulty } from "../components/DifficultyLabel";
 import Message from "../components/Message";
+import UsernameForm from "../components/UsernameForm";
 import { buttonPrimary, buttonSecondary, focusRing } from "../components/ui";
 import { useI18n } from "../i18n";
 import { tr } from "../i18n/translate";
@@ -263,6 +264,7 @@ export default function Account() {
   const navigate = useNavigate();
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
+  const [isRenaming, setIsRenaming] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -301,12 +303,27 @@ export default function Account() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-4">
             {user && <Avatar name={user.username} size="lg" />}
-            <div className="min-w-0">
-              <h1 className="truncate text-3xl font-semibold tracking-tight text-white">{user?.username}</h1>
-              <p className="mt-1 truncate text-sm text-neutral-400">
-                {user?.email} · {t("Member since {date}", { date: memberSince })}
-              </p>
-            </div>
+            {user && isRenaming ? (
+              <UsernameForm current={user.username} onClose={() => setIsRenaming(false)} />
+            ) : (
+              <div className="min-w-0">
+                <div className="flex items-center gap-1">
+                  <h1 className="truncate text-3xl font-semibold tracking-tight text-white">{user?.username}</h1>
+                  <button
+                    type="button"
+                    onClick={() => setIsRenaming(true)}
+                    aria-label={t("Change username")}
+                    title={t("Change username")}
+                    className={`shrink-0 rounded-md p-2 text-neutral-500 transition duration-300 ease-soft hover:text-white ${focusRing}`}
+                  >
+                    <PencilSimple size={18} aria-hidden="true" />
+                  </button>
+                </div>
+                <p className="mt-1 truncate text-sm text-neutral-400">
+                  {user?.email} · {t("Member since {date}", { date: memberSince })}
+                </p>
+              </div>
+            )}
           </div>
           <div className="flex items-center gap-3 self-start sm:self-auto">
             {/* Phones only: the top bar has no room for it there. */}

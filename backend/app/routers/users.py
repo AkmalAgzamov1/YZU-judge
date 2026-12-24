@@ -17,6 +17,7 @@ from ..schemas.user import (
     UserCreate,
     UserLogin,
     UserOut,
+    UsernameChange,
     VerifyEmail,
 )
 from ..security import hash_password, verify_password_or_dummy, create_access_token
@@ -45,6 +46,9 @@ router = APIRouter(
 USERNAME_MIN, USERNAME_MAX = 3, 32
 PASSWORD_MIN, PASSWORD_MAX = 8, 128
 
+# Stops one account from trying name after name to learn who is registered.
+RENAMES_PER_MINUTE = 10
+
 # The numbers themselves live in config.py so a school can raise them in .env.
 # These are only the messages shown when a limit is reached.
 TOO_MANY = "Too many attempts. Wait a minute and try again."
@@ -59,12 +63,16 @@ TOO_MANY_ACCOUNTS = "Too many new accounts from this network. Try again later."
 EMAIL_FAILED = "We could not send the email right now. Try again in a minute."
 
 
-def check_new_account(username: str, password: str) -> None:
+def check_username(username: str) -> None:
     if not USERNAME_MIN <= len(username) <= USERNAME_MAX:
         raise HTTPException(status_code = 400, detail = f"Username must be {USERNAME_MIN} to {USERNAME_MAX} characters.")
     # Spaces and invisible characters make names that look like someone else's.
     if any(char.isspace() or unicodedata.category(char).startswith("C") for char in username):
         raise HTTPException(status_code = 400, detail = "Username cannot contain spaces or invisible characters.")
+
+
+def check_new_account(username: str, password: str) -> None:
+    check_username(username)
     if not PASSWORD_MIN <= len(password) <= PASSWORD_MAX:
         raise HTTPException(status_code = 400, detail = f"Password must be {PASSWORD_MIN} to {PASSWORD_MAX} characters.")
 
@@ -365,6 +373,30 @@ def google_login(data: GoogleLogin, request: Request, db = Depends(get_db)):
 
 @router.get("/me", response_model = UserOut)
 def get_me(current_user: User = Depends(get_current_user)):
+    return current_user
+
+
+@router.patch("/me", response_model = UserOut)
+def change_username(data: UsernameChange, current_user: User = Depends(get_current_user), db = Depends(get_db)):
+    """Accounts made with Google get a username from the email, so people can pick their own."""
+    hit(f"rename:{current_user.id}", RENAMES_PER_MINUTE, 60, TOO_MANY)
+
+    username = data.username.strip()
+    check_username(username)
+
+    # Case insensitive like sign up, but "aki" may become "Aki".
+    owner = db.query(User).filter(func.lower(User.username) == username.lower(), User.id != current_user.id).first()
+    if owner is not None:
+        raise HTTPException(status_code = 400, detail = "That username is taken.")
+
+    current_user.username = username
+    try:
+        db.commit()
+    except IntegrityError:
+        # Someone else took it a moment ago.
+        db.rollback()
+        raise HTTPException(status_code = 400, detail = "That username is taken.")
+
     return current_user
 
 

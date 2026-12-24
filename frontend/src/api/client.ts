@@ -227,6 +227,13 @@ export const authApi = {
     return request<CurrentUser>("/users/me");
   },
 
+  changeUsername(username: string): Promise<CurrentUser> {
+    return request<CurrentUser>("/users/me", {
+      method: "PATCH",
+      body: JSON.stringify({ username }),
+    });
+  },
+
   refresh(): Promise<LoginResponse> {
     return request<LoginResponse>("/users/refresh", { method: "POST" });
   },
