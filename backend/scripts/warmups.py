@@ -6,6 +6,9 @@ everything about them: statements, samples, hidden tests, hints and solutions,
 with their translations. A problem is found again by its title, so changing a
 title there adds a new problem.
 
+A + B itself was added by hand. Only its translations are kept in a file,
+scripts/extra_problems/a_plus_b.json, and `add` writes them too.
+
     # Run both solutions of every warm-up on all of its tests (needs Docker)
     venv/Scripts/python.exe -m scripts.warmups check
 
@@ -20,6 +23,7 @@ import sys
 from pathlib import Path
 
 WARMUPS_FILE = Path(__file__).resolve().parent / "extra_problems" / "warmups.json"
+A_PLUS_B_FILE = WARMUPS_FILE.with_name("a_plus_b.json")
 
 TIME_LIMIT_MS = 3000
 MEMORY_LIMIT_MB = 256
@@ -31,6 +35,10 @@ FIRST_UVA_SORT_ORDER = 90
 
 def load_warmups() -> list[dict]:
     return json.loads(WARMUPS_FILE.read_text(encoding = "utf-8"))
+
+
+def load_a_plus_b() -> dict:
+    return json.loads(A_PLUS_B_FILE.read_text(encoding = "utf-8"))
 
 
 def check():
@@ -58,6 +66,20 @@ def check():
             print(f"{warmup['title']}, {language}: {result['verdict']} ({len(result['results'])} of {len(testcases)} tests)", flush = True)
     if not all_good:
         sys.exit(1)
+
+
+def translate_a_plus_b(db):
+    """Writes the translations of A + B, unless its English text is no longer the one they were made from."""
+    from app.models.problem import Problem
+
+    entry = load_a_plus_b()
+    problem = db.query(Problem).filter(Problem.title == entry["title"], Problem.uva_id.is_(None)).first()
+    if problem is None:
+        return
+    if problem.description.split() != entry["statement"].split():
+        print("A + B: its statement changed, so its translations were left alone.")
+        return
+    problem.statement_translations = entry["translations"]
 
 
 def add_to(db):
@@ -118,6 +140,8 @@ def add_to(db):
     first_uva = db.query(Problem).filter(Problem.uva_id == FIRST_UVA_ID).first()
     if first_uva is not None:
         first_uva.sort_order = FIRST_UVA_SORT_ORDER
+
+    translate_a_plus_b(db)
 
     print(f"Warm-ups: {added} added, {updated} updated.")
 

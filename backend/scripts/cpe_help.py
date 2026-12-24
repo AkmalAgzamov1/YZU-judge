@@ -36,7 +36,7 @@ HELP_FILE = Path(__file__).resolve().parent / "cpe_help.json"
 LANGUAGES = ("python", "cpp")
 MAX_HINTS = 2
 # Site languages the hints and explanation may be translated into.
-TRANSLATED_LANGUAGES = ("zh",)
+TRANSLATED_LANGUAGES = ("zh", "vi", "ru", "id")
 
 
 def code_hash(code: str) -> str:

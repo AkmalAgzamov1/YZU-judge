@@ -86,6 +86,30 @@
           "`%` 運算子可以算出除法的餘數：`7 % 2` 是 1，`10 % 2` 是 0。"
         ],
         "explanation": "算出 `n` 除以 2 的餘數。餘數是 0 就是偶數，否則就是奇數。0 也是偶數。"
+      },
+      "vi": {
+        "statement": "Cho một số. Hãy cho biết nó là số lẻ hay số chẵn.\n\n## Đầu vào\n\nMột số nguyên `n` (0 ≤ `n` ≤ 1000).\n\n## Đầu ra\n\nIn `Even` nếu `n` chẵn, hoặc `Odd` nếu `n` lẻ.\n\n## Ghi chú\n\nChữ hoa và chữ thường phải đúng: `even` và `EVEN` là đáp án sai.",
+        "hints": [
+          "Số chẵn chia cho 2 không còn dư.",
+          "Toán tử `%` cho số dư của phép chia: `7 % 2` là 1 và `10 % 2` là 0."
+        ],
+        "explanation": "Lấy số dư của `n` khi chia cho 2. Nếu bằng 0 thì số đó chẵn, nếu không thì lẻ. Số 0 cũng là số chẵn."
+      },
+      "ru": {
+        "statement": "Дано одно число. Определите, чётное оно или нечётное.\n\n## Ввод\n\nОдно целое число `n` (0 ≤ `n` ≤ 1000).\n\n## Вывод\n\nВыведите `Even`, если `n` чётное, или `Odd`, если нечётное.\n\n## Примечания\n\nРегистр букв важен: `even` и `EVEN` — неправильные ответы.",
+        "hints": [
+          "Чётное число делится на 2 без остатка.",
+          "Оператор `%` даёт остаток от деления: `7 % 2` — это 1, а `10 % 2` — это 0."
+        ],
+        "explanation": "Возьмите остаток от деления `n` на 2. Если он равен 0, число чётное, иначе нечётное. Ноль тоже чётный."
+      },
+      "id": {
+        "statement": "Kamu diberi satu bilangan. Tentukan apakah bilangan itu ganjil atau genap.\n\n## Masukan\n\nSatu bilangan bulat `n` (0 ≤ `n` ≤ 1000).\n\n## Keluaran\n\nCetak `Even` jika `n` genap, atau `Odd` jika ganjil.\n\n## Catatan\n\nHuruf besar dan kecil berpengaruh: `even` dan `EVEN` adalah jawaban salah.",
+        "hints": [
+          "Bilangan genap tidak bersisa jika dibagi 2.",
+          "Operator `%` memberikan sisa pembagian: `7 % 2` adalah 1 dan `10 % 2` adalah 0."
+        ],
+        "explanation": "Ambil sisa pembagian `n` dengan 2. Jika 0, bilangannya genap, jika tidak, ganjil. Nol juga genap."
       }
     }
   },
@@ -175,6 +199,30 @@
           "用一個變數記住目前的最高分，先和第二個分數比較，再和第三個分數比較。"
         ],
         "explanation": "先把第一個分數當作最高分，再依序看另外兩個分數，只要遇到更高的就更新最高分。Python 的 `max` 和 C++ 的 `max` 做的也是同樣的比較。"
+      },
+      "vi": {
+        "statement": "Bạn đã làm ba bài thi thử và chỉ điểm cao nhất được tính. Hãy in điểm đó.\n\n## Đầu vào\n\nMột dòng gồm ba số nguyên cách nhau bằng khoảng trắng, là ba điểm của bạn. Mỗi điểm từ 0 đến 100.\n\n## Đầu ra\n\nMột số nguyên, điểm cao nhất trong ba điểm.\n\n## Ghi chú\n\nCó thể có những điểm bằng nhau.",
+        "hints": [
+          "Giả sử điểm đầu tiên là cao nhất. Khi nào bạn sẽ đổi ý?",
+          "Giữ điểm cao nhất đến lúc này trong một biến. So sánh nó với điểm thứ hai, rồi với điểm thứ ba."
+        ],
+        "explanation": "Bắt đầu với điểm đầu tiên là điểm cao nhất. Lần lượt xét hai điểm còn lại và thay điểm cao nhất mỗi khi gặp điểm cao hơn. Hàm `max` của Python và `max` của C++ làm giúp bạn chính phép so sánh này."
+      },
+      "ru": {
+        "statement": "Вы написали три пробных экзамена, и засчитывается только лучший результат. Выведите его.\n\n## Ввод\n\nОдна строка с тремя целыми числами через пробел — ваши три результата. Каждый от 0 до 100.\n\n## Вывод\n\nОдно целое число — наибольший из трёх результатов.\n\n## Примечания\n\nНекоторые результаты могут совпадать.",
+        "hints": [
+          "Предположим, что первый результат лучший. Когда вы передумаете?",
+          "Храните лучший на данный момент результат в переменной. Сравните его со вторым, затем с третьим."
+        ],
+        "explanation": "Сначала считайте лучшим первый результат. По очереди посмотрите на два других и заменяйте лучший, когда встретится больший. `max` в Python и `max` в C++ делают это сравнение за вас."
+      },
+      "id": {
+        "statement": "Kamu mengikuti tiga ujian percobaan dan hanya nilai terbaik yang dihitung. Cetak nilai itu.\n\n## Masukan\n\nSatu baris berisi tiga bilangan bulat yang dipisahkan spasi, yaitu ketiga nilaimu. Setiap nilai dari 0 sampai 100.\n\n## Keluaran\n\nSatu bilangan bulat, nilai tertinggi dari ketiga nilai.\n\n## Catatan\n\nBeberapa nilai bisa sama.",
+        "hints": [
+          "Misalkan nilai pertama adalah yang terbaik. Kapan kamu akan berubah pikiran?",
+          "Simpan nilai terbaik sejauh ini dalam sebuah variabel. Bandingkan dengan nilai kedua, lalu dengan nilai ketiga."
+        ],
+        "explanation": "Mulai dengan nilai pertama sebagai yang terbaik. Lihat dua nilai lainnya bergantian dan ganti yang terbaik setiap kali ada nilai yang lebih tinggi. `max` di Python dan `max` di C++ melakukan perbandingan yang sama untukmu."
       }
     }
   },
@@ -245,6 +293,30 @@
           "總金額從 0 開始，把每個價格加上去。迴圈結束後再輸出一次總金額。"
         ],
         "explanation": "用一個從 0 開始的變數記錄總金額，依序把 `n` 個價格加進去，迴圈結束後再輸出。"
+      },
+      "vi": {
+        "statement": "Bạn đi chợ đêm và mua `n` món ăn vặt. Hãy in tổng số tiền bạn đã tiêu.\n\n## Đầu vào\n\nDòng đầu tiên có một số nguyên `n` (1 ≤ `n` ≤ 100), số món ăn vặt.\n\nDòng thứ hai có `n` số nguyên cách nhau bằng khoảng trắng, là giá các món. Mỗi giá từ 1 đến 1000.\n\n## Đầu ra\n\nMột số nguyên, tổng số tiền.",
+        "hints": [
+          "Khi viết chương trình bạn chưa biết `n`, nên bạn cần một vòng lặp.",
+          "Bắt đầu với tổng bằng 0 và cộng từng giá vào. In tổng một lần, sau vòng lặp."
+        ],
+        "explanation": "Giữ một tổng bắt đầu từ 0. Duyệt qua `n` giá, cộng từng giá vào tổng, và in tổng sau khi vòng lặp kết thúc."
+      },
+      "ru": {
+        "statement": "Вы сходили на ночной рынок и купили `n` закусок. Выведите, сколько всего вы потратили.\n\n## Ввод\n\nВ первой строке одно целое число `n` (1 ≤ `n` ≤ 100) — количество закусок.\n\nВо второй строке `n` целых чисел через пробел — цены. Каждая цена от 1 до 1000.\n\n## Вывод\n\nОдно целое число — общая стоимость.",
+        "hints": [
+          "Когда вы пишете программу, `n` ещё неизвестно, поэтому нужен цикл.",
+          "Начните с суммы 0 и прибавляйте к ней каждую цену. Выведите сумму один раз, после цикла."
+        ],
+        "explanation": "Храните сумму, которая начинается с 0. Пройдите по `n` ценам, прибавьте каждую к сумме и выведите её, когда цикл закончится."
+      },
+      "id": {
+        "statement": "Kamu pergi ke pasar malam dan membeli `n` camilan. Cetak total uang yang kamu habiskan.\n\n## Masukan\n\nBaris pertama berisi satu bilangan bulat `n` (1 ≤ `n` ≤ 100), jumlah camilan.\n\nBaris kedua berisi `n` bilangan bulat yang dipisahkan spasi, yaitu harganya. Setiap harga dari 1 sampai 1000.\n\n## Keluaran\n\nSatu bilangan bulat, total harganya.",
+        "hints": [
+          "Kamu belum tahu `n` saat menulis program, jadi kamu memerlukan perulangan.",
+          "Mulai dengan total 0 dan tambahkan setiap harga. Cetak totalnya sekali saja, setelah perulangan."
+        ],
+        "explanation": "Simpan total yang dimulai dari 0. Telusuri `n` harga, tambahkan masing-masing ke total, dan cetak setelah perulangan selesai."
       }
     }
   },
@@ -303,6 +375,30 @@
           "在 C++ 中，`while (cin >> a >> b)` 會在輸入結束時自動停止。在 Python 中，可以用 `for line in sys.stdin`。"
         ],
         "explanation": "重複同樣的步驟：讀入兩個數字、輸出總和，直到沒有東西可讀為止。在 C++ 中，輸入結束後 `cin >> a >> b` 會被當作 false，所以可以直接當迴圈條件。在 Python 中，對 `sys.stdin` 跑迴圈會一次拿到一行，並在輸入結束時停止。"
+      },
+      "vi": {
+        "statement": "Đây là phiên bản 2 của A + B. Vẫn là tính tổng, nhưng giờ có nhiều dòng, và không ai cho bạn biết có bao nhiêu dòng.\n\nNhiều bài CPE cho đầu vào theo cách này, nên học nó ngay bây giờ là đáng giá.\n\n## Đầu vào\n\nMỗi dòng có hai số nguyên `a` và `b` cách nhau bằng khoảng trắng (−1000 ≤ `a`, `b` ≤ 1000). Có ít nhất một dòng và nhiều nhất 1000 dòng. Hãy đọc cho đến khi hết đầu vào.\n\n## Đầu ra\n\nVới mỗi dòng, in `a + b` trên một dòng riêng.\n\n## Ghi chú\n\nNếu bạn chạy chương trình trên máy của mình, nó sẽ tiếp tục chờ thêm đầu vào. Để kết thúc đầu vào, nhấn Ctrl+Z rồi Enter trên Windows, hoặc Ctrl+D trên Mac và Linux.",
+        "hints": [
+          "Bạn có thể in từng đáp án ngay sau khi đọc dòng của nó. Không cần lưu lại.",
+          "Trong C++, `while (cin >> a >> b)` tự dừng khi hết đầu vào. Trong Python, dùng `for line in sys.stdin`."
+        ],
+        "explanation": "Lặp lại các bước như nhau, đọc hai số và in tổng của chúng, cho đến khi không còn gì để đọc. Trong C++, `cin >> a >> b` được coi là sai khi đầu vào đã hết, nên nó có thể làm điều kiện của vòng lặp. Trong Python, vòng lặp trên `sys.stdin` cho bạn từng dòng một và dừng ở cuối."
+      },
+      "ru": {
+        "statement": "Это версия 2 задачи A + B. Сумма та же, но теперь строк много, и никто не говорит, сколько их.\n\nВо многих задачах CPE ввод устроен именно так, поэтому этому стоит научиться сейчас.\n\n## Ввод\n\nВ каждой строке два целых числа `a` и `b` через пробел (−1000 ≤ `a`, `b` ≤ 1000). Строк не меньше одной и не больше 1000. Читайте, пока ввод не закончится.\n\n## Вывод\n\nДля каждой строки выведите `a + b` в отдельной строке.\n\n## Примечания\n\nЕсли запустить программу на своём компьютере, она будет ждать ещё ввода. Чтобы завершить ввод, нажмите Ctrl+Z и затем Enter в Windows или Ctrl+D на Mac и Linux.",
+        "hints": [
+          "Каждый ответ можно выводить сразу после чтения строки. Хранить их не нужно.",
+          "В C++ `while (cin >> a >> b)` сам останавливается, когда ввод заканчивается. В Python используйте `for line in sys.stdin`."
+        ],
+        "explanation": "Повторяйте одни и те же шаги — прочитать два числа и вывести их сумму, — пока есть что читать. В C++ `cin >> a >> b` считается ложью, когда ввод закончился, поэтому это может быть условием цикла. В Python цикл по `sys.stdin` выдаёт по одной строке и останавливается в конце."
+      },
+      "id": {
+        "statement": "Ini adalah versi 2 dari A + B. Penjumlahannya sama, tetapi sekarang ada banyak baris, dan tidak ada yang memberi tahu berapa jumlahnya.\n\nBanyak soal CPE memberikan masukan dengan cara ini, jadi layak dipelajari sekarang.\n\n## Masukan\n\nSetiap baris berisi dua bilangan bulat `a` dan `b` yang dipisahkan spasi (−1000 ≤ `a`, `b` ≤ 1000). Ada sedikitnya satu baris dan paling banyak 1000 baris. Teruslah membaca sampai masukan berakhir.\n\n## Keluaran\n\nUntuk setiap baris, cetak `a + b` pada barisnya sendiri.\n\n## Catatan\n\nJika kamu menjalankan program di komputermu sendiri, program akan terus menunggu masukan. Untuk mengakhiri masukan, tekan Ctrl+Z lalu Enter di Windows, atau Ctrl+D di Mac dan Linux.",
+        "hints": [
+          "Kamu bisa mencetak setiap jawaban tepat setelah membaca barisnya. Tidak perlu menyimpannya.",
+          "Di C++, `while (cin >> a >> b)` berhenti sendiri saat masukan berakhir. Di Python, pakai `for line in sys.stdin`."
+        ],
+        "explanation": "Ulangi langkah yang sama, baca dua bilangan dan cetak jumlahnya, sampai tidak ada lagi yang bisa dibaca. Di C++, `cin >> a >> b` dianggap salah setelah masukan berakhir, jadi bisa menjadi syarat perulangan. Di Python, perulangan pada `sys.stdin` memberikan satu baris setiap kali dan berhenti di akhir."
       }
     }
   }
