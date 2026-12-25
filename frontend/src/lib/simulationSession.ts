@@ -1,28 +1,27 @@
 const SIMULATION_PREFIX = "yzu-judge:simulation";
 const POSITION_PREFIX = "yzu-judge:exam-position";
 
-export type SimulationScope = "problem" | "mock";
-
-function simulationKey(scope: SimulationScope, id: number) {
-  return `${SIMULATION_PREFIX}:${scope}:${id}`;
+function simulationKey(problemId: number) {
+  return `${SIMULATION_PREFIX}:problem:${problemId}`;
 }
 
 // sessionStorage keeps the switch through a reload but not into a new tab, so a
-// fresh visit still starts in the normal interface.
-export function loadSimulationMode(scope: SimulationScope, id: number) {
+// fresh visit still starts in the normal interface. A mock exam has no switch: it always
+// runs in the simulation.
+export function loadSimulationMode(problemId: number) {
   try {
-    return sessionStorage.getItem(simulationKey(scope, id)) === "1";
+    return sessionStorage.getItem(simulationKey(problemId)) === "1";
   } catch {
     return false;
   }
 }
 
-export function saveSimulationMode(scope: SimulationScope, id: number, enabled: boolean) {
+export function saveSimulationMode(problemId: number, enabled: boolean) {
   try {
     if (enabled) {
-      sessionStorage.setItem(simulationKey(scope, id), "1");
+      sessionStorage.setItem(simulationKey(problemId), "1");
     } else {
-      sessionStorage.removeItem(simulationKey(scope, id));
+      sessionStorage.removeItem(simulationKey(problemId));
     }
   } catch {
     // Storage can be unavailable in private windows; the switch still works.

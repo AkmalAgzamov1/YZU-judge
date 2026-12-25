@@ -1,4 +1,4 @@
-import { ArrowRight, Timer } from "@phosphor-icons/react";
+import { ArrowRight, Monitor, Timer } from "@phosphor-icons/react";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -18,6 +18,7 @@ import { useI18n, type Key } from "../i18n";
 import { tr } from "../i18n/translate";
 import { formatClock, formatDuration, PASS_BAR, useCountdown } from "../lib/mock";
 import { serverDate } from "../lib/progress";
+import useSmallTouchScreen from "../lib/useSmallTouchScreen";
 
 type LoadState =
   | { kind: "loading" }
@@ -76,6 +77,7 @@ function ActiveBanner({ exam }: { exam: MockExam }) {
 export default function MockHome() {
   const navigate = useNavigate();
   const { t, locale } = useI18n();
+  const smallTouchScreen = useSmallTouchScreen();
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
   const [pending, setPending] = useState<CpePaper | null>(null);
@@ -193,6 +195,21 @@ export default function MockHome() {
 
         {state.kind === "ready" && (
           <div className="mt-12 flex flex-col gap-12">
+            {smallTouchScreen && (
+              <section
+                aria-label={t("Mock CPE needs a computer")}
+                className="flex items-start gap-4 rounded-2xl border border-yzu-yellow/40 bg-ink-1 p-6"
+              >
+                <Monitor size={28} className="shrink-0 text-yzu-yellow" aria-hidden="true" />
+                <div>
+                  <p className="text-lg font-semibold text-white">{t("Mock CPE needs a computer")}</p>
+                  <p className="mt-1 text-sm text-neutral-400">
+                    {t("It runs in a full-screen copy of the real exam software, which does not fit on a phone.")}
+                  </p>
+                </div>
+              </section>
+            )}
+
             {state.active && <ActiveBanner exam={state.active} />}
 
             <section aria-label={t("Past CPE papers")}>
@@ -238,8 +255,14 @@ export default function MockHome() {
                         </span>
                         <button
                           type="button"
-                          disabled={state.active != null}
-                          title={state.active ? t("Finish your current exam first") : undefined}
+                          disabled={state.active != null || smallTouchScreen}
+                          title={
+                            state.active
+                              ? t("Finish your current exam first")
+                              : smallTouchScreen
+                                ? t("Mock CPE needs a computer")
+                                : undefined
+                          }
                           onClick={() => {
                             setStartError(null);
                             setPending(paper);

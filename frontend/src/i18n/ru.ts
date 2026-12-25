@@ -490,7 +490,7 @@ export const ru = {
   "Press Esc or the red close button to return to the normal interface.": "Нажмите Esc или красную кнопку закрытия, чтобы вернуться к обычному интерфейсу.",
   "Use 編譯測試 to test with samples or your own input, and 批改交卷 to submit.": "Меню 編譯測試 проверяет на примерах или своём вводе, 批改交卷 отправляет код.",
   "Started at {start} · {n} problems · ends at {end}": "Начало в {start} · {n} задач · конец в {end}",
-  "The clock runs on the server. Press Esc to return to the normal interface; the exam keeps running.": "Часы идут на сервере. Нажмите Esc, чтобы вернуться к обычному интерфейсу; экзамен продолжится.",
+  "The clock keeps running even if you leave. Switch problems in the 視窗 menu.": "Часы идут, даже если выйти. Переключить задачу можно в меню 視窗.",
 
   // Test runs
   "Hidden test data is not shown.": "Скрытые тесты не показываются.",
@@ -626,8 +626,9 @@ export const ru = {
   "Cancel": "Отмена",
   "One moment…": "Секунду…",
   "The exam could not be finished. Try again.": "Завершить экзамен не удалось. Попробуйте снова.",
-  "Finish": "Завершить",
-  "Problem {letter} of {total}": "Задача {letter} из {total}",
+  "Mock CPE needs a computer": "Пробный CPE проходят на компьютере",
+  "It runs in a full-screen copy of the real exam software, which does not fit on a phone.":
+    "Он идёт в полноэкранной копии настоящей экзаменационной программы, и на телефоне она не помещается.",
   "Finish the exam now?": "Завершить экзамен сейчас?",
   "Finish exam": "Завершить экзамен",
   "You still have {clock}. Submissions still in the queue will count. You cannot submit after finishing.":

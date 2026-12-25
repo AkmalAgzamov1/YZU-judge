@@ -74,16 +74,10 @@ function saveSplit(value: number) {
 interface ProblemWorkspaceProps {
   // Render with key={problemId} so drafts and judge state reset per problem.
   problemId: number;
-  // Set during a mock exam: submissions are tagged and drafts kept apart.
-  mockExamId?: number;
   // Shown above the problem meta, e.g. a back link.
   topSlot?: ReactNode;
   // Shown next to the difficulty and limits, e.g. a CPE paper tag.
   metaSlot?: ReactNode;
-  // Full height on large screens, minus whatever bars sit above.
-  heightClass?: string;
-  onSubmissionFinished?: () => void;
-  onExamEnded?: () => void;
   // Opens the full-screen exam simulation. The page owns the switch because it
   // replaces this workspace with the full-screen exam interface.
   onEnterSimulation?: () => void;
@@ -107,19 +101,14 @@ function StatementSkeleton() {
 
 export default function ProblemWorkspace({
   problemId,
-  mockExamId,
   topSlot,
   metaSlot,
-  heightClass = "lg:h-[calc(100svh-4rem)]",
-  onSubmissionFinished,
-  onExamEnded,
   onEnterSimulation,
 }: ProblemWorkspaceProps) {
   const { user, isLoading: authLoading } = useAuth();
   const { t, lang } = useI18n();
   const navigate = useNavigate();
   const location = useLocation();
-  const draftScope = mockExamId != null ? `mock:${mockExamId}` : undefined;
 
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   // Keep the prerendered per-problem title while loading, then replace it with the
@@ -128,7 +117,7 @@ export default function ProblemWorkspace({
   const [attempt, setAttempt] = useState(0);
   const [language, setLanguage] = useState<Language>(() => loadPreferredLanguage());
   const [editorFontSize, setEditorFontSize] = useState(() => loadEditorFontSize());
-  const [code, setCode] = useState(() => loadDraft(problemId, draftScope, language));
+  const [code, setCode] = useState(() => loadDraft(problemId, undefined, language));
   const [tab, setTab] = useState<"problem" | "code">("problem");
   // Topics hint at the solution, so they stay hidden until asked for.
   const [topicsShown, setTopicsShown] = useState(false);
@@ -182,7 +171,6 @@ export default function ProblemWorkspace({
         setHistory(
           submissions
             .filter((submission) => submission.problem_id === problemId)
-            .filter((submission) => mockExamId == null || submission.mock_exam_id === mockExamId)
             .sort((a, b) => b.id - a.id),
         );
       },
@@ -192,11 +180,11 @@ export default function ProblemWorkspace({
     return () => {
       cancelled = true;
     };
-  }, [user, authLoading, problemId, mockExamId, historyVersion]);
+  }, [user, authLoading, problemId, historyVersion]);
 
   function handleCodeChange(value: string, forLanguage: Language = language) {
     setCode(value);
-    saveDraft(problemId, value, draftScope, forLanguage);
+    saveDraft(problemId, value, undefined, forLanguage);
   }
 
   function changeEditorFontSize(size: number) {
@@ -210,7 +198,7 @@ export default function ProblemWorkspace({
     if (next === language) return;
     setLanguage(next);
     savePreferredLanguage(next);
-    setCode(loadDraft(problemId, draftScope, next));
+    setCode(loadDraft(problemId, undefined, next));
   }
 
   async function submit() {
@@ -232,15 +220,12 @@ export default function ProblemWorkspace({
         problem_id: problemId,
         language,
         code,
-        mock_exam_id: mockExamId ?? null,
+        mock_exam_id: null,
       });
       setActiveId(submission.id);
       setHistoryVersion((value) => value + 1);
     } catch (error) {
-      if (error instanceof ApiError && error.status === 409 && mockExamId != null) {
-        setSubmitError(t("Time is up. This submission was not sent."));
-        onExamEnded?.();
-      } else if (error instanceof ApiError && error.status === 503) {
+      if (error instanceof ApiError && error.status === 503) {
         setSubmitError(t("The judge is offline right now. Your code is saved here, try again in a minute."));
         setHistoryVersion((value) => value + 1);
       } else {
@@ -316,8 +301,7 @@ export default function ProblemWorkspace({
 
   const handleFinished = useCallback(() => {
     setHistoryVersion((value) => value + 1);
-    onSubmissionFinished?.();
-  }, [onSubmissionFinished]);
+  }, []);
 
   function selectSubmission(submission: Submission) {
     setSubmitError(null);
@@ -349,11 +333,9 @@ export default function ProblemWorkspace({
               {t("Try again")}
             </button>
           )}
-          {mockExamId == null && (
-            <Link to="/problems" className={buttonPrimary}>
-              {t("Back to problems")}
-            </Link>
-          )}
+          <Link to="/problems" className={buttonPrimary}>
+            {t("Back to problems")}
+          </Link>
         </div>
       </div>
     );
@@ -370,9 +352,9 @@ export default function ProblemWorkspace({
     <div
       ref={containerRef}
       style={{ "--split-left": `${split}%` } as CSSProperties}
-      className={`mx-auto max-w-6xl lg:flex lg:overflow-hidden ${heightClass}`}
+      className="mx-auto max-w-6xl lg:flex lg:h-[calc(100svh-4rem)] lg:overflow-hidden"
     >
-      <div className={`-mx-4 bg-ink-0 px-4 py-3 lg:hidden ${mockExamId == null ? "sticky top-16 z-10" : ""}`}>
+      <div className="sticky top-16 z-10 -mx-4 bg-ink-0 px-4 py-3 lg:hidden">
         <div role="tablist" aria-label={t("View")} className="flex rounded-lg border border-white/10 bg-ink-1 p-1">
           <button type="button" role="tab" aria-selected={tab === "problem"} className={tabClass("problem")} onClick={() => setTab("problem")}>
             {t("Problem")}
@@ -408,16 +390,14 @@ export default function ProblemWorkspace({
             </div>
             <h1 className="mt-3 flex items-center gap-2 text-3xl font-semibold tracking-tight text-white">
               <span>{state.problem.title}</span>
-              {/* Hidden in a mock exam: the real CPE doesn't say which problem is from the list. */}
-              {mockExamId == null && isStar(state.problem) && (
+              {isStar(state.problem) && (
                 <span title={t("On the CPE one star list: every CPE has one of these")} className="shrink-0">
                   <Star weight="fill" aria-hidden="true" className="h-6 w-6 text-yzu-yellow" />
                   <span className="sr-only">{t("One star list")}</span>
                 </span>
               )}
             </h1>
-            {/* Never shown during a mock exam: the real CPE gives no hints. */}
-            {mockExamId == null && (hasTopics || helpAvailable) && (
+            {(hasTopics || helpAvailable) && (
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
                 {hasTopics &&
                   (topicsShown ? (
@@ -447,20 +427,17 @@ export default function ProblemWorkspace({
                 )}
               </div>
             )}
-            {/* Like topics, never shown during a mock exam. Stays mounted while closed so the link knows whether to appear. */}
-            {mockExamId == null && (
-              <ProblemHelp
-                problemId={problemId}
-                lang={original ? "en" : lang}
-                open={helpOpen}
-                refreshKey={historyVersion}
-                onAvailableChange={setHelpAvailable}
-              />
-            )}
+            {/* Stays mounted while closed so the link knows whether to appear. */}
+            <ProblemHelp
+              problemId={problemId}
+              lang={original ? "en" : lang}
+              open={helpOpen}
+              refreshKey={historyVersion}
+              onAvailableChange={setHelpAvailable}
+            />
             <div className="mt-8">
               <TranslatedStatement
                 problem={state.problem}
-                translate={mockExamId == null}
                 original={original}
                 onOriginalChange={setOriginal}
               />

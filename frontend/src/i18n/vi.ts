@@ -488,7 +488,7 @@ export const vi = {
   "Press Esc or the red close button to return to the normal interface.": "Nhấn Esc hoặc nút đóng màu đỏ để quay lại giao diện thường.",
   "Use 編譯測試 to test with samples or your own input, and 批改交卷 to submit.": "Dùng 編譯測試 để thử với test mẫu hoặc dữ liệu nhập của bạn, và 批改交卷 để nộp.",
   "Started at {start} · {n} problems · ends at {end}": "Bắt đầu {start} · {n} bài · kết thúc {end}",
-  "The clock runs on the server. Press Esc to return to the normal interface; the exam keeps running.": "Đồng hồ chạy trên máy chủ. Nhấn Esc để quay lại giao diện thường; bài thi vẫn tiếp tục.",
+  "The clock keeps running even if you leave. Switch problems in the 視窗 menu.": "Đồng hồ vẫn chạy kể cả khi bạn rời đi. Đổi bài trong menu 視窗.",
 
   // Test runs
   "Hidden test data is not shown.": "Không hiển thị dữ liệu test ẩn.",
@@ -624,8 +624,9 @@ export const vi = {
   "Cancel": "Hủy",
   "One moment…": "Một chút…",
   "The exam could not be finished. Try again.": "Không kết thúc được kỳ thi. Hãy thử lại.",
-  "Finish": "Nộp bài thi",
-  "Problem {letter} of {total}": "Bài {letter} / {total}",
+  "Mock CPE needs a computer": "CPE thử cần dùng máy tính",
+  "It runs in a full-screen copy of the real exam software, which does not fit on a phone.":
+    "Bài thi chạy trong bản mô phỏng toàn màn hình của phần mềm thi thật, không vừa với màn hình điện thoại.",
   "Finish the exam now?": "Nộp bài thi ngay bây giờ?",
   "Finish exam": "Xác nhận nộp bài",
   "You still have {clock}. Submissions still in the queue will count. You cannot submit after finishing.":

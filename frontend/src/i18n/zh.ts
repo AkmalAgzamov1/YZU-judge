@@ -488,7 +488,7 @@ export const zh = {
   "Press Esc or the red close button to return to the normal interface.": "按 Esc 或右上角紅色關閉鈕回到一般介面。",
   "Use 編譯測試 to test with samples or your own input, and 批改交卷 to submit.": "用「編譯測試」以範例或自訂輸入測試，用「批改交卷」提交。",
   "Started at {start} · {n} problems · ends at {end}": "{start} 開始 · {n} 題 · {end} 結束",
-  "The clock runs on the server. Press Esc to return to the normal interface; the exam keeps running.": "計時以伺服器為準。按 Esc 回到一般介面，考試仍會繼續。",
+  "The clock keeps running even if you leave. Switch problems in the 視窗 menu.": "離開後計時仍會繼續。換題請用「視窗」選單。",
 
   // Test runs
   "Hidden test data is not shown.": "不顯示隱藏測資。",
@@ -624,8 +624,9 @@ export const zh = {
   "Cancel": "取消",
   "One moment…": "請稍候…",
   "The exam could not be finished. Try again.": "無法結束考試，請再試一次。",
-  "Finish": "交卷",
-  "Problem {letter} of {total}": "第 {letter} 題，共 {total} 題",
+  "Mock CPE needs a computer": "模擬 CPE 需要使用電腦",
+  "It runs in a full-screen copy of the real exam software, which does not fit on a phone.":
+    "模擬考在仿真實考試軟體的全螢幕介面中進行，手機螢幕放不下。",
   "Finish the exam now?": "現在就交卷嗎？",
   "Finish exam": "確定交卷",
   "You still have {clock}. Submissions still in the queue will count. You cannot submit after finishing.":

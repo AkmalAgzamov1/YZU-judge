@@ -20,9 +20,11 @@ import { formatTime } from "../../lib/format";
 import { LANGUAGES, STARTER_CODE, loadPreferredLanguage, savePreferredLanguage, type Language } from "../../lib/languages";
 import { letter, useCountdown } from "../../lib/mock";
 import { serverDate } from "../../lib/progress";
+import { loadProblemHeight, PROBLEM_AND_EDITOR_HEIGHT } from "../../lib/simulationLayout";
 import useJudge from "../../lib/useJudge";
 import { isFinished, verdictLabel, type SubmissionStatus } from "../../lib/verdicts";
 import SimulationCodeEditor from "./SimulationCodeEditor";
+import SimulationResizer from "./SimulationResizer";
 import SimulationStatement from "./SimulationStatement";
 import "./simulation.css";
 
@@ -50,6 +52,7 @@ interface SimulationModeProps {
   exam?: SimulationExamInfo;
   // Keeps mock exam drafts apart from practice drafts.
   scope?: string;
+  // Practice returns to the normal interface; a mock exam has none, so it leaves the page.
   onExit: () => void;
   onSelectProblem?: (position: number) => void;
   onSubmissionFinished?: () => void;
@@ -278,6 +281,7 @@ export default function SimulationMode({
   const [replaceOpen, setReplaceOpen] = useState(false);
 
   const [scale, setScale] = useState(1);
+  const [problemHeight, setProblemHeight] = useState(() => loadProblemHeight());
   const [fullscreen, setFullscreen] = useState(false);
   const [inputFontSize, setInputFontSize] = useState(11);
   const [codeFontSize, setCodeFontSize] = useState(16.2);
@@ -819,7 +823,8 @@ export default function SimulationMode({
 
   // In the real exam Ctrl+W loads a file; here it closes the tab, and a page cannot take that
   // key over. Ask first while the clock runs.
-  const guardTab = exam != null && !timeUp;
+  const inExam = exam != null;
+  const guardTab = inExam && !timeUp;
 
   useEffect(() => {
     if (!guardTab) return;
@@ -857,7 +862,8 @@ export default function SimulationMode({
         // Escape is also the browser's own way out of fullscreen. If it just
         // left fullscreen, do not close the simulation as well.
         if (Date.now() - lastFullscreenExit.current < 500) return;
-        onExit();
+        // Too easy to hit by accident to leave a running exam with it.
+        if (!inExam) onExit();
         return;
       }
 
@@ -910,7 +916,7 @@ export default function SimulationMode({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [finishOpen, finishing, replaceOpen, menu, onExit]);
+  }, [finishOpen, finishing, replaceOpen, menu, onExit, inExam]);
 
   const buttonClass = (name: Menu) => `sim-menu ${name === "grade" ? "sim-menu-hot" : ""} ${menu === name ? "is-open" : ""}`;
 
@@ -967,8 +973,8 @@ export default function SimulationMode({
                 type="button"
                 className="sim-tb-btn sim-tb-close"
                 onClick={onExit}
-                aria-label={t("Exit simulation")}
-                title={`${t("Exit simulation")} (Esc)`}
+                aria-label={exam ? t("Back to Mock CPE") : t("Exit simulation")}
+                title={exam ? t("Back to Mock CPE") : `${t("Exit simulation")} (Esc)`}
               />
             </span>
           </header>
@@ -1019,8 +1025,8 @@ export default function SimulationMode({
                   )}
                   <div className="sim-dd-sep" />
                   <button type="button" role="menuitem" className="sim-dd-item" onClick={onExit}>
-                    <span>離開模擬模式</span>
-                    <kbd>Esc</kbd>
+                    <span>{exam ? "暫時離開(計時繼續)" : "離開模擬模式"}</span>
+                    {!exam && <kbd>Esc</kbd>}
                   </button>
                 </div>
               )}
@@ -1345,7 +1351,12 @@ export default function SimulationMode({
           </nav>
 
           <div className="sim-body">
-            <div className="sim-left">
+            <div
+              className="sim-left"
+              style={{
+                gridTemplateRows: `22px ${problemHeight}px 6px ${PROBLEM_AND_EDITOR_HEIGHT - problemHeight}px 20px 125px 18px 36px`,
+              }}
+            >
               <div className="sim-caption">
                 <span className="sim-cap-title">題文</span>
                 <span className="sim-cap-tools" aria-hidden="true">✕</span>
@@ -1403,7 +1414,7 @@ export default function SimulationMode({
                 )}
               </section>
 
-              <div className="sim-rule" />
+              <SimulationResizer height={problemHeight} scale={scale} onChange={setProblemHeight} />
 
               <section className="sim-editor" aria-label={t("Code editor")}>
                 <SimulationCodeEditor
@@ -1489,7 +1500,7 @@ export default function SimulationMode({
                   <>
                     <div className="sim-memo-line">{overviewText}</div>
                     <div className="sim-memo-line">
-                      {t("The clock runs on the server. Press Esc to return to the normal interface; the exam keeps running.")}
+                      {t("The clock keeps running even if you leave. Switch problems in the 視窗 menu.")}
                     </div>
                     <div className="sim-memo-line">
                       {t("Use 編譯測試 to test with samples or your own input, and 批改交卷 to submit.")}
