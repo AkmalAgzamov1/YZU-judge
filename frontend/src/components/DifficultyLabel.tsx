@@ -3,6 +3,7 @@ import { useI18n, type Key } from "../i18n";
 
 export type Difficulty = Problem["difficulty"];
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const difficultyColor: Record<Difficulty, string> = {
   easy: "text-emerald-400",
   medium: "text-yzu-yellow",
@@ -10,6 +11,7 @@ export const difficultyColor: Record<Difficulty, string> = {
 };
 
 // English labels, which are also the translation keys: show them with t().
+// eslint-disable-next-line react-refresh/only-export-components
 export const difficultyLabel: Record<Difficulty, Key> = {
   easy: "Easy",
   medium: "Medium",
