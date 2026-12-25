@@ -18,6 +18,8 @@ The server checks GitHub every minute, rebuilds when `main` has changed, and re-
 journalctl -u yzu-auto-deploy
 ```
 
+A failed deploy is tried again every 10 minutes, 3 times in all. After that it waits for a new commit. To try the same commit again by hand, delete `.git/yzu-deploy-failed` on the server.
+
 ## Sign in with Google
 
 Optional. Without it the site only has usernames and passwords.

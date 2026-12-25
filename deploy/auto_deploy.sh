@@ -5,16 +5,45 @@
 # New problems in scripts/extra_problems/ are added before that.
 # A change to scripts/repair_test_inputs.py runs that repair on the test files.
 # Nothing happens when main is unchanged, so most runs exit in a second.
+# A deploy that failed is tried again every 10 minutes, 3 times in all, and right away
+# when main gets a new commit.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 exec 9> /tmp/yzu-auto-deploy.lock
 flock -n 9 || exit 0  # the previous deploy is still running
 
+MAX_TRIES=3
+RETRY_SECONDS=600
+# The commit the site really runs. HEAD cannot tell: it moves before the build, so a
+# failed build used to look deployed and was never tried again.
+DEPLOYED_FILE=".git/yzu-deployed"
+# "commit tries time" of the last deploy that did not finish.
+FAILED_FILE=".git/yzu-deploy-failed"
+
 git fetch -q origin main
-OLD="$(git rev-parse HEAD)"
+[ -s "$DEPLOYED_FILE" ] || git rev-parse HEAD > "$DEPLOYED_FILE"
+OLD="$(cat "$DEPLOYED_FILE")"
 NEW="$(git rev-parse origin/main)"
 [ "$OLD" = "$NEW" ] && exit 0
+
+TRIES=0
+if [ -s "$FAILED_FILE" ]; then
+    read -r FAILED_COMMIT FAILED_TRIES FAILED_AT < "$FAILED_FILE"
+    if [ "$FAILED_COMMIT" = "$NEW" ]; then
+        [ "$FAILED_TRIES" -ge "$MAX_TRIES" ] && exit 0
+        [ $(($(date +%s) - FAILED_AT)) -lt "$RETRY_SECONDS" ] && exit 0
+        TRIES="$FAILED_TRIES"
+    fi
+fi
+# Written before the work starts, so a deploy cut off by a reboot counts as failed too.
+echo "$NEW $((TRIES + 1)) $(date +%s)" > "$FAILED_FILE"
+trap 'echo "$(date -u +%FT%TZ) DEPLOY FAILED for ${NEW:0:7}, try $((TRIES + 1)) of $MAX_TRIES" >&2' ERR
+
+finish() {
+    echo "$NEW" > "$DEPLOYED_FILE"
+    rm -f "$FAILED_FILE"
+}
 
 echo "$(date -u +%FT%TZ) deploying ${OLD:0:7} -> ${NEW:0:7}"
 git merge -q --ff-only origin/main
@@ -24,6 +53,7 @@ CHANGED="$(git diff --name-only "$OLD" "$NEW")"
 # The lessons in frontend/src/learn are Markdown too, but they are built into the site.
 if ! grep -qv '\.md$' <<< "$CHANGED" && ! grep -q '^frontend/src/learn/' <<< "$CHANGED"; then
     echo "$(date -u +%FT%TZ) only docs changed, nothing to rebuild"
+    finish
     exit 0
 fi
 
@@ -47,5 +77,6 @@ if grep -q "^backend/scripts/repair_test_inputs.py$" <<< "$CHANGED"; then
     $COMPOSE exec -T worker python -m scripts.repair_test_inputs || echo "test repair left some problems alone"
 fi
 
+finish
 docker image prune -f > /dev/null
 echo "$(date -u +%FT%TZ) deployed ${NEW:0:7}"
