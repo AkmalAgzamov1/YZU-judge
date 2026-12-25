@@ -12,7 +12,7 @@ that actually runs here:
 * MinGW 6.3.0 and MSVC v140 are Windows toolchains. The CPE MinGW is plain GCC
   6.3.0, so it stands in with the same GCC 6 line (`gcc:6`, C++14 semantics).
   MSVC is Microsoft's compiler and cannot run on Linux at all, so that option
-  compiles with clang in MSVC-compatibility mode instead (a distinct compiler
+  compiles with clang and Microsoft's language extensions instead (a distinct compiler
   from the GCC option). A student who relies on `bits/stdc++.h` (absent from the
   real MSVC) may compile here yet fail on the exam - see the starter code.
 * Java 8 / Java 11 are the real AdoptOpenJDK binaries (now published as the
@@ -52,13 +52,15 @@ LANGUAGES: dict[str, Language] = {
         binary_name = "main",
     ),
 
-    # C/C++ (MSVC v140) - MSVC cannot run on Linux, so clang emulates its mode.
+    # C/C++ (MSVC v140) - MSVC cannot run on Linux, so clang stands in.
     "c_msvc": Language(
         image = "silkeh/clang:14-bullseye",
         kind = "binary",
         source_name = "main.cpp",
         compile_command = (
-            "clang++", "-std=c++14", "-fms-compatibility", "-fms-extensions",
+            "clang++", "-std=c++14", "-fms-extensions",
+            # Not -fms-compatibility: the Linux headers do not compile with it, so every
+            # program with <iostream> or <cstring> got a compilation error.
             "-O2", "-pipe", "-o", "main", "main.cpp",
         ),
         binary_name = "main",
