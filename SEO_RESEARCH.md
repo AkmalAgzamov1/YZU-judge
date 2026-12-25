@@ -117,6 +117,9 @@ would crop badly.
 
 ## 4. How to wire this into the real deploy
 
+Done since 2026-12-26 with a variant of option 1: `deploy/prerender.sh` runs after every deploy. The
+options below are kept as background.
+
 The generator needs the problem list, which lives in the database, while `web.Dockerfile` builds the
 frontend without a database. Two clean options:
 

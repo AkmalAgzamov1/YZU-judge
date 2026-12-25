@@ -5,12 +5,17 @@ The app is a React SPA, so on its own Google only sees an empty page, /robots.tx
 fall back to the HTML, and og:image is a relative path. This script fills all three so a student
 searching "CPE 考古題", "CPE 一顆星" or a UVa number can find the matching problem page.
 
-Run after a production build (npm run build), from backend/:
+In production deploy/prerender.sh runs this after every deploy: the page shell comes in on
+stdin from the web container and the pages go back to it as a tar on stdout.
+
+    python -m scripts.seo_prerender --tar < index.html > pages.tar
+
+For a local build (npm run build), from backend/, it writes into frontend/dist instead:
 
     python -m scripts.seo_prerender
 
-It first saves the untouched build output as frontend/dist/app.html, then rewrites
-dist/index.html as the landing page and adds dist/problems/.../index.html files. Caddy serves
+It first saves the untouched build output as app.html, then rewrites index.html as the
+landing page and adds problems/.../index.html files. Caddy serves
 these as real files; the one line that makes that work is the catch-all
 `try_files {path}/index.html {path} /app.html /index.html` in deploy/Caddyfile (see below).
 
@@ -35,9 +40,13 @@ Absolute URLs come from SITE_ADDRESS (or SEO_BASE to override, e.g. https://yzuj
 """
 
 import html as htmlmod
+import io
 import json
 import os
 import re
+import sys
+import tarfile
+import time
 from pathlib import Path
 
 from app.database import SessionLocal
@@ -105,7 +114,8 @@ def ld_graph(*nodes: dict) -> str:
     return "    <script type=\"application/ld+json\">" + payload + "</script>"
 
 
-def set_tag(html: str, pattern: str, replacement: str) -> str:
+def set_tag(html: str, pattern: str, replacement) -> str:
+    """replacement is a function when it holds text from a problem: re.sub reads backslashes in a string."""
     return re.sub(pattern, replacement, html, count=1, flags=re.S)
 
 
@@ -117,10 +127,8 @@ def build_head(template: str, *, path: str, title: str, description: str, og_typ
 
     # The template is English; every shell this script writes is Chinese. Google reads this.
     page = set_tag(page, r"<html[^>]*>", f'<html lang="{PAGE_LANG}">')
-    page = set_tag(page, r"<title>.*?</title>", f"<title>{esc(title)}</title>")
+    page = set_tag(page, r"<title>.*?</title>", lambda m: f"<title>{esc(title)}</title>")
     page = set_tag(page, r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + esc(description) + m.group(2))
-    page = set_tag(page, r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + url + m.group(2))
-    page = set_tag(page, r'(<meta property="og:url" content=")[^"]*(")', lambda m: m.group(1) + url + m.group(2))
     page = set_tag(page, r'(<meta property="og:title" content=")[^"]*(")', lambda m: m.group(1) + esc(title) + m.group(2))
     page = set_tag(page, r'(<meta property="og:description" content=")[^"]*(")', lambda m: m.group(1) + esc(description) + m.group(2))
     page = set_tag(page, r'(<meta property="og:type" content=")[^"]*(")', lambda m: m.group(1) + og_type + m.group(2))
@@ -128,6 +136,12 @@ def build_head(template: str, *, path: str, title: str, description: str, og_typ
 
     inject = "\n".join(
         [
+            '    <link rel="canonical" href="%s" />' % url,
+            '    <meta property="og:url" content="%s" />' % url,
+            # Crawlers read the text; people would see it flash by in Chinese, unstyled,
+            # before React replaces it with the real page.
+            '    <style>#root > main[data-prerendered] { visibility: hidden }</style>',
+            '    <noscript><style>#root > main[data-prerendered] { visibility: visible }</style></noscript>',
             '    <meta property="og:locale" content="%s" />' % OG_LOCALE,
             '    <meta property="og:image:width" content="%d" />' % OG_IMAGE_WIDTH,
             '    <meta property="og:image:height" content="%d" />' % OG_IMAGE_HEIGHT,
@@ -140,11 +154,12 @@ def build_head(template: str, *, path: str, title: str, description: str, og_typ
     )
     if extra_head:
         inject += "\n" + extra_head
-    page = re.sub(r"</head>", inject + "\n  </head>", page, count=1)
+    page = page.replace("</head>", inject + "\n  </head>", 1)
     return page
 
 
 def with_body(html: str, body_html: str) -> str:
+    body_html = body_html.replace("<main>", "<main data-prerendered>", 1)
     return html.replace('<div id="root"></div>', '<div id="root">' + body_html + "</div>", 1)
 
 
@@ -174,7 +189,6 @@ def sample_blocks(problem_id: int, db) -> str:
 
 def problem_page_html(problem: Problem, db, template: str) -> tuple[str, str]:
     base = site_base()
-    # Trailing slash: this is the URL Caddy serves without a redirect, so it is the canonical.
     path = f"/problems/{problem.id}"
     uva = f"UVa {problem.uva_id}" if problem.uva_id else "YZU Judge"
     title = f"{problem.title} - {uva} · CPE 考古題練習 | YZU Judge"
@@ -219,7 +233,7 @@ def problem_page_html(problem: Problem, db, template: str) -> tuple[str, str]:
         f"<a href='{base}/'>YZU Judge</a></nav>"
         f"<h1>{esc(problem.title)}</h1>"
         f"<p>{esc(uva)} · 難度 {esc(problem.difficulty)} · 時間 {problem.time_limit_ms} ms · "
-        f"記憶體 {problem.memory_limit_mb} MB · CPE 考古題 · 一顆星練習</p>"
+        f"記憶體 {problem.memory_limit_mb} MB · CPE 考古題</p>"
         f"<article><h2>題目敘述</h2><p>{esc(statement)}</p></article>"
         + (f"<section><h2>主題</h2><ul>{topics}</ul></section>" if topics else "")
         + f"<section><h2>輸入 / 輸出 範例</h2>{sample_blocks(problem.id, db)}</section>"
@@ -278,35 +292,26 @@ def build_robots() -> str:
     )
 
 
-def main() -> None:
-    if not TEMPLATE.exists():
-        raise SystemExit("frontend/dist/index.html not found. Run `npm run build` in frontend/ first.")
-
-    # Keep the build's own shell before index.html is rewritten as the landing page. On a rerun
-    # app.html already holds it, and index.html is the previous landing page, so read app.html.
-    if not APP_SHELL.exists():
-        APP_SHELL.write_text(TEMPLATE.read_text(encoding="utf-8"), encoding="utf-8")
-    template = APP_SHELL.read_text(encoding="utf-8")
+def build_pages(template: str) -> dict[str, str]:
+    """Every file to serve, as {path inside the web root: content}."""
+    # The build's own shell, kept because index.html becomes the landing page.
+    files = {"app.html": template}
 
     db = SessionLocal()
     base = site_base()
 
     published = db.query(Problem).filter(Problem.is_published == True).order_by(Problem.sort_order.desc(), Problem.id).all()
-    print(f"Prerendering {len(published)} published problems into {DIST}")
-
     written: list[tuple[str, str]] = []
 
     # Each public problem page.
     for problem in published:
         page_html, path = problem_page_html(problem, db, template)
-        target = DIST / f"problems/{problem.id}/index.html"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(page_html, encoding="utf-8")
+        files[f"problems/{problem.id}/index.html"] = page_html
         written.append((path, "0.7"))
 
     # The problems list, with every problem linked so a crawler can reach them all.
     list_links = "".join(
-        f"<li><a href='{base}/problems/{p.id}'>UVa {p.uva_id} — {esc(p.title)}</a> ({esc(p.difficulty)})</li>"
+        f"<li><a href='{base}/problems/{p.id}'>{f'UVa {p.uva_id} — ' if p.uva_id else ''}{esc(p.title)}</a> ({esc(p.difficulty)})</li>"
         for p in published
     )
     list_title = "CPE 考古題題目清單 · 過去 CPE 試題練習 | YZU Judge"
@@ -328,9 +333,9 @@ def main() -> None:
             ],
         }
     )
-    (DIST / "problems/index.html").write_text(
-        with_body(build_head(template, path="/problems", title=list_title, description=list_desc, og_type="website", jsonld=list_jsonld), list_body),
-        encoding="utf-8",
+    files["problems/index.html"] = with_body(
+        build_head(template, path="/problems", title=list_title, description=list_desc, og_type="website", jsonld=list_jsonld),
+        list_body,
     )
     written.append(("/problems", "0.8"))
 
@@ -364,17 +369,14 @@ def main() -> None:
             "logo": base + "/ibpi-emblem.svg",
         },
     )
-    (DIST / "index.html").write_text(
-        with_body(
-            build_head(
-                template, path="/",
-                title="YZU Judge · 練習 CPE，趁它還沒有影響畢業",
-                description="元智大學免費 CPE 練習 judge。用過去 CPE 考古題練習，幾秒取得判定，按時通過 Collegiate Programming Exam。",
-                og_type="website", jsonld=landing_jsonld,
-            ),
-            landing_body,
+    files["index.html"] = with_body(
+        build_head(
+            template, path="/",
+            title="YZU Judge · 練習 CPE，趁它還沒有影響畢業",
+            description="元智大學免費 CPE 練習 judge。用過去 CPE 考古題練習，幾秒取得判定，按時通過 Collegiate Programming Exam。",
+            og_type="website", jsonld=landing_jsonld,
         ),
-        encoding="utf-8",
+        landing_body,
     )
     written.append(("/", "1.0"))
 
@@ -389,18 +391,52 @@ def main() -> None:
             template, path=path, title=title, description=desc, og_type="webpage",
             jsonld=ld_graph({"@type": "WebPage", "name": title, "url": base + path}),
         )
-        (DIST / path.strip("/")).mkdir(parents=True, exist_ok=True)
-        (DIST / path.strip("/") / "index.html").write_text(
-            with_body(page, f"<main><h1>{esc(title)}</h1><p>{esc(body_text)}</p></main>"), encoding="utf-8",
+        files[f"{path.strip('/')}/index.html"] = with_body(
+            page, f"<main><h1>{esc(title)}</h1><p>{esc(body_text)}</p></main>"
         )
         written.append((path, "0.4"))
 
     # Real robots.txt and sitemap.xml as actual files, so Caddy serves them instead of the app shell.
-    (DIST / "robots.txt").write_text(build_robots(), encoding="utf-8")
-    (DIST / "sitemap.xml").write_text(build_sitemap(sorted(written)), encoding="utf-8")
+    files["robots.txt"] = build_robots()
+    files["sitemap.xml"] = build_sitemap(sorted(written))
 
     db.close()
-    print(f"Wrote {len(written)} sitemap URLs, robots.txt and prerendered HTML under {DIST}")
+    return files
+
+
+def write_tar(files: dict[str, str], output) -> None:
+    with tarfile.open(fileobj=output, mode="w|") as archive:
+        for name, text in files.items():
+            content = text.encode("utf-8")
+            info = tarfile.TarInfo(name)
+            info.size = len(content)
+            info.mode = 0o644
+            # Caddy answers "not modified" from the time and size of a file.
+            info.mtime = int(time.time())
+            archive.addfile(info, io.BytesIO(content))
+
+
+def main() -> None:
+    if "--tar" in sys.argv[1:]:
+        template = sys.stdin.buffer.read().decode("utf-8")
+        if '<div id="root"></div>' not in template:
+            raise SystemExit("Expected the built index.html (the empty app shell) on stdin.")
+        files = build_pages(template)
+        write_tar(files, sys.stdout.buffer)
+        print(f"Prerendered {len(files)} files", file=sys.stderr)
+        return
+
+    if not TEMPLATE.exists():
+        raise SystemExit("frontend/dist/index.html not found. Run `npm run build` in frontend/ first.")
+
+    # On a rerun index.html is the previous landing page and app.html the shell.
+    shell = APP_SHELL if APP_SHELL.exists() else TEMPLATE
+    files = build_pages(shell.read_text(encoding="utf-8"))
+    for name, text in files.items():
+        target = DIST / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+    print(f"Wrote {len(files)} files under {DIST}")
 
 
 if __name__ == "__main__":
