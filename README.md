@@ -7,6 +7,8 @@
 An online judge for practicing the CPE, the Collegiate Programming Examination<br>
 that many university students in Taiwan must pass to graduate.
 
+**Used by students at Yuan Ze University**
+
 ### It's live! Come try it at [yzujudge.com](https://yzujudge.com)
 
 [![Live site](https://img.shields.io/badge/live-yzujudge.com-2f5bd3)](https://yzujudge.com)
