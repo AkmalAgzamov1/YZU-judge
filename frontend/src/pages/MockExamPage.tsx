@@ -1,44 +1,24 @@
-import { CheckCircle, Circle, CircleHalf, Monitor } from "@phosphor-icons/react";
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError, mockExamsApi, type MockExam } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import AppShell from "../components/AppShell";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { difficultyColor, difficultyLabel } from "../components/DifficultyLabel";
 import SimulationMode from "../components/simulation/SimulationMode";
-import ProblemWorkspace from "../components/problem/ProblemWorkspace";
 import { buttonPrimary, buttonSecondary, focusRing } from "../components/ui";
 import { useI18n } from "../i18n";
 import { tr } from "../i18n/translate";
 import { formatClock, formatDuration, letter, PASS_BAR, useCountdown } from "../lib/mock";
 import { serverDate } from "../lib/progress";
-import {
-  loadExamPosition,
-  loadSimulationMode,
-  saveExamPosition,
-  saveSimulationMode,
-} from "../lib/simulationSession";
-
-type ExamProblem = MockExam["problems"][number];
-
-function StatusIcon({ status }: { status: ExamProblem["status"] }) {
-  const { t } = useI18n();
-
-  if (status === "solved") return <CheckCircle size={16} weight="fill" className="text-emerald-400" aria-label={t("Solved")} />;
-  if (status === "attempted") return <CircleHalf size={16} weight="fill" className="text-yzu-yellow" aria-label={t("Attempted")} />;
-  return <Circle size={16} className="text-neutral-600" aria-label={t("Not tried")} />;
-}
-
-function clockColor(ms: number) {
-  if (ms <= 5 * 60_000) return "text-yzu-red";
-  if (ms <= 30 * 60_000) return "text-yzu-yellow";
-  return "text-white";
-}
+import { loadExamPosition, saveExamPosition } from "../lib/simulationSession";
+import useSmallTouchScreen from "../lib/useSmallTouchScreen";
 
 function ExamView({ exam, onRefresh }: { exam: MockExam; onRefresh: () => void }) {
   const { t, tx } = useI18n();
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const smallTouchScreen = useSmallTouchScreen();
   const left = useCountdown(exam.ends_at, exam.server_time);
   const firstOpen = exam.problems.find((problem) => problem.status !== "solved") ?? exam.problems[0];
   const [position, setPosition] = useState(() => {
@@ -50,9 +30,6 @@ function ExamView({ exam, onRefresh }: { exam: MockExam; onRefresh: () => void }
   const [confirming, setConfirming] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [finishError, setFinishError] = useState<string | null>(null);
-  const [simulation, setSimulation] = useState(() => loadSimulationMode("mock", exam.id));
-
-  const current = exam.problems.find((problem) => problem.position === position) ?? exam.problems[0];
 
   // At zero the server has closed the exam; keep asking until it says so,
   // in case this computer's clock runs a little ahead.
@@ -61,16 +38,6 @@ function ExamView({ exam, onRefresh }: { exam: MockExam; onRefresh: () => void }
   function selectPosition(next: number) {
     setPosition(next);
     saveExamPosition(exam.id, next);
-  }
-
-  function openSimulation() {
-    saveSimulationMode("mock", exam.id, true);
-    setSimulation(true);
-  }
-
-  function closeSimulation() {
-    saveSimulationMode("mock", exam.id, false);
-    setSimulation(false);
   }
 
   useEffect(() => {
@@ -92,7 +59,7 @@ function ExamView({ exam, onRefresh }: { exam: MockExam; onRefresh: () => void }
     }
   }
 
-  if (simulation) {
+  if (!smallTouchScreen) {
     return (
       <SimulationMode
         problems={exam.problems.map((problem) => ({
@@ -113,7 +80,7 @@ function ExamView({ exam, onRefresh }: { exam: MockExam; onRefresh: () => void }
           username: user?.username ?? "",
         }}
         scope={`mock:${exam.id}`}
-        onExit={closeSimulation}
+        onExit={() => navigate("/mock")}
         onSelectProblem={selectPosition}
         onSubmissionFinished={onRefresh}
         onExamFinished={onRefresh}
@@ -122,76 +89,29 @@ function ExamView({ exam, onRefresh }: { exam: MockExam; onRefresh: () => void }
   }
 
   return (
-    <>
-      <div className="sticky top-16 z-20 -mx-4 border-b border-white/10 bg-ink-0/90 px-4 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 py-2 lg:h-14 lg:flex-nowrap lg:py-0">
-          <p className="hidden min-w-0 truncate text-sm font-medium text-neutral-400 lg:block lg:max-w-48">
-            {exam.paper_title}
-          </p>
-
-          <div role="tablist" aria-label={t("Problems")} className="order-3 flex w-full gap-1 overflow-x-auto lg:order-none lg:w-auto">
-            {exam.problems.map((problem) => (
-              <button
-                key={problem.position}
-                type="button"
-                role="tab"
-                aria-selected={problem.position === position}
-                title={problem.title}
-                onClick={() => selectPosition(problem.position)}
-                className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm transition duration-300 ease-soft ${focusRing} ${
-                  problem.position === position ? "bg-white/10 text-white" : "text-neutral-400 hover:text-white"
-                }`}
-              >
-                {letter(problem.position)}
-                <StatusIcon status={problem.status} />
-              </button>
-            ))}
-          </div>
-
-          <div className="ml-auto flex items-center gap-4">
-            <p
-              aria-live="off"
-              aria-label={t("{clock} left", { clock: formatClock(left) })}
-              className={`font-mono text-2xl font-semibold tabular-nums ${clockColor(left)}`}
-            >
-              {formatClock(left)}
-            </p>
-            <button
-              type="button"
-              className={`${buttonSecondary} max-lg:hidden`}
-              title={t("Open the full-screen exam simulation")}
-              onClick={openSimulation}
-            >
-              <Monitor size={16} aria-hidden="true" />
-              {t("Simulation")}
-            </button>
-            <button
-              type="button"
-              className={buttonSecondary}
-              onClick={() => {
-                setFinishError(null);
-                setConfirming(true);
-              }}
-            >
-              {t("Finish")}
-            </button>
-          </div>
-        </div>
+    <div className="mx-auto max-w-xl py-24 text-center">
+      <p className="font-mono text-sm text-neutral-500">
+        {exam.paper_title} · {t("{clock} left", { clock: formatClock(left) })}
+      </p>
+      <h1 className="mt-3 text-3xl font-semibold text-white">{t("Mock CPE needs a computer")}</h1>
+      <p className="mt-3 text-base text-neutral-400">
+        {t("It runs in a full-screen copy of the real exam software, which does not fit on a phone.")}
+      </p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <Link to="/mock" className={buttonPrimary}>
+          {t("Back to Mock CPE")}
+        </Link>
+        <button
+          type="button"
+          className={buttonSecondary}
+          onClick={() => {
+            setFinishError(null);
+            setConfirming(true);
+          }}
+        >
+          {t("Finish exam")}
+        </button>
       </div>
-
-      <ProblemWorkspace
-        key={current.problem_id}
-        problemId={current.problem_id}
-        mockExamId={exam.id}
-        heightClass="lg:h-[calc(100svh-7.5rem)]"
-        metaSlot={
-          <span className="rounded border border-white/10 px-1 text-xs text-neutral-400">
-            {t("Problem {letter} of {total}", { letter: letter(current.position), total: exam.problem_count })}
-          </span>
-        }
-        onSubmissionFinished={onRefresh}
-        onExamEnded={onRefresh}
-      />
 
       <ConfirmDialog
         open={confirming}
@@ -208,7 +128,7 @@ function ExamView({ exam, onRefresh }: { exam: MockExam; onRefresh: () => void }
           })}
         </p>
       </ConfirmDialog>
-    </>
+    </div>
   );
 }
 
@@ -296,9 +216,7 @@ function MockExamView({ examId }: { examId: number }) {
 
     mockExamsApi.get(examId).then(
       (loaded) => {
-        if (cancelled) return;
-        if (!loaded.is_active) saveSimulationMode("mock", loaded.id, false);
-        setExam(loaded);
+        if (!cancelled) setExam(loaded);
       },
       (err: unknown) => {
         if (!cancelled) setError(err instanceof ApiError ? err : new ApiError(0, tr("The exam could not be loaded.")));

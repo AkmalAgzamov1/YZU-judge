@@ -13,8 +13,6 @@ const NATIVE_NAMES: Record<Exclude<Lang, "en">, string> = {
 
 interface TranslatedStatementProps {
   problem: ProblemDetail;
-  // False during a mock exam: the real CPE gives the statement in English only.
-  translate: boolean;
   // The reader's English / translated choice, from useStatementOriginal.
   original: boolean;
   onOriginalChange: (original: boolean) => void;
@@ -22,15 +20,15 @@ interface TranslatedStatementProps {
 
 // The statement in the site language when there is a translation, with a switch back to the
 // English original.
-export default function TranslatedStatement({ problem, translate, original, onOriginalChange }: TranslatedStatementProps) {
+export default function TranslatedStatement({ problem, original, onOriginalChange }: TranslatedStatementProps) {
   const { t, lang } = useI18n();
 
-  const translation = translate && lang !== "en" ? problem.statement_translations?.[lang] : undefined;
+  const translation = lang !== "en" ? problem.statement_translations?.[lang] : undefined;
 
   if (!translation) {
     return (
       <>
-        {translate && lang !== "en" && (
+        {lang !== "en" && (
           <p className="mb-6 text-sm text-neutral-500">
             {t("This problem is not translated into your language yet, so it is shown in English.")}
           </p>

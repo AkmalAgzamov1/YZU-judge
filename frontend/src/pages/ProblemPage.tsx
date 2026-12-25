@@ -47,15 +47,15 @@ export default function ProblemPage() {
   const { t } = useI18n();
   const problemId = Number(id);
   const validProblem = Number.isInteger(problemId) && problemId > 0;
-  const [simulation, setSimulation] = useState(() => validProblem && loadSimulationMode("problem", problemId));
+  const [simulation, setSimulation] = useState(() => validProblem && loadSimulationMode(problemId));
 
   function enterSimulation() {
-    saveSimulationMode("problem", problemId, true);
+    saveSimulationMode(problemId, true);
     setSimulation(true);
   }
 
   function exitSimulation() {
-    saveSimulationMode("problem", problemId, false);
+    saveSimulationMode(problemId, false);
     setSimulation(false);
   }
 

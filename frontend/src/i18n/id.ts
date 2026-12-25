@@ -488,7 +488,7 @@ export const id = {
   "Press Esc or the red close button to return to the normal interface.": "Tekan Esc atau tombol tutup merah untuk kembali ke antarmuka biasa.",
   "Use 編譯測試 to test with samples or your own input, and 批改交卷 to submit.": "Gunakan 編譯測試 untuk menguji dengan contoh atau input sendiri, dan 批改交卷 untuk mengirim.",
   "Started at {start} · {n} problems · ends at {end}": "Mulai {start} · {n} soal · berakhir {end}",
-  "The clock runs on the server. Press Esc to return to the normal interface; the exam keeps running.": "Waktu berjalan di server. Tekan Esc untuk kembali ke antarmuka biasa; ujian tetap berjalan.",
+  "The clock keeps running even if you leave. Switch problems in the 視窗 menu.": "Waktu tetap berjalan meski kamu keluar. Ganti soal lewat menu 視窗.",
 
   // Test runs
   "Hidden test data is not shown.": "Data tes tersembunyi tidak ditampilkan.",
@@ -624,8 +624,9 @@ export const id = {
   "Cancel": "Batal",
   "One moment…": "Sebentar…",
   "The exam could not be finished. Try again.": "Ujian tidak dapat diselesaikan. Coba lagi.",
-  "Finish": "Selesaikan",
-  "Problem {letter} of {total}": "Soal {letter} dari {total}",
+  "Mock CPE needs a computer": "CPE simulasi butuh komputer",
+  "It runs in a full-screen copy of the real exam software, which does not fit on a phone.":
+    "Ujian berjalan dalam tiruan layar penuh perangkat lunak ujian asli, yang tidak muat di layar ponsel.",
   "Finish the exam now?": "Selesaikan ujian sekarang?",
   "Finish exam": "Selesaikan ujian",
   "You still have {clock}. Submissions still in the queue will count. You cannot submit after finishing.":
