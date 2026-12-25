@@ -15,7 +15,7 @@ that many university students in Taiwan must pass to graduate.
 ![React](https://img.shields.io/badge/React-20232a?logo=react)
 ![Docker](https://img.shields.io/badge/Docker-2496ed?logo=docker&logoColor=white)
 
-<img src="docs/images/demo.gif" alt="Writing a Python solution, submitting it and getting an Accepted verdict" width="800">
+<img src="docs/images/demo.gif" alt="Solving A + B in C++, submitting it and getting an Accepted verdict" width="800">
 
 </div>
 
