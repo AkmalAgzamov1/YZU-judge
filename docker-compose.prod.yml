@@ -68,11 +68,13 @@ services:
     volumes:
       - test-data:/data/test_data
       - /var/run/docker.sock:/var/run/docker.sock
+      # The CPU time and memory of each sandbox are read here (docker_runner.py).
+      - /sys/fs/cgroup:/host-cgroup:ro
     # On a redeploy Celery finishes the submissions it is judging before it stops.
     stop_grace_period: 2m
     # Each submission gets one CPU, so WORKER_CONCURRENCY in .env should match the
     # server's vCPUs: 2 on a 2 vCPU server, 1 on a 1 vCPU one. More than that and
-    # submissions share a CPU and get time limits they did not earn.
+    # submissions only wait for each other: the time limit counts CPU time.
     # --beat runs the cleanup of stuck submissions; there is only one worker.
     command: >
       sh -c "python -m scripts.pull_judge_images &&

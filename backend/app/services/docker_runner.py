@@ -7,8 +7,10 @@ import time
 import threading
 import re
 import socket
+import os
 
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import docker
 from docker.types import LogConfig, Ulimit
@@ -22,6 +24,21 @@ client = docker.from_env()
 CPU_LIMIT_NANO_CPUS = 1_000_000_000
 PROCESS_LIMIT = 50
 MEMORY_PEAK_POLL_INTERVAL_SECONDS = 0.1
+
+# The host's cgroup folder, mounted read only by docker-compose.prod.yml. With it the time
+# limit counts the CPU time of the submission alone, so a busy server cannot cause a time
+# limit. Without it (a worker started by hand on Windows) the limit is wall clock time.
+HOST_CGROUP_DIR = Path(os.getenv("HOST_CGROUP_DIR", "/host-cgroup"))
+# Reading two small files is cheap, unlike the docker exec used without the mount, and the
+# counters vanish with the container, so the last sample has to be fresh.
+CGROUP_POLL_INTERVAL_SECONDS = 0.01
+STARTUP_WAIT_SECONDS = 2
+
+
+def wall_limit_ms(time_limit_ms):
+    """Stops programs that sleep or wait for input, which use no CPU time."""
+    return 2 * time_limit_ms + 1000
+
 
 # Submissions run as nobody, without capabilities or a way to gain privileges.
 SANDBOX_USER = "65534:65534"
@@ -198,6 +215,43 @@ def _collect_class_files(chunks) -> dict[str, bytes]:
             content = archive.extractfile(member).read()
             classes[member.name.rsplit("/", 1)[-1]] = content
     return classes
+
+
+def _find_cgroup_dir(container_id):
+    """The container's cgroup v2 folder on the host, or None when it cannot be read."""
+    for path in (
+        HOST_CGROUP_DIR / "system.slice" / f"docker-{container_id}.scope",  # systemd driver
+        HOST_CGROUP_DIR / "docker" / container_id,  # cgroupfs driver
+    ):
+        if _read_cgroup(path) is not None:
+            return path
+    return None
+
+
+def _read_cgroup(path):
+    """(CPU time used in ms, memory peak in bytes), or None once the container is gone."""
+    try:
+        cpu_stat = (path / "cpu.stat").read_text()
+        memory_peak = int((path / "memory.peak").read_text())
+        usage_us = next(int(line.split()[1]) for line in cpu_stat.splitlines() if line.startswith("usage_usec "))
+    except (OSError, ValueError, StopIteration):
+        return None
+    return usage_us / 1000, memory_peak
+
+
+def _sample_after_startup(path):
+    """The counters once the container waits for its handshake and uses no more CPU.
+
+    Starting the interpreter is not the submission's time.
+    """
+    deadline = time.perf_counter() + STARTUP_WAIT_SECONDS
+    sample = _read_cgroup(path)
+    while sample is not None and time.perf_counter() < deadline:
+        time.sleep(2 * CGROUP_POLL_INTERVAL_SECONDS)
+        previous, sample = sample, _read_cgroup(path)
+        if sample is not None and sample[0] > 0 and sample[0] == previous[0]:
+            break
+    return sample
 
 
 def _read_memory_peak_bytes(container):
@@ -394,11 +448,32 @@ def _run_container(image, command, files, input_data, time_limit_ms, memory_limi
         threading.Thread(target=collect_output, daemon=True).start()
 
         # This initial sample happens while the bootstrap is waiting for stdin.
-        initial_peak = _read_memory_peak_bytes(container)
+        cgroup_dir = _find_cgroup_dir(container.id)
+        initial_sample = _sample_after_startup(cgroup_dir) if cgroup_dir is not None else None
+        cpu_start_ms = initial_sample[0] if initial_sample is not None else None
+        cpu_used_ms = 0
+        initial_peak = initial_sample[1] if initial_sample is not None else _read_memory_peak_bytes(container)
         if initial_peak is not None:
             peak_memory_bytes = initial_peak
 
         stats_stop = threading.Event()
+        wait_finished = threading.Event()
+        cpu_limit_exceeded = threading.Event()
+
+        def sample_cgroup():
+            nonlocal peak_memory_bytes, cpu_used_ms
+            while not stats_stop.is_set():
+                sample = _read_cgroup(cgroup_dir)
+                if sample is None:
+                    return
+                cpu_used_ms = max(cpu_used_ms, sample[0] - cpu_start_ms)
+                peak_memory_bytes = max(peak_memory_bytes, sample[1])
+                if cpu_used_ms > time_limit_ms:
+                    cpu_limit_exceeded.set()
+                    # Wakes the judge up; it kills the container.
+                    wait_finished.set()
+                    return
+                stats_stop.wait(CGROUP_POLL_INTERVAL_SECONDS)
 
         def sample_memory_peak():
             nonlocal peak_memory_bytes
@@ -408,7 +483,9 @@ def _run_container(image, command, files, input_data, time_limit_ms, memory_limi
                     peak_memory_bytes = max(peak_memory_bytes, memory_peak)
                 stats_stop.wait(MEMORY_PEAK_POLL_INTERVAL_SECONDS)
 
-        stats_thread = threading.Thread(target=sample_memory_peak, daemon=True)
+        stats_thread = threading.Thread(
+            target=sample_memory_peak if cpu_start_ms is None else sample_cgroup, daemon=True
+        )
         stats_thread.start()
 
         stream = container.attach_socket(
@@ -440,7 +517,7 @@ def _run_container(image, command, files, input_data, time_limit_ms, memory_limi
         start_time = time.perf_counter()
         input_thread = threading.Thread(target=send_input, daemon=True)
         input_thread.start()
-        wait_finished = threading.Event()
+        container_stopped = threading.Event()
         wait_result = []
         wait_error = []
 
@@ -450,12 +527,19 @@ def _run_container(image, command, files, input_data, time_limit_ms, memory_limi
             except Exception as error:
                 wait_error.append(error)
             finally:
+                container_stopped.set()
                 wait_finished.set()
 
         wait_thread = threading.Thread(target=wait_for_container, daemon=True)
         wait_thread.start()
-        timed_out = not wait_finished.wait(time_limit_ms / 1000)
+        wall_limit = time_limit_ms if cpu_start_ms is None else wall_limit_ms(time_limit_ms)
+        wall_limit_exceeded = not wait_finished.wait(wall_limit / 1000)
         time_taken_ms = int((time.perf_counter() - start_time) * 1000)
+        timed_out = wall_limit_exceeded or cpu_limit_exceeded.is_set()
+        # A program that slept through the wall limit keeps its wall clock time: "time
+        # limit exceeded, 3 ms" would make no sense.
+        if cpu_start_ms is not None and not wall_limit_exceeded:
+            time_taken_ms = round(cpu_used_ms)
 
         if timed_out:
             try:
@@ -472,7 +556,7 @@ def _run_container(image, command, files, input_data, time_limit_ms, memory_limi
         if timed_out:
             # Killing the container should release Docker's wait request. Bound
             # cleanup so a daemon/API problem cannot pin this worker indefinitely.
-            wait_finished.wait(5)
+            container_stopped.wait(5)
 
         try:
             input_thread.join(timeout=MEMORY_PEAK_POLL_INTERVAL_SECONDS * 2)
