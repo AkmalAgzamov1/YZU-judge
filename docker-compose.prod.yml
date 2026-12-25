@@ -17,6 +17,8 @@ x-backend: &backend
     GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     TEST_DATA_DIR: /data/test_data
     API_DOCS: "off"
+    # The address in the canonical links and the sitemap (scripts/seo_prerender.py).
+    SITE_ADDRESS: ${SITE_ADDRESS:-localhost}
     # Rate limits. Defaults match the app; set them in .env to fit the class size
     # and the Resend plan (the free plan sends 100 emails a day).
     REGISTER_LIMIT_PER_HOUR: ${REGISTER_LIMIT_PER_HOUR:-500}

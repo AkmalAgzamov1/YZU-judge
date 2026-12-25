@@ -22,4 +22,5 @@ $COMPOSE run --rm --no-deps -v "$PWD/$OUT/test_data.tar.gz:/tmp/test_data.tar.gz
     --entrypoint sh api -c "tar -xzf /tmp/test_data.tar.gz -C /data"
 
 $COMPOSE up -d --build
+bash deploy/prerender.sh
 echo "Done. Problems: $($COMPOSE exec -T db psql -U yzu -d yzu_judge -tAc 'select count(*) from problems')"

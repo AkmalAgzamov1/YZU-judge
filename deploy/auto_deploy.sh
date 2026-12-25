@@ -77,6 +77,9 @@ if grep -q "^backend/scripts/repair_test_inputs.py$" <<< "$CHANGED"; then
     $COMPOSE exec -T worker python -m scripts.repair_test_inputs || echo "test repair left some problems alone"
 fi
 
+# New containers start without the pages for search engines, and statements may have changed.
+bash deploy/prerender.sh
+
 finish
 docker image prune -f > /dev/null
 echo "$(date -u +%FT%TZ) deployed ${NEW:0:7}"

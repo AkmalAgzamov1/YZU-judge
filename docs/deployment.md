@@ -20,6 +20,10 @@ journalctl -u yzu-auto-deploy
 
 A failed deploy is tried again every 10 minutes, 3 times in all. After that it waits for a new commit. To try the same commit again by hand, delete `.git/yzu-deploy-failed` on the server.
 
+## Pages for search engines
+
+The site is a React app, so each deploy also writes a plain HTML page for every problem, `robots.txt` and `sitemap.xml` into the web container. After starting a new web container by hand (`up -d --build`), run `bash deploy/prerender.sh`. Without it the site works, but Google sees empty pages.
+
 ## Sign in with Google
 
 Optional. Without it the site only has usernames and passwords.
