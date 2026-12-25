@@ -86,6 +86,46 @@ def _normalize_newlines(text):
     return text.replace("\r\n", "\n")
 
 
+def sort_counted_groups(text):
+    """Sorts the lines inside every "count, then that many lines" group.
+
+    Text that does not have this shape comes back unchanged, so it is compared as usual.
+    """
+    lines = _normalize_newlines(text).split("\n")
+    result = []
+    position = 0
+
+    while position < len(lines):
+        header = lines[position]
+        if header.strip() == "":
+            result.append(header)
+            position += 1
+            continue
+        # Longer numbers cannot be a count, and int() refuses the really long ones.
+        if not re.fullmatch(r"\s*[0-9]{1,9}\s*", header):
+            return text
+        end = position + 1 + int(header)
+        group = lines[position + 1:end]
+        if len(group) != int(header) or any(line.strip() == "" for line in group):
+            return text
+        result.append(header)
+        result.extend(sorted(group))
+        position = end
+
+    return "\n".join(result)
+
+
+# Problems whose official statement accepts the answer in more than one order, by UVa id.
+# Both outputs go through the function before they are compared.
+OUTPUT_NORMALIZERS = {
+    1657: sort_counted_groups,  # "output these pairs in arbitrary order"
+}
+
+
+def output_normalizer(uva_id):
+    return OUTPUT_NORMALIZERS.get(uva_id)
+
+
 def compare_output(actual_output, expected_output, strict=True):
     """Returns "accepted", "presentation_error" or "wrong_answer".
 
@@ -123,6 +163,7 @@ def judge_code(
     time_limit_ms,
     memory_limit_mb,
     strict_output=True,
+    normalize_output=None,
     **run_options,
 ):
 
@@ -157,7 +198,11 @@ def judge_code(
         verdict = "accepted"
 
     else:
-        verdict = compare_output(result["stdout"], expected_output, strict_output)
+        actual_output = result["stdout"]
+        if normalize_output is not None:
+            actual_output = normalize_output(actual_output)
+            expected_output = normalize_output(expected_output)
+        verdict = compare_output(actual_output, expected_output, strict_output)
 
     return {
         **result,
@@ -174,6 +219,7 @@ def judge_submission(
     language="python",
     compile_code=None,
     strict_output=True,
+    normalize_output=None,
 ):
 
     results = []
@@ -207,6 +253,7 @@ def judge_submission(
             time_limit_ms=time_limit_ms,
             memory_limit_mb=memory_limit_mb,
             strict_output=strict_output,
+            normalize_output=normalize_output,
             **run_options,
         )
         result["testcase_id"] = testcase["id"]
@@ -253,6 +300,7 @@ def run_tests(
     language="python",
     compile_code=None,
     strict_output=True,
+    normalize_output=None,
 ):
     """Runs every case and keeps going after a failure, unlike judge_submission.
 
@@ -293,6 +341,7 @@ def run_tests(
             time_limit_ms=time_limit_ms,
             memory_limit_mb=memory_limit_mb,
             strict_output=strict_output,
+            normalize_output=normalize_output,
             **run_options,
         )
         result["testcase_id"] = testcase["id"]

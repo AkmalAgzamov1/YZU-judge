@@ -21,6 +21,7 @@ from app.services.judge_service import (
     load_sample_testcases,
     load_testcases,
     judge_submission,
+    output_normalizer,
     run_tests,
 )
 
@@ -159,6 +160,7 @@ def judge_submission_task(submission_id):
                 language=submission.language,
                 compile_code=compile_in_docker,
                 strict_output=problem.strict_output,
+                normalize_output=output_normalizer(problem.uva_id),
             )
 
             for result in judge_result["results"]:
@@ -284,6 +286,7 @@ def run_code_task(run_id):
                 language=run.language,
                 compile_code=compile_in_docker,
                 strict_output=problem.strict_output,
+                normalize_output=output_normalizer(problem.uva_id),
             )
 
             results = []
