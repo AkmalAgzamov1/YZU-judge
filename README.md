@@ -7,6 +7,8 @@
 An online judge for practicing the CPE, the Collegiate Programming Examination<br>
 that many university students in Taiwan must pass to graduate.
 
+### It's live! Come try it at [yzujudge.com](https://yzujudge.com)
+
 [![Live site](https://img.shields.io/badge/live-yzujudge.com-2f5bd3)](https://yzujudge.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -22,6 +24,7 @@ that many university students in Taiwan must pass to graduate.
 - **Over 300 problems** from past CPE exams, filtered by difficulty and topic
 - **Verdicts in seconds** for Python, C/C++ and Java, with time and memory for each test
 - **38 mock exams** built from real papers: 7 problems, 3 hours
+- **Star problem tracker** that shows which "one star" problems were asked recently and which are due again
 - **Exam simulation** in a full-screen window modeled on the real exam software
 - **Hints and solutions** for easy and medium problems, unlocked step by step
 - **Short lessons** for beginners, in English and Traditional Chinese
@@ -30,6 +33,12 @@ that many university students in Taiwan must pass to graduate.
 | Problems | Exam simulation |
 | :---: | :---: |
 | ![Problem list with filters](docs/images/problems.png) | ![Full-screen exam simulation](docs/images/simulation.png) |
+
+Each of the last 53 CPE exams had exactly one problem from the official "one star" list. The home page groups the list by when each problem was last asked:
+
+<div align="center">
+<img src="docs/images/star-problems.png" alt="One star problems grouped into due again, asked recently and never asked yet" width="800">
+</div>
 
 ## How it works
 
