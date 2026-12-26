@@ -636,7 +636,7 @@ export interface paths {
         };
         /**
          * Get Submissions
-         * @description Newest first, without the code; the submission page shows the code.
+         * @description One page, newest first, without the code; the submission page shows the code.
          */
         get: operations["get_submissions_admin_submissions_get"];
         put?: never;
@@ -879,6 +879,13 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /** AdminSubmissionPage */
+        AdminSubmissionPage: {
+            /** Submissions */
+            submissions: components["schemas"]["AdminSubmissionOut"][];
+            /** Total */
+            total: number;
         };
         /** AdminThread */
         AdminThread: {
@@ -3088,6 +3095,7 @@ export interface operations {
         parameters: {
             query?: {
                 user_id?: number | null;
+                page?: number;
                 limit?: number;
             };
             header?: never;
@@ -3102,7 +3110,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AdminSubmissionOut"][];
+                    "application/json": components["schemas"]["AdminSubmissionPage"];
                 };
             };
             /** @description Validation Error */

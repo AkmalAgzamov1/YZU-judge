@@ -30,3 +30,9 @@ class AdminSubmissionOut(BaseModel):
     status: SubmissionOut.model_fields["status"].annotation
     mock_exam_id: int | None
     created_at: datetime
+
+
+class AdminSubmissionPage(BaseModel):
+    submissions: list[AdminSubmissionOut]
+    # How many there are on all pages together.
+    total: int

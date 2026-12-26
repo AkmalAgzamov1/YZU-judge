@@ -64,6 +64,8 @@ type AdminUser = components["schemas"]["AdminUserOut"];
 
 type AdminSubmission = components["schemas"]["AdminSubmissionOut"];
 
+type AdminSubmissionPage = components["schemas"]["AdminSubmissionPage"];
+
 type ChatMessage = components["schemas"]["MessageOut"];
 
 type AdminChatMessage = components["schemas"]["AdminMessageOut"];
@@ -391,8 +393,10 @@ export const adminApi = {
     return request(`/admin/users/${id}/verify`, { method: "POST" });
   },
 
-  submissions(userId?: number): Promise<AdminSubmission[]> {
-    return request<AdminSubmission[]>(`/admin/submissions${userId != null ? `?user_id=${userId}` : ""}`);
+  submissions(page: number, limit: number, userId?: number): Promise<AdminSubmissionPage> {
+    const query = new URLSearchParams({ page: String(page), limit: String(limit) });
+    if (userId != null) query.set("user_id", String(userId));
+    return request<AdminSubmissionPage>(`/admin/submissions?${query}`);
   },
 
   createProblem(data: ProblemInput): Promise<Problem> {
@@ -457,6 +461,7 @@ export const adminApi = {
 export type {
   AdminChatMessage,
   AdminSubmission,
+  AdminSubmissionPage,
   AdminThread,
   AdminThreadSummary,
   ChatMessage,
