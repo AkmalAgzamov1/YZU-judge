@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { adminApi, ApiError, type AdminSubmission } from "../../api/client";
 import { useAuth } from "../../auth/AuthContext";
 import Message from "../../components/Message";
+import Pagination from "../../components/Pagination";
 import { buttonSecondary, focusRing } from "../../components/ui";
 import { formatDateTime, formatRelative, languageLabel } from "../../lib/format";
 import { verdictColor, verdictLabel } from "../../lib/verdicts";
@@ -11,20 +12,25 @@ import AdminLayout from "./AdminLayout";
 type LoadState =
   | { kind: "loading" }
   | { kind: "error"; message: string }
-  | { kind: "ready"; submissions: AdminSubmission[] };
+  | { kind: "ready"; submissions: AdminSubmission[]; total: number };
+
+const PAGE_SIZE = 100;
 
 const columns = "md:grid-cols-[64px_140px_1fr_72px_176px_96px]";
 
-// Keyed by the filter, so switching users starts over from the loading state.
+// Keyed by the filter and the page, so switching either starts over from the loading state.
 export default function AdminSubmissions() {
   const [params] = useSearchParams();
   const userParam = Number(params.get("user"));
   const userId = Number.isInteger(userParam) && userParam > 0 ? userParam : undefined;
 
-  return <SubmissionList key={userId ?? "all"} userId={userId} />;
+  const pageParam = Number(params.get("page"));
+  const page = Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
+
+  return <SubmissionList key={`${userId ?? "all"}:${page}`} userId={userId} page={page} />;
 }
 
-function SubmissionList({ userId }: { userId?: number }) {
+function SubmissionList({ userId, page }: { userId?: number; page: number }) {
   const { user: me } = useAuth();
   const [, setParams] = useSearchParams();
   const [state, setState] = useState<LoadState>({ kind: "loading" });
@@ -33,9 +39,9 @@ function SubmissionList({ userId }: { userId?: number }) {
   useEffect(() => {
     let cancelled = false;
 
-    adminApi.submissions(userId).then(
-      (submissions) => {
-        if (!cancelled) setState({ kind: "ready", submissions });
+    adminApi.submissions(page, PAGE_SIZE, userId).then(
+      ({ submissions, total }) => {
+        if (!cancelled) setState({ kind: "ready", submissions, total });
       },
       (error: unknown) => {
         if (!cancelled) {
@@ -50,10 +56,17 @@ function SubmissionList({ userId }: { userId?: number }) {
     return () => {
       cancelled = true;
     };
-  }, [userId, attempt]);
+  }, [userId, page, attempt]);
 
   // The username comes with every row, so the filter needs no extra request.
   const filteredName = userId != null && state.kind === "ready" ? state.submissions[0]?.username : undefined;
+
+  const pageUrl = (target: number) => {
+    const query = new URLSearchParams();
+    if (userId != null) query.set("user", String(userId));
+    if (target > 1) query.set("page", String(target));
+    return `/admin/submissions${query.size > 0 ? `?${query}` : ""}`;
+  };
 
   return (
     <AdminLayout
@@ -61,7 +74,7 @@ function SubmissionList({ userId }: { userId?: number }) {
       description={
         userId != null
           ? `Everything ${filteredName ?? `user #${userId}`} submitted, newest first. Open one to see the code and the verdict per test.`
-          : "The latest 100 submissions from everyone, newest first. Open one to see the code and the verdict per test."
+          : "Submissions from everyone, newest first. Open one to see the code and the verdict per test."
       }
       actions={
         userId != null && (
@@ -98,10 +111,22 @@ function SubmissionList({ userId }: { userId?: number }) {
         />
       )}
 
-      {state.kind === "ready" && state.submissions.length === 0 && (
+      {state.kind === "ready" && state.total === 0 && (
         <Message
           title="No submissions yet"
           body={userId != null ? "This user has not submitted anything." : "Submissions show up here as soon as someone presses Submit."}
+        />
+      )}
+
+      {state.kind === "ready" && state.total > 0 && state.submissions.length === 0 && (
+        <Message
+          title="Nothing on this page"
+          body="The list ends before it."
+          action={
+            <Link to={pageUrl(1)} className={buttonSecondary}>
+              First page
+            </Link>
+          }
         />
       )}
 
@@ -140,6 +165,7 @@ function SubmissionList({ userId }: { userId?: number }) {
               </li>
             ))}
           </ul>
+          <Pagination page={page} pageCount={Math.ceil(state.total / PAGE_SIZE)} pageUrl={pageUrl} />
         </>
       )}
     </AdminLayout>

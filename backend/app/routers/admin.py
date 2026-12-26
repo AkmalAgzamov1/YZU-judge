@@ -9,7 +9,7 @@ from ..dependencies import get_current_admin_user
 from ..models.problem import Problem
 from ..models.submission import Submission
 from ..models.user import User
-from ..schemas.admin import AdminSubmissionOut, AdminUserOut
+from ..schemas.admin import AdminSubmissionOut, AdminSubmissionPage, AdminUserOut
 
 router = APIRouter(prefix = "/admin", tags = ["Admin"])
 
@@ -53,22 +53,25 @@ def verify_user(user_id: int, current_user: User = Depends(get_current_admin_use
     db.commit()
 
 
-@router.get("/submissions", response_model = list[AdminSubmissionOut])
+@router.get("/submissions", response_model = AdminSubmissionPage)
 def get_submissions(
     user_id: int | None = None,
+    page: int = Query(1, ge = 1, le = 1_000_000),
     limit: int = Query(100, ge = 1, le = 500),
     current_user: User = Depends(get_current_admin_user),
     db: Session = Depends(get_db),
 ):
-    """Newest first, without the code; the submission page shows the code."""
+    """One page, newest first, without the code; the submission page shows the code."""
+    total = db.query(func.count(Submission.id))
     query = db.query(Submission, User.username, Problem.uva_id, Problem.title) \
         .join(User, User.id == Submission.user_id) \
         .join(Problem, Problem.id == Submission.problem_id)
 
     if user_id is not None:
         query = query.filter(Submission.user_id == user_id)
+        total = total.filter(Submission.user_id == user_id)
 
-    return [
+    submissions = [
         AdminSubmissionOut(
             id = submission.id,
             user_id = submission.user_id,
@@ -81,5 +84,6 @@ def get_submissions(
             mock_exam_id = submission.mock_exam_id,
             created_at = submission.created_at,
         )
-        for submission, username, uva_id, title in query.order_by(Submission.id.desc()).limit(limit)
+        for submission, username, uva_id, title in query.order_by(Submission.id.desc()).offset((page - 1) * limit).limit(limit)
     ]
+    return AdminSubmissionPage(submissions = submissions, total = total.scalar())
